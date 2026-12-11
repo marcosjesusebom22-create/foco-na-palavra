@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.app.foconapalavra",
+      "sha256_cert_fingerprints": [
+        "B8:E8:10:B9:2E:28:75:BF:C0:19:8D:C5:AB:4D:8E:5F:FB:4D:9A:28:10:11:C4:48:60:2A:81:EF:13:38:C5:35",
+        "F0:B5:56:EC:F9:43:BA:BE:02:26:D2:06:E9:41:E9:92:5C:3D:AB:A5:99:9F:B5:DC:2E:73:00:B1:43:D4:59:2A"
+      ]
+    }
+  }
+]
