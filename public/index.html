@@ -2737,7 +2737,7 @@ function ebdLib(box){const q=EBQ.q.trim().toLowerCase(),f=EBQ.f;
 function ebdRevista(box,r){ebdSt();const notas=k=>Object.keys(S.ebdN).filter(x=>x.startsWith(r.id+':'+k+':')).length;
   box.innerHTML=`<button type="button" class="ebd-vol" data-ev="lib">‹ Biblioteca</button>
   <div class="ebd-rh">${ebdCapa(r,1)}<div><span class="ebd-tg">${esc(ebdTags(r))}</span><span class="ebd-ey">Revista do trimestre</span><h3>${esc(r.t)}</h3><p class="ebd-sb">${esc(r.s||'')}</p>${r.desc?`<p>${esc(r.desc)}</p>`:''}
-    <p class="note" style="margin:.4rem 0 0">${r.ed?'Editora: '+esc(r.ed):''}${r.com?' · Comentarista: '+esc(r.com):''}${r.mine?'':`<br>${r.prov?'Os títulos destas lições são provisórios: a lista oficial ainda não foi cadastrada.':'Títulos, datas e leituras bíblicas conforme a revista oficial.'} Material de apoio preparado pela Equipe Foco na Palavra.`}</p>
+    <p class="note" style="margin:.4rem 0 0">${r.ed?'Editora: '+esc(r.ed):''}${r.com?' · Comentarista: '+esc(r.com):''}${r.mine?'':`<br>${r.prov?'Os títulos destas lições são provisórios: a lista oficial ainda não foi cadastrada.':(r.lo?'Títulos e datas conforme a revista oficial.':'Títulos, datas e leituras bíblicas conforme a revista oficial.')} Material de apoio preparado pela Equipe Foco na Palavra.`}</p>
     ${r.mine?`<div class="ebd-ac"><button type="button" class="sm" id="ebdEditR">Editar revista</button><button type="button" class="sm" id="ebdDelR">Excluir revista</button></div>`:''}</div></div>
   <div class="ebd-aviso fina">Use estas lições como material complementar à revista oficial.</div>
   <h3 class="ebd-h">Conteúdo da revista<small>Lições do trimestre</small></h3>
@@ -2750,7 +2750,7 @@ function ebdLicaoTela(box,r){const k=EBQ.l,L=ebdLicao(r,k);if(!L){EBQ.v='rev';re
   const d=L.d?parse(L.d):ebdData(r,k),TA=ebdRefs(L.ta)[0],LB=ebdRefs(L.lb)[0],sem=ebdSemana(L);
   const cab=`<button type="button" class="ebd-vol" data-ev="rev">‹ ${esc(r.t)}</button>
    <header class="ebd-lh"><span class="ebd-ey">Material de apoio · Lição ${k+1}${d?' · '+esc(ebdDataTxt(d)):''}</span><h3>${esc(L.t)}</h3><span class="ebd-sb">${esc(r.mine?(r.ed||'Minha revista'):'Material de apoio Foco na Palavra')} · ${esc(r.p||'')}</span>
-   <p class="ebd-ok">Exibindo o material de apoio preparado para esta lição.${r.mine?'':' As leituras seguem a revista; a verdade prática e os comentários são do Foco na Palavra.'}</p>
+   <p class="ebd-ok">Exibindo o material de apoio preparado para esta lição.${r.mine?'':r.lo?' Os títulos seguem a revista; as leituras, a verdade prática e os comentários são do Foco na Palavra.':' As leituras seguem a revista; a verdade prática e os comentários são do Foco na Palavra.'}</p>
    <nav class="ebd-pn">${k>0?`<button type="button" class="sm" data-el="${k-1}">‹ Lição ${k}</button>`:'<span></span>'}${k<r.l.length-1?`<button type="button" class="sm" data-el="${k+1}">Lição ${k+2} ›</button>`:''}</nav></header>`;
   const ta=TA?ebdSec('ta',`<h4 class="ebd-k">Texto áureo</h4>`,`<blockquote class="ebd-q">“${ebdVers(TA.b,TA.c,TA.v,TA.w).replace(/<sup>\d+<\/sup>/g,'')}”<cite><button type="button" class="ebd-ref" data-pv="${TA.b}:${TA.c}:${TA.v}:${TA.w}">${esc(TA.txt)}</button></cite></blockquote>`,'ebd-card'):'';
   const vp=L.vp?ebdSec('vp',`<h4 class="ebd-k">Verdade prática</h4>`,`<p class="ebd-vp">${ebdLink(L.vp)}</p>`,'ebd-card'):'';
