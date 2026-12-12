@@ -1021,6 +1021,121 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 .spine{transition:transform .2s ease}
 .spine:hover{transform:translateY(-4px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Escola Bíblica */
+#ebqBox{display:block}
+.ebd-aviso{border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:color-mix(in srgb,var(--gold) 9%,var(--panel));border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.5}
+.ebd-aviso b{display:block;font:700 12px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.ebd-aviso.fina{font-size:13.5px;padding:9px 12px;margin:14px 0}
+.ebd-busca input{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field,var(--bg));color:var(--ink)}
+.ebd-fil{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}
+.ebd-fil button{font:600 14px/1 Inter,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.ebd-fil button.on{background:var(--leather);border-color:var(--leather);color:#fbf3e4}
+.ebd-h{font:700 20px/1.2 Literata,Georgia,serif;margin:6px 0 12px;display:flex;flex-direction:column;gap:2px}
+.ebd-h small{font:500 13px/1.3 Inter,sans-serif;color:var(--muted)}
+.ebd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.ebd-rc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:12px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ebd-rc:focus-visible,.ebd-lc:focus-visible,.ebd-dia:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ebd-rc>b{font:700 17px/1.25 Literata,Georgia,serif}
+.ebd-tg{font:700 11px/1.3 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+.ebd-sb{font-size:14px;color:var(--muted);line-height:1.4}
+.ebd-cm{font-size:12.5px;color:var(--muted);margin-top:auto}
+.ebd-vl{font:700 14px/1 Inter,sans-serif;color:var(--ribbon);margin-top:4px}
+.ebd-nova{border-style:dashed;justify-content:center;text-align:left;box-shadow:none;background:transparent}
+.ebd-mais{font:300 34px/1 Inter,sans-serif;color:var(--gold)}
+.ebd-capa{position:relative;text-align:left;aspect-ratio:3/4;border-radius:12px;overflow:hidden;padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;color:#fbf3e4;
+  background:radial-gradient(120% 70% at 80% 0%,color-mix(in srgb,var(--c2) 45%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--c1) 80%,#fff 8%),var(--c1) 55%,color-mix(in srgb,var(--c1) 70%,#000));margin-bottom:6px}
+.ebd-capa::before{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--c2) 70%,transparent);border-radius:8px;pointer-events:none}
+.ebd-capa-l{position:absolute;top:16px;left:14px;right:14px;font:600 11px/1.2 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c2)}
+.ebd-capa b{font:700 21px/1.12 Literata,Georgia,serif;text-wrap:balance}
+.ebd-capa i{display:block;width:38px;height:2px;background:var(--c2)}
+.ebd-capa small{font:500 11px/1.2 Inter,sans-serif;opacity:.85}
+.ebd-capa.big{width:150px;flex:none;margin:0}
+.ebd-capa.big b{font-size:19px}
+.ebd-vol{all:unset;cursor:pointer;font:600 14px/1 Inter,sans-serif;color:var(--gold);padding:8px 0;margin-bottom:8px;display:inline-block}
+.ebd-rh{display:flex;gap:16px;align-items:flex-start}
+.ebd-rh h3{font:700 24px/1.15 Literata,Georgia,serif;margin:4px 0}
+.ebd-rh p{margin:.3rem 0}
+.ebd-ey{display:block;font:700 11.5px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ebd-ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ebd-ls{display:grid;gap:10px}
+.ebd-lc{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:3px;padding:13px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.ebd-lc>*{grid-column:2}.ebd-lc .ebd-ln{grid-column:1;grid-row:1/span 4;font:800 12px/1.1 Inter,sans-serif;color:var(--leather);background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:10px;padding:8px 6px;width:52px;text-align:center;align-self:start}
+.ebd-lc b{font:700 16.5px/1.3 Literata,Georgia,serif}
+.ebd-ld{font-size:12.5px;color:var(--muted)}
+.ebd-lr{font-size:14px;line-height:1.45}
+.ebd-lx{font-size:12.5px;color:var(--gold);font-weight:600}
+.ebd-lc.ebd-nova{display:flex;align-items:center;gap:10px}
+.ebd-load{display:grid;place-items:center;gap:10px;padding:48px 0;color:var(--muted)}
+.ebd-load i{width:34px;height:34px;border-radius:50%;border:3px solid color-mix(in srgb,var(--gold) 25%,transparent);border-top-color:var(--gold);animation:ebdgira 1s linear infinite}
+@keyframes ebdgira{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.ebd-load i{animation-duration:3s}}
+.ebd-lic{max-width:760px}
+.ebd-lh h3{font:700 clamp(24px,4.6vw,32px)/1.12 Literata,Georgia,serif;margin:6px 0 4px;text-wrap:balance}
+.ebd-ok{margin:10px 0 0;font-size:13.5px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
+.ebd-pn{display:flex;justify-content:space-between;gap:8px;margin:12px 0 4px}
+.ebd-cards{display:grid;gap:12px;margin:16px 0}
+@media(min-width:700px){.ebd-cards{grid-template-columns:1fr 1fr}}
+.ebd-s{padding:16px 0;border-top:1px solid var(--line)}
+.ebd-s.ebd-card{border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:16px;padding:14px 16px;background:var(--panel)}
+.ebd-k{font:700 12px/1.3 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:0 0 8px;display:flex;flex-direction:column;gap:2px}
+.ebd-k small{font:600 17px/1.25 Literata,Georgia,serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.ebd-q{margin:0;font:500 17px/1.55 var(--bibf);font-style:italic}
+.ebd-q cite{display:block;font:normal 600 14px/1.3 Inter,sans-serif;margin-top:8px}
+.ebd-vp{margin:0;font:600 16.5px/1.5 Literata,Georgia,serif}
+.ebd-sem{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ebd-dia{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.ebd-dia span{font:700 11px/1.2 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ebd-dia b{font-size:15px;color:var(--ribbon)}
+.ebd-dia small{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.ebd-lt{font:16.5px/1.75 var(--bibf);margin-bottom:10px}
+.ebd-lt sup,.ebd-qv sup,.ebd-rf sup,.vpop-t sup{font:700 .62em Inter,sans-serif;color:var(--gold);margin:0 .2em 0 .35em}
+.ebd-s p{line-height:1.65;margin:.5rem 0}
+.ebd-tp{font:700 19px/1.3 Literata,Georgia,serif;margin:0 0 6px;letter-spacing:.01em}
+.ebd-tp span{color:var(--ribbon);margin-right:4px}
+.ebd-s h5{font:700 15px/1.3 Inter,sans-serif;margin:14px 0 4px}
+.ebd-qv{margin:.5rem 0;padding:8px 14px;border-left:3px solid var(--gold);font:15.5px/1.65 var(--bibf);background:color-mix(in srgb,var(--gold) 6%,transparent);border-radius:0 10px 10px 0}
+.ebd-qv cite{display:block;font:normal 600 12.5px/1.2 Inter,sans-serif;color:var(--muted);margin-top:4px}
+.ebd-pw{margin:.3rem 0;padding-left:1.1rem}.ebd-pw li{margin:.3rem 0;line-height:1.5}
+.ebd-pw .heb{font-size:1.2em}.ebd-pw .grk{font-size:1.08em}
+.ebd-apl{padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--ribbon) 8%,transparent)}
+.ebd-det{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--panel)}
+.ebd-det summary{cursor:pointer;font:600 14.5px/1 Inter,sans-serif;padding:12px 0;color:var(--leather)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ebd-det summary{color:var(--gold)}}
+:root[data-theme=dark] .ebd-det summary{color:var(--gold)}
+.ebd-rf{padding:6px 0 10px;border-top:1px dashed var(--line)}.ebd-rf p{margin:.25rem 0 0;font:15px/1.6 var(--bibf)}
+.ebd-ref{all:unset;cursor:pointer;color:var(--ribbon);font-weight:600;border-bottom:1.5px dotted currentColor;background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:3px;padding:0 2px}
+.ebd-ref:focus-visible{outline:2px solid var(--gold)}
+.ebd-add{all:unset;cursor:pointer;margin-top:10px;display:inline-block;font:600 14px/1 Inter,sans-serif;color:var(--gold);padding:9px 12px;border:1px dashed color-mix(in srgb,var(--gold) 55%,transparent);border-radius:10px}
+.ebd-nota{margin-top:12px;border:1px solid color-mix(in srgb,var(--goldbright) 70%,transparent);border-left:4px solid var(--goldbright);border-radius:12px;padding:10px 14px;background:color-mix(in srgb,var(--goldbright) 10%,var(--bg))}
+.ebd-nota-hd{font:700 11.5px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.ebd-nota-tx h2{font:700 18px/1.3 Literata,Georgia,serif;margin:.5rem 0 .2rem}.ebd-nota-tx h3{font:700 16px/1.3 Inter,sans-serif;margin:.5rem 0 .2rem}
+.ebd-nota-tx blockquote,.ebd-area blockquote{margin:.4rem 0;padding-left:12px;border-left:3px solid var(--gold);font-style:italic}
+.ebd-nota-ac{display:flex;gap:8px;margin-top:8px}
+.ebd-ed{margin-top:12px;border:1px solid var(--gold);border-radius:14px;overflow:hidden;background:var(--bg)}
+.ebd-tb{display:flex;flex-wrap:wrap;gap:2px;padding:6px;border-bottom:1px solid var(--line);background:var(--panel)}
+.ebd-tb button{all:unset;cursor:pointer;min-width:34px;height:34px;display:grid;place-items:center;border-radius:8px;font:600 14px/1 Inter,sans-serif;color:var(--ink)}
+.ebd-tb button:hover,.ebd-tb button:focus-visible{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.ebd-area{min-height:120px;padding:12px 14px;outline:none;line-height:1.6}
+.ebd-area:empty::before{content:attr(data-ph);color:var(--muted)}
+.ebd-area h2{font:700 18px/1.3 Literata,Georgia,serif;margin:.4rem 0}.ebd-area h3{font:700 16px/1.3 Inter,sans-serif;margin:.4rem 0}
+.ebd-ed-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-top:1px solid var(--line)}
+.ebd-sv{font-size:12.5px;color:var(--muted)}
+.vpop{position:fixed;inset:0;z-index:3200;background:rgba(20,10,12,.45);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.vpop[hidden]{display:none}
+.vpop-c{width:min(560px,100%);max-height:75vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media(min-width:700px){.vpop{align-items:center}.vpop-c{border-radius:18px}}
+.vpop-hd{display:flex;justify-content:space-between;align-items:center;gap:10px}.vpop-hd b{font:700 18px/1.2 Literata,Georgia,serif}
+.vpop-x{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
+.vpop-t{font:16.5px/1.7 var(--bibf);margin:10px 0 14px}.vpop-t small{display:block;font:12px/1.2 Inter,sans-serif;color:var(--muted);margin-top:6px}
+.ebd-fm label{display:flex;flex-direction:column;gap:4px;font:600 13.5px/1.3 Inter,sans-serif;margin:0 0 12px}
+.ebd-fm input,.ebd-fm select,.ebd-fm textarea{font:16px/1.4 Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field,var(--bg));color:var(--ink)}
+.ebd-fm fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}.ebd-fm legend{font:700 13.5px/1 Inter,sans-serif;padding:0 4px}
+.ebd-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ebd-6{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.ebd-6 label{margin:0}
+@media(max-width:520px){.ebd-rh{flex-direction:column}.ebd-capa.big{width:120px}.ebd-grid{grid-template-columns:1fr 1fr;gap:10px}.ebd-rc{padding:9px}.ebd-capa b{font-size:17px}.ebd-sb{font-size:13px}}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ebd-lc .ebd-ln{color:var(--gold)}}
+:root[data-theme=dark] .ebd-lc .ebd-ln{color:var(--gold)}
 </style>
 
 <header class="band"><div class="wrap">
@@ -1037,7 +1152,7 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 </div></header>
 
 <nav><div class="wrap">
-  <a href="#hoje" data-t="hoje">Hoje</a><a href="#biblia" data-t="biblia">Bíblia</a><a href="#estudo" data-t="estudo">Estudo</a><a href="#personagens" data-t="personagens">Personagens</a><a href="#mapas" data-t="mapas">Mapas</a><a href="#medidas" data-t="medidas">Medidas</a><a href="#arqueologia" data-t="arqueologia">Arqueologia</a><a href="#missoes" data-t="missoes">Missões</a><a href="#tempo" data-t="tempo">Linha do tempo</a><a href="#acervo" data-t="acervo">Acervo</a><a href="#familia" data-t="familia">Família</a><a href="#mensagem" data-t="mensagem">Mensagem</a><a href="#ajustes" data-t="ajustes">Ajustes</a>
+  <a href="#hoje" data-t="hoje">Hoje</a><a href="#biblia" data-t="biblia">Bíblia</a><a href="#estudo" data-t="estudo">Estudo</a><a href="#personagens" data-t="personagens">Personagens</a><a href="#mapas" data-t="mapas">Mapas</a><a href="#medidas" data-t="medidas">Medidas</a><a href="#arqueologia" data-t="arqueologia">Arqueologia</a><a href="#missoes" data-t="missoes">Missões</a><a href="#tempo" data-t="tempo">Linha do tempo</a><a href="#acervo" data-t="acervo">Acervo</a><a href="#familia" data-t="familia">Família</a><a href="#ebd" data-t="ebd">Escola Bíblica</a><a href="#mensagem" data-t="mensagem">Mensagem</a><a href="#ajustes" data-t="ajustes">Ajustes</a>
 </div></nav>
 <nav class="tabbar" id="tabbar" aria-label="Seções principais"></nav>
 <div class="mais" id="maisSheet" hidden><div class="mais-box" role="dialog" aria-label="Todas as seções"><div class="mais-hd"><div id="maisHd"><b>Todas as seções</b></div><button id="maisEd" class="sm">✎ Personalizar barra</button><button id="maisX" aria-label="Fechar">✕</button></div><div class="mais-grid" id="maisGrid"></div></div></div>
@@ -1220,6 +1335,11 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
   <div class="card ac-view" id="acView" hidden></div>
 </div></section>
 
+<section id="ebd" class="band" hidden><div class="wrap">
+  <h2>Escola Bíblica</h2>
+  <p class="lead">Revistas e estudos organizados para aprofundar cada lição.</p>
+  <div id="ebqBox"></div>
+</div></section>
 <section id="familia" class="band" hidden><div class="wrap">
   <h2>Família</h2>
   <p class="lead">Histórias da Bíblia para as crianças e um culto doméstico por semana.</p>
@@ -1321,7 +1441,7 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 <script>
 {
 const $=id=>document.getElementById(id);
-const NIC={"missoes": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/>", "arqueologia": "<path d=\"M3 21h18\"/><path d=\"M5 21v-9h14v9\"/><path d=\"M4 12h16l-2-4H6z\"/><path d=\"M9 21v-5h6v5M12 4v4\"/>", "acervo": "<path d=\"M2 9 12 4l10 5-10 5z\"/><path d=\"M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6\"/>", "tempo": "<path d=\"M3 12h18\"/><circle cx=\"7\" cy=\"12\" r=\"2\"/><circle cx=\"14\" cy=\"12\" r=\"2\"/><path d=\"M7 10V5M14 14v5M19 9v6\"/>", "medidas": "<path d=\"M3 17 17 3l4 4L7 21z\"/><path d=\"m7 13 2 2M10 10l2 2M13 7l2 2\"/>", "ajustes": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "hoje": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", "biblia": "<path d=\"M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z\"/><path d=\"M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3\"/><path d=\"M12 6.5v7M9.5 9h5\"/>", "estudo": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/>", "personagens": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M15.8 14.2c2.9.3 5.2 2.7 5.2 5.8\"/>", "mapas": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>", "mensagem": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6\"/>", "livros": "<path d=\"M4 4h4v16H4zM10 4h4v16h-4z\"/><path d=\"m16 5.2 3.4-.9 3.1 15.4-3.4.9z\"/>", "familia": "<path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M12 17.5s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z\"/>", "mais": "<circle cx=\"5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\"/>"};document.querySelectorAll('nav a').forEach(a=>a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true">${NIC[a.dataset.t]||''}</svg>`));
+const NIC={"ebd": "<path d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z\"/><path d=\"M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z\"/><path d=\"M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5\"/><path d=\"M9 21h6\"/>", "missoes": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/>", "arqueologia": "<path d=\"M3 21h18\"/><path d=\"M5 21v-9h14v9\"/><path d=\"M4 12h16l-2-4H6z\"/><path d=\"M9 21v-5h6v5M12 4v4\"/>", "acervo": "<path d=\"M2 9 12 4l10 5-10 5z\"/><path d=\"M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6\"/>", "tempo": "<path d=\"M3 12h18\"/><circle cx=\"7\" cy=\"12\" r=\"2\"/><circle cx=\"14\" cy=\"12\" r=\"2\"/><path d=\"M7 10V5M14 14v5M19 9v6\"/>", "medidas": "<path d=\"M3 17 17 3l4 4L7 21z\"/><path d=\"m7 13 2 2M10 10l2 2M13 7l2 2\"/>", "ajustes": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "hoje": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", "biblia": "<path d=\"M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z\"/><path d=\"M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3\"/><path d=\"M12 6.5v7M9.5 9h5\"/>", "estudo": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/>", "personagens": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M15.8 14.2c2.9.3 5.2 2.7 5.2 5.8\"/>", "mapas": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>", "mensagem": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6\"/>", "livros": "<path d=\"M4 4h4v16H4zM10 4h4v16h-4z\"/><path d=\"m16 5.2 3.4-.9 3.1 15.4-3.4.9z\"/>", "familia": "<path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M12 17.5s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z\"/>", "mais": "<circle cx=\"5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\"/>"};document.querySelectorAll('nav a').forEach(a=>a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true">${NIC[a.dataset.t]||''}</svg>`));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const GR={lei:['Lei','#d9b56a'],hist:['Históricos','#c98f72'],poe:['Poéticos','#a9c7ab'],pma:['Profetas maiores','#93b0d6'],pme:['Profetas menores','#b2a6d9'],ev:['Evangelhos','#f0cf7e'],at:['Atos','#e6a06d'],pau:['Cartas de Paulo','#df8f9c'],ger:['Cartas gerais','#93c8c3'],apo:['Apocalipse','#efe7da']};
 const BOOKS='Gn|Gênesis|50|lei,Ex|Êxodo|40|lei,Lv|Levítico|27|lei,Nm|Números|36|lei,Dt|Deuteronômio|34|lei,Js|Josué|24|hist,Jz|Juízes|21|hist,Rt|Rute|4|hist,1Sm|1 Samuel|31|hist,2Sm|2 Samuel|24|hist,1Rs|1 Reis|22|hist,2Rs|2 Reis|25|hist,1Cr|1 Crônicas|29|hist,2Cr|2 Crônicas|36|hist,Ed|Esdras|10|hist,Ne|Neemias|13|hist,Et|Ester|10|hist,Jó|Jó|42|poe,Sl|Salmos|150|poe,Pv|Provérbios|31|poe,Ec|Eclesiastes|12|poe,Ct|Cantares|8|poe,Is|Isaías|66|pma,Jr|Jeremias|52|pma,Lm|Lamentações|5|pma,Ez|Ezequiel|48|pma,Dn|Daniel|12|pma,Os|Oseias|14|pme,Jl|Joel|3|pme,Am|Amós|9|pme,Ob|Obadias|1|pme,Jn|Jonas|4|pme,Mq|Miqueias|7|pme,Na|Naum|3|pme,Hc|Habacuque|3|pme,Sf|Sofonias|3|pme,Ag|Ageu|2|pme,Zc|Zacarias|14|pme,Ml|Malaquias|4|pme,Mt|Mateus|28|ev,Mc|Marcos|16|ev,Lc|Lucas|24|ev,Jo|João|21|ev,At|Atos|28|at,Rm|Romanos|16|pau,1Co|1 Coríntios|16|pau,2Co|2 Coríntios|13|pau,Gl|Gálatas|6|pau,Ef|Efésios|6|pau,Fp|Filipenses|4|pau,Cl|Colossenses|4|pau,1Ts|1 Tessalonicenses|5|pau,2Ts|2 Tessalonicenses|3|pau,1Tm|1 Timóteo|6|pau,2Tm|2 Timóteo|4|pau,Tt|Tito|3|pau,Fm|Filemom|1|pau,Hb|Hebreus|13|ger,Tg|Tiago|5|ger,1Pe|1 Pedro|5|ger,2Pe|2 Pedro|3|ger,1Jo|1 João|5|ger,2Jo|2 João|1|ger,3Jo|3 João|1|ger,Jd|Judas|1|ger,Ap|Apocalipse|22|apo'.split(',').map(s=>{const[a,n,c,g]=s.split('|');return{a,n,c:+c,g}});
@@ -2542,6 +2662,180 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('#ajIndicar')){indicarApp($('ajIndSt'));return}
   if(t.closest('#ajAvaliar')){S.aval='feito';save()}
 });
+
+/* ---------- Escola Bíblica (EBD) — material de apoio offline, sem IA ---------- */
+const EBQ={v:'lib',r:null,l:0,q:'',f:'todas',ed:null,prep:0};
+const EBD_DIAS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const EBD_MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const EBD_TAGS=new Set(['P','BR','B','STRONG','I','EM','H2','H3','UL','OL','LI','BLOCKQUOTE','DIV']);
+function ebdSt(){if(!S.ebdN||typeof S.ebdN!=='object')S.ebdN={};if(!Array.isArray(S.ebdR))S.ebdR=[]}
+function ebdRevs(){const F=FJ['d/ebd.json'];ebdSt();return[...((F&&F.r)||[]),...S.ebdR.map(r=>Object.assign({mine:1},r))]}
+function ebdRev(id){return ebdRevs().find(r=>r.id===id)}
+function ebdData(r,k){if(!r.d0)return'';const d=parse(r.d0);if(!d)return'';d.setDate(d.getDate()+7*k);return d}
+function ebdDataTxt(d){return d?`${d.getDate()} de ${EBD_MES[d.getMonth()]} de ${d.getFullYear()}`:''}
+function ebdTags(r){return[r.p,r.tri?r.tri+'º trimestre':'',r.ano||''].filter(Boolean).join(' · ')}
+function ebdCapa(r,big){const c=r.cor||['#5c1a24','#b8892a'],B=BOOKS[r.b],ab=B?B.n:(r.ed||'EBD');
+  return `<div class="ebd-capa${big?' big':''}" style="--c1:${esc(c[0])};--c2:${esc(c[1])}" aria-hidden="true"><span class="ebd-capa-l">${esc(ab)}</span><b>${esc(r.t)}</b><i></i><small>${esc(r.p||'')}${r.tri?' · '+esc(r.tri)+'º trim. '+esc(r.ano||''):''}</small></div>`}
+function ebdRefs(s){return achaRefs(String(s||''))}
+function ebdLink(t){let o='',p=0;t=String(t||'');for(const r of achaRefs(t)){o+=esc(t.slice(p,r.i))+`<button type="button" class="ebd-ref" data-pv="${r.b}:${r.c}:${r.v}:${r.w}">${esc(r.txt)}</button>`;p=r.i+r.len}return o+esc(t.slice(p))}
+function ebdVers(b,c,v,w){const ch=((PT(b)||[])[c-1])||[];if(!v)return ch.map((x,i)=>`<sup>${i+1}</sup>${esc(x)}`).join(' ');const e=Math.min(Math.max(v,w||v),ch.length);let o='';for(let i=v;i<=e;i++)if(ch[i-1])o+=`<sup>${i}</sup>${esc(ch[i-1])} `;return o.trim()}
+function ebdPeri(b,c,v){const E=((FJ['d/ep.json']||[])[b])||[];let t='';for(const e of E){if(e[0]<c||(e[0]===c&&e[1]<=(v||1)))t=e[2];else if(e[0]>c)break}return t}
+/* tópicos automáticos para revistas cadastradas: divide a leitura bíblica pelas perícopes */
+function ebdTopicosAuto(lb){const R=ebdRefs(lb);if(!R.length)return[];const r=R[0],n=(((PT(r.b)||[])[r.c-1])||[]).length;
+  if(!r.v){r.v=1;r.w=n}
+  const f=Math.min(r.w||r.v,n||r.w||r.v),E=secoes(r.b,r.c).filter(s=>s.f>=r.v&&s.i<=f).map(s=>({t:s.t,i:Math.max(s.i,r.v),f:Math.min(s.f,f)}));
+  if(E.length>=2)return E.slice(0,4).map(s=>({t:s.t.toUpperCase(),r:rl(r.b,r.c,s.i,s.f>s.i?s.f:0)}));
+  const tot=f-r.v+1,k=tot>=9?3:tot>=4?2:1,out=[];let a=r.v;for(let j=0;j<k;j++){const z=j===k-1?f:a+Math.round(tot/k)-1;out.push({t:(E[0]?E[0].t+' — ':'')+'v. '+a+(z>a?'-'+z:''),r:rl(r.b,r.c,a,z>a?z:0)});a=z+1}
+  return out.map(o=>(o.t=o.t.toUpperCase(),o))}
+function ebdLicao(r,k){const L=r.l[k];if(!L)return null;const o=Object.assign({},L);if(!o.tp||!o.tp.length)o.tp=ebdTopicosAuto(o.lb);return o}
+/* tudo que a lição precisa (textos, original, perícopes, concordância) antes de desenhar */
+async function ebdPreparar(r,k){const L=ebdLicao(r,k);const refs=[...ebdRefs(L.lb),...ebdRefs(L.ta),...(L.ls||[]).flatMap(ebdRefs),...L.tp.flatMap(t=>ebdRefs(t.r))];
+  const bs=new Set(refs.map(x=>x.b));await fj('d/ep.json');await Promise.all([...bs].flatMap(b=>[getPT(b),getO(b),fj(b<39?'d/concH.json':'d/concG.json')]));
+  const L2=ebdLicao(r,k),mais=new Set();ebdSemana(L2).forEach(x=>mais.add(x[0]));L2.tp.forEach(t=>ebdRelac(t.r).forEach(x=>mais.add(x[0])));
+  await Promise.all([...mais].filter(b=>!PT(b)).map(b=>getPT(b)))}
+function ebdSemana(L){if(L.ls&&L.ls.filter(Boolean).length){return L.ls.filter(Boolean).flatMap(s=>ebdRefs(s).slice(0,1)).map(x=>[x.b,x.c,x.v||1,x.w||0])}
+  const R=ebdRefs(L.lb);if(!R.length||!OD(R[0].b))return[];const r=R[0],n=(((PT(r.b)||[])[r.c-1])||[]).length;return refsDoTrecho(r.b,r.c,r.v||1,r.v?(r.w||r.v):n,6)}
+function ebdRelac(s){const out=[],vis=new Set();for(const r of ebdRefs(s)){if(!OD(r.b))continue;const n=(((PT(r.b)||[])[r.c-1])||[]).length;refsDoTrecho(r.b,r.c,r.v||1,r.v?(r.w||r.v):n,6).forEach(x=>{const k=x.slice(0,3).join(':');if(!vis.has(k)){vis.add(k);out.push(x)}})}return out.slice(0,6)}
+/* ---------- anotações ---------- */
+function ebdLimpa(html){const t=document.createElement('template');t.innerHTML=String(html||'');
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1){c.remove();return}
+    if(!EBD_TAGS.has(c.tagName)){if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|SVG|MATH|IMG|VIDEO|AUDIO)$/.test(c.tagName)){c.remove();return}walk(c);c.replaceWith(...c.childNodes);return}
+    [...c.attributes].forEach(a=>c.removeAttribute(a.name));walk(c)})};walk(t.content);
+  const d=document.createElement('div');d.appendChild(t.content);return d.innerHTML.replace(/(<br>\s*){3,}/g,'<br><br>').trim()}
+function ebdVazio(html){const d=document.createElement('div');d.innerHTML=html||'';return!d.textContent.trim()}
+function ebdNotaHTML(html){const d=document.createElement('div');d.innerHTML=ebdLimpa(html);
+  const tw=document.createTreeWalker(d,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+  ns.forEach(n=>{const t=n.nodeValue,R=achaRefs(t);if(!R.length)return;const sp=document.createElement('span');sp.innerHTML=ebdLink(t);n.replaceWith(...sp.childNodes)});return d.innerHTML}
+function ebdKey(s){return EBQ.r+':'+EBQ.l+':'+s}
+function ebdNotaBloco(s){ebdSt();const k=ebdKey(s),h=S.ebdN[k];
+  if(EBQ.ed===k)return `<div class="ebd-ed" data-ek="${esc(k)}"><div class="ebd-tb" role="toolbar" aria-label="Formatação">
+    <button type="button" data-ecmd="bold" title="Negrito"><b>B</b></button><button type="button" data-ecmd="italic" title="Itálico"><i>I</i></button>
+    <button type="button" data-ecmd="h2" title="Título">H2</button><button type="button" data-ecmd="h3" title="Subtítulo">H3</button>
+    <button type="button" data-ecmd="ul" title="Lista">•≡</button><button type="button" data-ecmd="ol" title="Lista numerada">1≡</button>
+    <button type="button" data-ecmd="quote" title="Citação">❝</button><button type="button" data-ecmd="undo" title="Desfazer">↶</button><button type="button" data-ecmd="redo" title="Refazer">↷</button></div>
+    <div class="ebd-area" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Sua anotação" data-ph="Escreva sua anotação… Referências como Jo 3:16 viram links.">${h?ebdLimpa(h):''}</div>
+    <div class="ebd-ed-ft"><span class="ebd-sv" aria-live="polite">${h?'Salvo neste aparelho':'Ainda não salvo'}</span><button type="button" class="btn" data-eok="${esc(k)}">Concluir</button></div></div>`;
+  if(h&&!ebdVazio(h))return `<div class="ebd-nota"><div class="ebd-nota-hd">Minha anotação</div><div class="ebd-nota-tx">${ebdNotaHTML(h)}</div><div class="ebd-nota-ac"><button type="button" class="sm" data-eed="${esc(k)}">Editar</button><button type="button" class="sm" data-edel="${esc(k)}">Excluir</button></div></div>`;
+  return `<button type="button" class="ebd-add" data-eed="${esc(k)}">＋ Adicionar anotação</button>`}
+let ebdTm=0;
+function ebdSalvarEd(box){if(!box)return;const k=box.dataset.ek,a=box.querySelector('.ebd-area'),h=ebdLimpa(a.innerHTML);ebdSt();if(ebdVazio(h))delete S.ebdN[k];else S.ebdN[k]=h;save();const s=box.querySelector('.ebd-sv');if(s)s.textContent='Salvo neste aparelho'}
+/* ---------- telas ---------- */
+function renderEbd(){const box=$('ebqBox');if(!box)return;
+  if(!FJ['d/ebd.json']){box.innerHTML='<p class="note">Preparando Escola Bíblica…</p>';fj('d/ebd.json').then(renderEbd).catch(()=>{box.innerHTML='<p class="status err">Não foi possível carregar a Escola Bíblica.</p>'});return}
+  ebdSt();const r=EBQ.r&&ebdRev(EBQ.r);if(EBQ.v!=='lib'&&!r)EBQ.v='lib';
+  if(EBQ.v==='lib')return ebdLib(box);if(EBQ.v==='rev')return ebdRevista(box,r);return ebdLicaoTela(box,r)}
+function ebdLib(box){const q=EBQ.q.trim().toLowerCase(),f=EBQ.f;
+  const lst=ebdRevs().filter(r=>(f==='todas'||(f==='minhas'?r.mine:r.p===f))&&(!q||[r.t,r.s,r.p,r.ed,r.com,r.ano,BOOKS[r.b]&&BOOKS[r.b].n].join(' ').toLowerCase().includes(q)));
+  box.innerHTML=`<div class="ebd-aviso"><b>Material de apoio</b>Este conteúdo complementa seus estudos e o preparo da aula. Ele não substitui nem reproduz a revista oficial da sua igreja.</div>
+  <div class="ebd-busca"><input type="search" id="ebdQ" placeholder="Buscar revista, livro, editora ou ano" value="${esc(EBQ.q)}" aria-label="Buscar revista"></div>
+  <div class="ebd-fil" role="tablist">${[['todas','Todas'],['Adultos','Adultos'],['Jovens','Jovens'],['minhas','Minhas revistas']].map(([k,n])=>`<button type="button" role="tab" aria-selected="${f===k}" class="${f===k?'on':''}" data-ef="${k}">${n}</button>`).join('')}</div>
+  <h3 class="ebd-h">Biblioteca EBD<small>Revistas disponíveis</small></h3>
+  <div class="ebd-grid">${lst.map(r=>`<button type="button" class="ebd-rc" data-er="${esc(r.id)}">${ebdCapa(r)}<span class="ebd-tg">${esc(ebdTags(r))}</span><b>${esc(r.t)}</b><span class="ebd-sb">${esc(r.s||'')}</span><span class="ebd-cm">${r.mine?'Cadastrada por você'+(r.ed?' · '+esc(r.ed):''):'Material de apoio: Equipe Foco na Palavra'}</span><span class="ebd-vl">Ver lições ›</span></button>`).join('')||`<p class="note">Nenhuma revista encontrada${q?' para “'+esc(EBQ.q)+'”':''}.</p>`}
+    <button type="button" class="ebd-rc ebd-nova" id="ebdNova"><span class="ebd-mais">＋</span><b>Cadastrar a revista da minha igreja</b><span class="ebd-sb">Digite o título, as datas e as leituras de cada lição. O app monta o material de apoio com o texto bíblico, o original e as referências.</span></button></div>`}
+function ebdRevista(box,r){ebdSt();const notas=k=>Object.keys(S.ebdN).filter(x=>x.startsWith(r.id+':'+k+':')).length;
+  box.innerHTML=`<button type="button" class="ebd-vol" data-ev="lib">‹ Biblioteca</button>
+  <div class="ebd-rh">${ebdCapa(r,1)}<div><span class="ebd-tg">${esc(ebdTags(r))}</span><span class="ebd-ey">Revista do trimestre</span><h3>${esc(r.t)}</h3><p class="ebd-sb">${esc(r.s||'')}</p>${r.desc?`<p>${esc(r.desc)}</p>`:''}
+    <p class="note" style="margin:.4rem 0 0">${r.mine?`${r.ed?'Editora: '+esc(r.ed)+' · ':''}${r.com?'Comentarista: '+esc(r.com):''}`:'Material de apoio preparado pela Equipe Foco na Palavra'}</p>
+    ${r.mine?`<div class="ebd-ac"><button type="button" class="sm" id="ebdEditR">Editar revista</button><button type="button" class="sm" id="ebdDelR">Excluir revista</button></div>`:''}</div></div>
+  <div class="ebd-aviso fina">Use estas lições como material complementar à revista oficial.</div>
+  <h3 class="ebd-h">Conteúdo da revista<small>Lições do trimestre</small></h3>
+  <div class="ebd-ls">${(r.l||[]).map((L,k)=>{const d=ebdData(r,k),n=notas(k);return `<button type="button" class="ebd-lc" data-el="${k}"><span class="ebd-ln">Lição ${k+1}</span><span class="ebd-ld">${esc(L.d?ebdDataTxt(parse(L.d)):ebdDataTxt(d))}</span><b>${esc(L.t)}</b>${L.vp?`<span class="ebd-lr">${esc(L.vp)}</span>`:''}<span class="ebd-lx">${esc(L.lb||'')}${n?` · ✎ ${n} anotaç${n>1?'ões':'ão'}`:''}</span></button>`}).join('')||'<p class="note">Nenhuma lição cadastrada ainda.</p>'}
+  ${r.mine&&(r.l||[]).length<13?`<button type="button" class="ebd-lc ebd-nova" id="ebdNovaL"><span class="ebd-mais">＋</span><b>Adicionar lição ${(r.l||[]).length+1}</b></button>`:''}</div>`}
+function ebdSec(s,h,corpo,cls){return `<section class="ebd-s${cls?' '+cls:''}" data-es="${s}">${h}${corpo}${ebdNotaBloco(s)}</section>`}
+function ebdLicaoTela(box,r){const k=EBQ.l,L=ebdLicao(r,k);if(!L){EBQ.v='rev';return renderEbd()}
+  const pr=EBQ.r+':'+k;if(EBQ.prep!==pr){box.innerHTML='<div class="ebd-load"><i></i><p>Preparando Escola Bíblica…</p></div>';
+    ebdPreparar(r,k).then(()=>{EBQ.prep=pr;if(EBQ.v==='lic'&&EBQ.r===r.id&&EBQ.l===k)renderEbd()}).catch(()=>{box.innerHTML='<p class="status err">Não foi possível carregar esta lição. Verifique a conexão na primeira abertura.</p>'});return}
+  const d=L.d?parse(L.d):ebdData(r,k),TA=ebdRefs(L.ta)[0],LB=ebdRefs(L.lb)[0],sem=ebdSemana(L);
+  const cab=`<button type="button" class="ebd-vol" data-ev="rev">‹ ${esc(r.t)}</button>
+   <header class="ebd-lh"><span class="ebd-ey">Material de apoio · Lição ${k+1}${d?' · '+esc(ebdDataTxt(d)):''}</span><h3>${esc(L.t)}</h3><span class="ebd-sb">${esc(r.mine?(r.ed||'Minha revista'):'Foco na Palavra')} · ${esc(r.p||'')}</span>
+   <p class="ebd-ok">Exibindo o material de apoio preparado para esta lição.</p>
+   <nav class="ebd-pn">${k>0?`<button type="button" class="sm" data-el="${k-1}">‹ Lição ${k}</button>`:'<span></span>'}${k<r.l.length-1?`<button type="button" class="sm" data-el="${k+1}">Lição ${k+2} ›</button>`:''}</nav></header>`;
+  const ta=TA?ebdSec('ta',`<h4 class="ebd-k">Texto áureo</h4>`,`<blockquote class="ebd-q">“${ebdVers(TA.b,TA.c,TA.v,TA.w).replace(/<sup>\d+<\/sup>/g,'')}”<cite><button type="button" class="ebd-ref" data-pv="${TA.b}:${TA.c}:${TA.v}:${TA.w}">${esc(TA.txt)}</button></cite></blockquote>`,'ebd-card'):'';
+  const vp=L.vp?ebdSec('vp',`<h4 class="ebd-k">Verdade prática</h4>`,`<p class="ebd-vp">${ebdLink(L.vp)}</p>`,'ebd-card'):'';
+  const ls=sem.length?ebdSec('ls',`<h4 class="ebd-k">Prepare-se durante a semana<small>Leitura semanal</small></h4>`,`<div class="ebd-sem">${sem.slice(0,6).map((x,i)=>{const[b,c,v,e]=x,ref=rl(b,c,v,e&&e>v?e:0),t=ebdPeri(b,c,v);return `<button type="button" class="ebd-dia" data-pv="${b}:${c}:${v}:${e&&e>v?e:0}"><span>${EBD_DIAS[i]}</span><b>${esc(ref)}</b><small>${esc(t||BOOKS[b].n)}</small></button>`}).join('')}</div>`):'';
+  const lb=LB?ebdSec('lb',`<h4 class="ebd-k">Leitura bíblica em classe<small>${esc(LB.txt)} · ${esc((TR[S.trad]||[''])[0])}</small></h4>`,`<div class="ebd-lt">${ebdVers(LB.b,LB.c,LB.v,LB.w)}</div><button type="button" class="sm" data-go="${LB.b}:${LB.c}:${LB.v||1}">Abrir na Bíblia</button>`):'';
+  const B=LB?BOOKS[LB.b]:null,Le=LB&&FJ['d/le.json']?FJ['d/le.json'][LB.b]:null;
+  const intro=ebdSec('in',`<h4 class="ebd-k">Introdução</h4>`,`${L.in?`<p>${ebdLink(L.in)}</p>`:''}${LB?`<p>${esc(B.n)} — ${Le?esc(Le.t):''} ${LB.v?`A leitura desta lição está em ${ebdLink(LB.txt)}${ebdPeri(LB.b,LB.c,LB.v)?', no trecho “'+esc(ebdPeri(LB.b,LB.c,LB.v))+'”':''}.`:''}</p>`:''}${!L.in&&!LB?'<p class="note">Cadastre a leitura bíblica da lição para ver o material de apoio.</p>':''}`);
+  const ROM=['I','II','III','IV','V'];
+  const tps=L.tp.map((t,i)=>{const R=ebdRefs(t.r),r0=R[0];let sub=[],n=1;
+    if(r0){const heb=r0.b<39,C=FJ[heb?'d/concH.json':'d/concG.json'],D=OD(r0.b),nv=(((PT(r0.b)||[])[r0.c-1])||[]).length,f=r0.v?(r0.w||r0.v):nv,ini=r0.v||1;
+      const per=[...new Set(R.flatMap(x=>secoes(x.b,x.c).filter(s=>s.f>=(x.v||1)&&s.i<=(x.v?(x.w||x.v):999)).map(s=>s.t)))];
+      let best=ini,bs=-1;for(let v=ini;v<=f;v++){const q=(((D&&D.x||[])[r0.c-1]||[])[v-1]||[]).length;if(q>bs){bs=q;best=v}}
+      sub.push(`<h5>${n++}. O texto</h5><p>${per.length?`Neste trecho (${ebdLink(t.r)}): ${per.map(esc).join('; ')}.`:`Leia ${ebdLink(t.r)}.`}</p><blockquote class="ebd-qv">${ebdVers(r0.b,r0.c,best,best)}<cite>${esc(rl(r0.b,r0.c,best))}</cite></blockquote>`);
+      if(D&&C){const ch=chavesDoTrecho(r0.b,r0.c,ini,f,C,3);if(ch.length)sub.push(`<h5>${n++}. Palavras do original</h5><ul class="ebd-pw">${ch.map(o=>{const Lx=lxOf(D.lx,o.w[3])||[],pt=Lx[2]||(Lx[1]||'').replace(/_/g,' ');return `<li><span class="${heb?'heb':'grk'}" dir="${heb?'rtl':'ltr'}">${esc(Lx[0]||limpaOr(o.w[0]))}</span> <i>${esc(o.w[1])}</i> <span class="lp-code">${esc(scode(o.w[3]))}</span> — ${esc(pt)}${o.t<99999?` <span class="note">(${o.t===1?'só aqui na Bíblia':o.t+' versículos na Bíblia'})</span>`:''}</li>`}).join('')}</ul>`)}}
+    if(t.ob)sub.push(`<h5>Observação teológica</h5><p>${ebdLink(t.ob)}</p>`);
+    if(t.ap)sub.push(`<h5>Aplicação</h5><p class="ebd-apl">${ebdLink(t.ap)}</p>`);
+    const rb=R.map(x=>`<div class="ebd-rf"><button type="button" class="ebd-ref" data-pv="${x.b}:${x.c}:${x.v}:${x.w}">${esc(x.txt)}</button><p>${ebdVers(x.b,x.c,x.v,x.w)}</p></div>`).join('');
+    const rr=ebdRelac(t.r).map(x=>{const[b,c,v,e]=x;return `<div class="ebd-rf"><button type="button" class="ebd-ref" data-pv="${b}:${c}:${v}:${e&&e>v?e:0}">${esc(rl(b,c,v,e&&e>v?e:0))}</button><p>${ebdVers(b,c,v,e)}</p></div>`}).join('');
+    return ebdSec('t'+i,`<h4 class="ebd-tp"><span>${ROM[i]||i+1}.</span> ${esc(t.t)}</h4>`,`${sub.join('')}
+      <details class="ebd-det"><summary>Referências bíblicas</summary>${rb||'<p class="note">—</p>'}</details>
+      ${rr?`<details class="ebd-det"><summary>Referências relacionadas</summary>${rr}</details>`:''}`)}).join('');
+  const cc=ebdSec('cc',`<h4 class="ebd-k">Conclusão</h4>`,`<p>${L.vp?ebdLink(L.vp)+' ':''}Revise as anotações da semana e leve para a classe uma pergunta e um testemunho sobre o que você aprendeu.</p>`);
+  box.innerHTML=`<article class="ebd-lic">${cab}<div class="ebd-cards">${ta}${vp}</div>${ls}${lb}${intro}${tps}${cc}</article>`;
+  const a=box.querySelector('.ebd-area');if(a){a.focus();try{const s=getSelection();s.selectAllChildren(a);s.collapseToEnd()}catch(e){}}}
+/* ---------- popup de versículo (vale para toda a Escola Bíblica) ---------- */
+async function ebdPop(pv){const[b,c,v,w]=pv.split(':').map(Number);let el=$('vpop');if(!el){el=document.createElement('div');el.id='vpop';el.className='vpop';document.body.appendChild(el)}
+  el.hidden=false;el.innerHTML=`<div class="vpop-c" role="dialog" aria-modal="true" aria-label="Versículo"><div class="vpop-hd"><b>${esc(rl(b,c,v,w))}</b><button type="button" class="vpop-x" aria-label="Fechar">✕</button></div><div class="vpop-t">Carregando…</div><div class="vpop-ac"><button type="button" class="btn" data-go="${b}:${c}:${v||1}">Ler contexto</button></div></div>`;
+  try{await getPT(b);el.querySelector('.vpop-t').innerHTML=ebdVers(b,c,v,w)||'—';el.querySelector('.vpop-t').insertAdjacentHTML('beforeend',`<small>${esc((TR[S.trad]||[''])[0])}</small>`)}catch(e){el.querySelector('.vpop-t').textContent='Não foi possível carregar o texto.'}}
+document.addEventListener('click',e=>{const p=$('vpop');if(!p||p.hidden)return;if(e.target===p||e.target.closest('.vpop-x')||e.target.closest('.vpop [data-go]'))p.hidden=true});
+document.addEventListener('keydown',e=>{const p=$('vpop');if(e.key==='Escape'&&p&&!p.hidden)p.hidden=true});
+/* ---------- formulários: cadastrar revista e lição ---------- */
+function ebdForm(tipo,r,k){let el=$('ebdFm');if(!el){el=document.createElement('div');el.id='ebdFm';el.className='lupa';document.body.appendChild(el)}
+  const L=tipo==='lic'&&k!=null?r.l[k]||{}:{};const v=(x)=>esc(x==null?'':String(x));
+  el.innerHTML=`<div class="lp-box"><div class="lp-hd"><button type="button" class="lp-x" id="ebdFmX" aria-label="Fechar">✕</button><b>${tipo==='rev'?(r?'Editar revista':'Cadastrar revista'):(k!=null&&r.l[k]?'Editar lição '+(k+1):'Nova lição')}</b><span></span></div>
+  <form class="lp-body ebd-fm" id="ebdFmF">${tipo==='rev'?`
+    <p class="note">Digite só os dados que estão na capa e no sumário da sua revista. O texto da revista não é copiado para o app.</p>
+    <label>Título da revista<input name="t" required maxlength="80" value="${v(r&&r.t)}"></label>
+    <label>Subtítulo ou tema<input name="s" maxlength="120" value="${v(r&&r.s)}"></label>
+    <div class="ebd-2"><label>Público<select name="p">${['Adultos','Jovens','Adolescentes','Juniores','Juvenis','Discipulado','Outro'].map(x=>`<option${r&&r.p===x?' selected':''}>${x}</option>`).join('')}</select></label>
+    <label>Trimestre<select name="tri">${[1,2,3,4].map(x=>`<option value="${x}"${r&&+r.tri===x?' selected':''}>${x}º</option>`).join('')}</select></label></div>
+    <div class="ebd-2"><label>Ano<input name="ano" inputmode="numeric" maxlength="4" value="${v(r?r.ano:new Date().getFullYear())}"></label>
+    <label>Data da lição 1<input name="d0" type="date" value="${v(r&&r.d0)}"></label></div>
+    <div class="ebd-2"><label>Editora<input name="ed" maxlength="60" value="${v(r&&r.ed)}"></label><label>Comentarista<input name="com" maxlength="60" value="${v(r&&r.com)}"></label></div>
+    <label>Livro principal (para a capa)<select name="b"><option value="-1">—</option>${BOOKS.map((B,i)=>`<option value="${i}"${r&&+r.b===i?' selected':''}>${esc(B.n)}</option>`).join('')}</select></label>`:`
+    <label>Título da lição<input name="t" required maxlength="100" value="${v(L.t)}"></label>
+    <label>Data<input name="d" type="date" value="${v(L.d||(()=>{const d=ebdData(r,k==null?r.l.length:k);return d?ymd(d):''})())}"></label>
+    <label>Leitura bíblica em classe<input name="lb" required placeholder="Ex.: Dt 8:1-10" value="${v(L.lb)}"></label>
+    <label>Texto áureo (referência)<input name="ta" placeholder="Ex.: Dt 8:3" value="${v(L.ta)}"></label>
+    <label>Verdade prática (com suas palavras)<textarea name="vp" rows="2" maxlength="300">${v(L.vp)}</textarea></label>
+    <fieldset><legend>Leitura semanal (opcional)</legend><p class="note" style="margin:0 0 .4rem">Deixe em branco para o app sugerir referências ligadas ao texto.</p><div class="ebd-6">${EBD_DIAS.map((n,i)=>`<label>${n}<input name="ls${i}" placeholder="Ref." value="${v((L.ls||[])[i])}"></label>`).join('')}</div></fieldset>`}
+    <p class="status" id="ebdFmSt"></p><div class="ebd-ac"><button class="btn" type="submit">Salvar</button>${tipo==='lic'&&k!=null&&r.l[k]?`<button type="button" class="sm" id="ebdDelL">Excluir lição</button>`:''}</div></form></div>`;
+  el.hidden=false;document.body.style.overflow='hidden';
+  const fechar=()=>{el.hidden=true;document.body.style.overflow=''};
+  $('ebdFmX').onclick=fechar;
+  const dl=$('ebdDelL');if(dl)dl.onclick=()=>{if(!dl.classList.contains('arm')){dl.classList.add('arm');dl.textContent='Toque de novo para excluir';return}
+    const R=S.ebdR.find(x=>x.id===r.id);R.l.splice(k,1);Object.keys(S.ebdN).filter(x=>x.startsWith(r.id+':')).forEach(x=>delete S.ebdN[x]);save();fechar();EBQ.v='rev';renderEbd()};
+  $('ebdFmF').onsubmit=ev=>{ev.preventDefault();const f=new FormData(ev.target),g=n=>String(f.get(n)||'').trim(),st=$('ebdFmSt');ebdSt();
+    if(tipo==='rev'){const o={t:g('t'),s:g('s'),p:g('p'),tri:+g('tri'),ano:g('ano').replace(/\D/g,'').slice(0,4),d0:g('d0'),ed:g('ed'),com:g('com'),b:+g('b')};if(!o.t){st.textContent='Digite o título.';return}
+      if(r){Object.assign(S.ebdR.find(x=>x.id===r.id),o)}else{const id='u'+Date.now().toString(36);const cs=[['#5c1a24','#b8892a'],['#1f3a5c','#d9a441'],['#2e4a32','#d6b25e'],['#3b2a52','#e0b65a'],['#4a3320','#e3bd62']];S.ebdR.push(Object.assign({id,cor:cs[S.ebdR.length%cs.length],l:[]},o));EBQ.r=id}
+      save();fechar();EBQ.v='rev';renderEbd();return}
+    const lb=g('lb');if(!ebdRefs(lb).length){st.textContent='Não reconheci a leitura bíblica. Escreva como “Dt 8:1-10” ou “Deuteronômio 8:1-10”.';return}
+    const ta=g('ta');if(ta&&!ebdRefs(ta).length){st.textContent='Não reconheci o texto áureo. Escreva como “Dt 8:3”.';return}
+    const o={t:g('t'),d:g('d'),lb,ta,vp:g('vp'),ls:EBD_DIAS.map((_,i)=>g('ls'+i))};if(!o.ls.some(Boolean))delete o.ls;
+    const R=S.ebdR.find(x=>x.id===r.id);if(k!=null&&R.l[k])R.l[k]=o;else R.l.push(o);save();EBQ.prep=0;fechar();renderEbd()}}
+/* ---------- eventos ---------- */
+document.addEventListener('input',e=>{if(e.target.id==='ebdQ'){EBQ.q=e.target.value;const p=e.target.selectionStart;renderEbd();const q=$('ebdQ');if(q){q.focus();try{q.setSelectionRange(p,p)}catch(err){}}return}
+  const a=e.target.closest&&e.target.closest('.ebd-area');if(a){const box=a.closest('.ebd-ed'),s=box.querySelector('.ebd-sv');s.textContent='Alterações locais';clearTimeout(ebdTm);ebdTm=setTimeout(()=>ebdSalvarEd(box),700)}});
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-ecmd]'))e.preventDefault()});
+document.addEventListener('click',e=>{const sec=$('ebd');if(!sec||sec.hidden)return;const t=e.target;
+  const pv=t.closest('#ebd [data-pv]');if(pv){ebdPop(pv.dataset.pv);return}
+  const f=t.closest('[data-ef]');if(f){EBQ.f=f.dataset.ef;renderEbd();return}
+  const er=t.closest('[data-er]');if(er){EBQ.r=er.dataset.er;EBQ.v='rev';EBQ.ed=null;renderEbd();sec.scrollIntoView({block:'start'});return}
+  const el=t.closest('[data-el]');if(el){EBQ.l=+el.dataset.el;EBQ.v='lic';EBQ.ed=null;renderEbd();sec.scrollIntoView({block:'start'});return}
+  const ev=t.closest('[data-ev]');if(ev){const ed=sec.querySelector('.ebd-ed');if(ed)ebdSalvarEd(ed);EBQ.v=ev.dataset.ev;EBQ.ed=null;renderEbd();sec.scrollIntoView({block:'start'});return}
+  if(t.closest('#ebdNova')){ebdForm('rev',null);return}
+  if(t.closest('#ebdEditR')){ebdForm('rev',ebdRev(EBQ.r));return}
+  if(t.closest('#ebdNovaL')){ebdForm('lic',ebdRev(EBQ.r),null);return}
+  const dr=t.closest('#ebdDelR');if(dr){if(!dr.classList.contains('arm')){dr.classList.add('arm');dr.textContent='Toque de novo para excluir';setTimeout(()=>{dr.classList.remove('arm');dr.textContent='Excluir revista'},4000);return}
+    S.ebdR=S.ebdR.filter(x=>x.id!==EBQ.r);Object.keys(S.ebdN).filter(x=>x.startsWith(EBQ.r+':')).forEach(x=>delete S.ebdN[x]);save();EBQ.v='lib';EBQ.r=null;renderEbd();return}
+  const ed=t.closest('[data-eed]');if(ed){const o=sec.querySelector('.ebd-ed');if(o)ebdSalvarEd(o);EBQ.ed=ed.dataset.eed;const y=scrollY;renderEbd();scrollTo(0,y);return}
+  const ok=t.closest('[data-eok]');if(ok){clearTimeout(ebdTm);ebdSalvarEd(ok.closest('.ebd-ed'));EBQ.ed=null;const y=scrollY;renderEbd();scrollTo(0,y);return}
+  const del=t.closest('[data-edel]');if(del){if(!del.classList.contains('arm')){del.classList.add('arm');del.textContent='Confirmar exclusão';setTimeout(()=>{del.classList.remove('arm');del.textContent='Excluir'},4000);return}
+    delete S.ebdN[del.dataset.edel];save();const y=scrollY;renderEbd();scrollTo(0,y);return}
+  const cm=t.closest('[data-ecmd]');if(cm){const a=cm.closest('.ebd-ed').querySelector('.ebd-area');a.focus();const c=cm.dataset.ecmd;
+    const m={bold:['bold'],italic:['italic'],h2:['formatBlock','<h2>'],h3:['formatBlock','<h3>'],ul:['insertUnorderedList'],ol:['insertOrderedList'],quote:['formatBlock','<blockquote>'],undo:['undo'],redo:['redo']}[c];
+    if(m){if(m[0]==='formatBlock'){const cur=(document.queryCommandValue('formatBlock')||'').toLowerCase();document.execCommand('formatBlock',false,cur===m[1].slice(1,-1)?'<p>':m[1])}else document.execCommand(m[0],false,null)}
+    a.dispatchEvent(new Event('input',{bubbles:true}));return}});
 
 /* ---------- Mensagem ---------- */
 const cur=()=>S.sermons.find(s=>s.id===S.esb)||S.sermons[0];
@@ -3994,11 +4288,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-medalt]');
   p.orig=base;p.alt=ai;p.ll=[a[1],a[2]];p.n=base+' ('+a[0].replace(' · ponto do mapa','')+')';medDesenhar()});
 
 /* ---------- Navegação ---------- */
-const TABS=['hoje','biblia','estudo','personagens','mapas','medidas','arqueologia','missoes','tempo','acervo','familia','mensagem','ajustes'];
+const TABS=['hoje','biblia','estudo','personagens','mapas','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'];
 
 /* barra inferior (celular) e menu "Mais" */
 const TAB_PAD=['hoje','biblia','estudo','mensagem'];let TAB_MAIN=TAB_PAD.slice(),TAB_EDIT=false,TAB_CUR='hoje';
-try{const t=JSON.parse(localStorage.getItem('fnp-tabbar')||'null');if(Array.isArray(t)&&t.length&&t.length<=4)TAB_MAIN=t.filter(x=>['hoje','biblia','estudo','personagens','mapas','medidas','arqueologia','missoes','tempo','acervo','familia','mensagem','ajustes'].includes(x))}catch(e){}
+try{const t=JSON.parse(localStorage.getItem('fnp-tabbar')||'null');if(Array.isArray(t)&&t.length&&t.length<=4)TAB_MAIN=t.filter(x=>['hoje','biblia','estudo','personagens','mapas','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'].includes(x))}catch(e){}
 if(!TAB_MAIN.length)TAB_MAIN=TAB_PAD.slice();
 function salvarTabbar(){try{localStorage.setItem('fnp-tabbar',JSON.stringify(TAB_MAIN))}catch(e){}}
 const TAB_NOME=t=>{const a=document.querySelector(`nav:not(.tabbar) a[data-t="${t}"]`);return a?a.textContent.trim():t};
@@ -4022,7 +4316,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('maisSheet').hid
 try{const t0=location.hash.slice(1);renderTabbar(TABS.includes(t0)?t0:'hoje')}catch(e){}
 
 function go(t){if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);show(t)}
-function show(t){if(!TABS.includes(t))t='hoje';try{renderTabbar(t)}catch(e){}TABS.forEach(x=>{const el=$(x);el.hidden=x!==t;el.classList.remove('enter');if(x===t){void el.offsetWidth;el.classList.add('enter')}});renderVbar();if(t==='ajustes')renderAjustes();if(t==='familia')renderFamilia();if(t==='medidas')renderTpl();if(t==='arqueologia')renderArq();if(t==='missoes'){renderMissoes();const rf=$('msRefs');if(rf&&!rf.innerHTML)rf.innerHTML=refBtns('Mt 24:14; Mt 28:19-20; Rm 10:14-15; Ap 7:9; Hb 13:3')}if(t==='tempo')renderTempoVis();if(t==='acervo')renderAcervo();if(t==='ajustes')renderOff();renderAud();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='mapas')renderGeo()}
+function show(t){if(!TABS.includes(t))t='hoje';try{renderTabbar(t)}catch(e){}TABS.forEach(x=>{const el=$(x);el.hidden=x!==t;el.classList.remove('enter');if(x===t){void el.offsetWidth;el.classList.add('enter')}});renderVbar();if(t==='ajustes')renderAjustes();if(t==='familia')renderFamilia();if(t==='ebd')renderEbd();if(t==='medidas')renderTpl();if(t==='arqueologia')renderArq();if(t==='missoes'){renderMissoes();const rf=$('msRefs');if(rf&&!rf.innerHTML)rf.innerHTML=refBtns('Mt 24:14; Mt 28:19-20; Rm 10:14-15; Ap 7:9; Hb 13:3')}if(t==='tempo')renderTempoVis();if(t==='acervo')renderAcervo();if(t==='ajustes')renderOff();renderAud();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='mapas')renderGeo()}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 /* se um arquivo não carregar, oferece tentar de novo (sem perder o que já foi feito) */
 const RETRY_RX=/^Não foi possível carregar/;

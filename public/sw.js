@@ -1,5 +1,5 @@
 /* Foco na Palavra - funcionamento sem internet */
-const V='fnp-app-v30',DADOS='fnp-dados',MAPA='fnp-mapa';
+const V='fnp-app-v31',DADOS='fnp-dados',MAPA='fnp-mapa';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','vendor/leaflet.js','vendor/jspdf.umd.min.js','d/vd.json','d/devo.json','d/ens.json','d/datas.json','d/ep.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('fnp-app-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
