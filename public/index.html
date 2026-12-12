@@ -1136,6 +1136,8 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ebd-lc .ebd-ln{color:var(--gold)}}
 :root[data-theme=dark] .ebd-lc .ebd-ln{color:var(--gold)}
+
+.ebd-lt-r{font:700 13px/1.2 Inter,sans-serif;color:var(--gold);margin:12px 0 4px!important}
 </style>
 
 <header class="band"><div class="wrap">
@@ -2693,7 +2695,7 @@ async function ebdPreparar(r,k){const L=ebdLicao(r,k);const refs=[...ebdRefs(L.l
   const bs=new Set(refs.map(x=>x.b));await fj('d/ep.json');await Promise.all([...bs].flatMap(b=>[getPT(b),getO(b),fj(b<39?'d/concH.json':'d/concG.json')]));
   const L2=ebdLicao(r,k),mais=new Set();ebdSemana(L2).forEach(x=>mais.add(x[0]));L2.tp.forEach(t=>ebdRelac(t.r).forEach(x=>mais.add(x[0])));
   await Promise.all([...mais].filter(b=>!PT(b)).map(b=>getPT(b)))}
-function ebdSemana(L){if(L.ls&&L.ls.filter(Boolean).length){return L.ls.filter(Boolean).flatMap(s=>ebdRefs(s).slice(0,1)).map(x=>[x.b,x.c,x.v||1,x.w||0])}
+function ebdSemana(L){if(L.ls&&L.ls.filter(Boolean).length){return L.ls.filter(Boolean).flatMap(s=>ebdRefs(s).slice(0,1).map(x=>[x.b,x.c,x.v||1,x.w||0,s]))}
   const R=ebdRefs(L.lb);if(!R.length||!OD(R[0].b))return[];const r=R[0],n=(((PT(r.b)||[])[r.c-1])||[]).length;return refsDoTrecho(r.b,r.c,r.v||1,r.v?(r.w||r.v):n,6)}
 function ebdRelac(s){const out=[],vis=new Set();for(const r of ebdRefs(s)){if(!OD(r.b))continue;const n=(((PT(r.b)||[])[r.c-1])||[]).length;refsDoTrecho(r.b,r.c,r.v||1,r.v?(r.w||r.v):n,6).forEach(x=>{const k=x.slice(0,3).join(':');if(!vis.has(k)){vis.add(k);out.push(x)}})}return out.slice(0,6)}
 /* ---------- anotações ---------- */
@@ -2735,7 +2737,7 @@ function ebdLib(box){const q=EBQ.q.trim().toLowerCase(),f=EBQ.f;
 function ebdRevista(box,r){ebdSt();const notas=k=>Object.keys(S.ebdN).filter(x=>x.startsWith(r.id+':'+k+':')).length;
   box.innerHTML=`<button type="button" class="ebd-vol" data-ev="lib">‹ Biblioteca</button>
   <div class="ebd-rh">${ebdCapa(r,1)}<div><span class="ebd-tg">${esc(ebdTags(r))}</span><span class="ebd-ey">Revista do trimestre</span><h3>${esc(r.t)}</h3><p class="ebd-sb">${esc(r.s||'')}</p>${r.desc?`<p>${esc(r.desc)}</p>`:''}
-    <p class="note" style="margin:.4rem 0 0">${r.ed?'Editora: '+esc(r.ed):''}${r.com?' · Comentarista: '+esc(r.com):''}${r.mine?'':`<br>${r.prov?'Os títulos destas lições são provisórios: a lista oficial ainda não foi cadastrada.':'Títulos e datas conforme a revista oficial.'} Material de apoio preparado pela Equipe Foco na Palavra.`}</p>
+    <p class="note" style="margin:.4rem 0 0">${r.ed?'Editora: '+esc(r.ed):''}${r.com?' · Comentarista: '+esc(r.com):''}${r.mine?'':`<br>${r.prov?'Os títulos destas lições são provisórios: a lista oficial ainda não foi cadastrada.':'Títulos, datas e leituras bíblicas conforme a revista oficial.'} Material de apoio preparado pela Equipe Foco na Palavra.`}</p>
     ${r.mine?`<div class="ebd-ac"><button type="button" class="sm" id="ebdEditR">Editar revista</button><button type="button" class="sm" id="ebdDelR">Excluir revista</button></div>`:''}</div></div>
   <div class="ebd-aviso fina">Use estas lições como material complementar à revista oficial.</div>
   <h3 class="ebd-h">Conteúdo da revista<small>Lições do trimestre</small></h3>
@@ -2748,12 +2750,12 @@ function ebdLicaoTela(box,r){const k=EBQ.l,L=ebdLicao(r,k);if(!L){EBQ.v='rev';re
   const d=L.d?parse(L.d):ebdData(r,k),TA=ebdRefs(L.ta)[0],LB=ebdRefs(L.lb)[0],sem=ebdSemana(L);
   const cab=`<button type="button" class="ebd-vol" data-ev="rev">‹ ${esc(r.t)}</button>
    <header class="ebd-lh"><span class="ebd-ey">Material de apoio · Lição ${k+1}${d?' · '+esc(ebdDataTxt(d)):''}</span><h3>${esc(L.t)}</h3><span class="ebd-sb">${esc(r.mine?(r.ed||'Minha revista'):'Material de apoio Foco na Palavra')} · ${esc(r.p||'')}</span>
-   <p class="ebd-ok">Exibindo o material de apoio preparado para esta lição.${r.mine?'':' A leitura, o texto áureo e a verdade prática daqui podem ser diferentes dos da revista oficial.'}</p>
+   <p class="ebd-ok">Exibindo o material de apoio preparado para esta lição.${r.mine?'':' As leituras seguem a revista; a verdade prática e os comentários são do Foco na Palavra.'}</p>
    <nav class="ebd-pn">${k>0?`<button type="button" class="sm" data-el="${k-1}">‹ Lição ${k}</button>`:'<span></span>'}${k<r.l.length-1?`<button type="button" class="sm" data-el="${k+1}">Lição ${k+2} ›</button>`:''}</nav></header>`;
   const ta=TA?ebdSec('ta',`<h4 class="ebd-k">Texto áureo</h4>`,`<blockquote class="ebd-q">“${ebdVers(TA.b,TA.c,TA.v,TA.w).replace(/<sup>\d+<\/sup>/g,'')}”<cite><button type="button" class="ebd-ref" data-pv="${TA.b}:${TA.c}:${TA.v}:${TA.w}">${esc(TA.txt)}</button></cite></blockquote>`,'ebd-card'):'';
   const vp=L.vp?ebdSec('vp',`<h4 class="ebd-k">Verdade prática</h4>`,`<p class="ebd-vp">${ebdLink(L.vp)}</p>`,'ebd-card'):'';
-  const ls=sem.length?ebdSec('ls',`<h4 class="ebd-k">Prepare-se durante a semana<small>Leitura semanal</small></h4>`,`<div class="ebd-sem">${sem.slice(0,6).map((x,i)=>{const[b,c,v,e]=x,ref=rl(b,c,v,e&&e>v?e:0),t=ebdPeri(b,c,v);return `<button type="button" class="ebd-dia" data-pv="${b}:${c}:${v}:${e&&e>v?e:0}"><span>${EBD_DIAS[i]}</span><b>${esc(ref)}</b><small>${esc(t||BOOKS[b].n)}</small></button>`}).join('')}</div>`):'';
-  const lb=LB?ebdSec('lb',`<h4 class="ebd-k">Leitura bíblica em classe<small>${esc(LB.txt)} · ${esc((TR[S.trad]||[''])[0])}</small></h4>`,`<div class="ebd-lt">${ebdVers(LB.b,LB.c,LB.v,LB.w)}</div><button type="button" class="sm" data-go="${LB.b}:${LB.c}:${LB.v||1}">Abrir na Bíblia</button>`):'';
+  const ls=sem.length?ebdSec('ls',`<h4 class="ebd-k">Prepare-se durante a semana<small>Leitura semanal</small></h4>`,`<div class="ebd-sem">${sem.slice(0,6).map((x,i)=>{const[b,c,v,e]=x,ref=x[4]||rl(b,c,v,e&&e>v?e:0),t=ebdPeri(b,c,v);return `<button type="button" class="ebd-dia" data-pv="${b}:${c}:${v}:${e&&e>v?e:0}"><span>${EBD_DIAS[i]}</span><b>${esc(ref)}</b><small>${esc(t||BOOKS[b].n)}</small></button>`}).join('')}</div>`):'';
+  const lb=LB?ebdSec('lb',`<h4 class="ebd-k">Leitura bíblica em classe<small>${esc(L.lb)} · ${esc((TR[S.trad]||[''])[0])}</small></h4>`,`${(()=>{const A=ebdRefs(L.lb);return A.map(x=>`${A.length>1?`<p class="ebd-lt-r">${esc(x.txt)}</p>`:''}<div class="ebd-lt">${ebdVers(x.b,x.c,x.v,x.w)}</div>`).join('')})()}<button type="button" class="sm" data-go="${LB.b}:${LB.c}:${LB.v||1}">Abrir na Bíblia</button>`):'';
   const B=LB?BOOKS[LB.b]:null,Le=LB&&FJ['d/le.json']?FJ['d/le.json'][LB.b]:null;
   const intro=ebdSec('in',`<h4 class="ebd-k">Introdução</h4>`,`${L.in?`<p>${ebdLink(L.in)}</p>`:''}${LB?`<p>${esc(B.n)} — ${Le?esc(Le.t):''} ${LB.v?`A leitura desta lição está em ${ebdLink(LB.txt)}${ebdPeri(LB.b,LB.c,LB.v)?', no trecho “'+esc(ebdPeri(LB.b,LB.c,LB.v))+'”':''}.`:''}</p>`:''}${!L.in&&!LB?'<p class="note">Cadastre a leitura bíblica da lição para ver o material de apoio.</p>':''}`);
   const ROM=['I','II','III','IV','V'];
