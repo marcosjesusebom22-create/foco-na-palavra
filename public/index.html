@@ -1175,6 +1175,9 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 .ma-ft{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 4px}
 .ma-ft .note{flex:1 1 220px;margin:0}
 @media (max-width:560px){.ma-m{grid-template-columns:auto 1fr auto}.ma-m input{grid-column:1/-1}.ma-rf{grid-column:1/-1}}
+.ebd-art{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.ebd-sh{position:absolute;inset:0;z-index:0;background:linear-gradient(to bottom,transparent 42%,color-mix(in srgb,var(--c1) 88%,#000) 74%);pointer-events:none}
+.ebd-capa>b,.ebd-capa>i,.ebd-capa>small{position:relative;z-index:1}.ebd-capa-l{z-index:1}
 /* Genealogias */
 .gn-busca{display:block;margin:0 0 16px}
 .gn-busca input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field,var(--panel));color:var(--ink)}
@@ -2807,8 +2810,59 @@ function ebdRev(id){return ebdRevs().find(r=>r.id===id)}
 function ebdData(r,k){if(!r.d0)return'';const d=parse(r.d0);if(!d)return'';d.setDate(d.getDate()+7*k);return d}
 function ebdDataTxt(d){return d?`${d.getDate()} de ${EBD_MES[d.getMonth()]} de ${d.getFullYear()}`:''}
 function ebdTags(r){return[r.p,r.tri?r.tri+'º trimestre':'',r.ano||''].filter(Boolean).join(' · ')}
+/* ilustrações originais das capas (desenhadas para o Foco na Palavra), em viewBox 300x400; G = dourado da revista, L = claro */
+const EBD_ART={
+// Deuteronômio: o monte, as duas tábuas da Lei e o Jordão
+ad264:(G,L)=>`<g opacity=".9"><path d="M0 250 L70 150 L110 190 L160 105 L215 185 L250 150 L300 215 V400 H0Z" fill="${L}" opacity=".07"/>
+<g stroke="${G}" stroke-width="1.2" opacity=".35">${[...Array(9)].map((_,i)=>`<line x1="150" y1="70" x2="${150+Math.cos(Math.PI*(1.1+i*.1))*170}" y2="${70+Math.sin(Math.PI*(1.1+i*.1))*170}"/>`).join('')}</g>
+<g transform="translate(150 165)"><path d="M-68 60 V-38 a34 34 0 0 1 68 0 V60Z" fill="${L}" fill-opacity=".3" stroke="${G}" stroke-width="3"/><path d="M4 60 V-38 a34 34 0 0 1 68 0 V60Z" fill="${L}" fill-opacity=".3" stroke="${G}" stroke-width="3"/>
+<g stroke="${G}" stroke-width="2.6" opacity="1" stroke-linecap="round">${[-40,-26,-12,2,16,30,44].map(y=>`<line x1="-56" x2="-12" y1="${y}" y2="${y}"/>`).join('')}${[-40,-26,-12,2,16,30,44].map((y,i)=>`<line x1="16" x2="${i%3===2?46:60}" y1="${y}" y2="${y}"/>`).join('')}</g></g>
+<g fill="none" stroke="${G}" stroke-width="2" opacity=".5"><path d="M0 268 q37 -12 75 0 t75 0 t75 0 t75 0"/><path d="M0 284 q37 -12 75 0 t75 0 t75 0 t75 0" opacity=".6"/></g></g>`,
+// Filipenses: a alegria que nasce atrás das grades
+jv264:(G,L)=>`<g><circle cx="150" cy="175" r="78" fill="${G}" opacity=".85"/><circle cx="150" cy="175" r="104" fill="${G}" opacity=".16"/>
+<g stroke="${G}" stroke-width="2" opacity=".4" stroke-linecap="round">${[...Array(16)].map((_,i)=>{const a=i*Math.PI/8;return `<line x1="${150+Math.cos(a)*112}" y1="${175+Math.sin(a)*112}" x2="${150+Math.cos(a)*135}" y2="${175+Math.sin(a)*135}"/>`}).join('')}</g>
+<path d="M78 262 V150 a72 72 0 0 1 144 0 V262" fill="none" stroke="${L}" stroke-width="7" opacity=".9"/>
+<g stroke="${L}" stroke-width="6" opacity=".9">${[102,126,174,198].map(x=>`<line x1="${x}" y1="${x===102||x===198?122:94}" x2="${x}" y2="262"/>`).join('')}<line x1="78" y1="190" x2="222" y2="190"/></g>
+<g fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round" opacity=".95"><path d="M140 120 q7 -8 14 0 q7 -8 14 0"/><path d="M162 82 q5 -6 10 0 q5 -6 10 0"/><path d="M118 96 q4 -5 8 0 q4 -5 8 0"/></g>
+<rect x="60" y="262" width="180" height="8" rx="3" fill="${L}" opacity=".85"/></g>`,
+// Espírito Santo: a pomba que desce e as línguas de fogo
+jz264:(G,L)=>`<g><circle cx="150" cy="140" r="110" fill="${G}" opacity=".14"/>
+<g stroke="${G}" stroke-width="1.5" opacity=".45">${[...Array(7)].map((_,i)=>`<line x1="${90+i*20}" y1="0" x2="${120+i*10}" y2="120"/>`).join('')}</g>
+<g transform="translate(150 118)" fill="${L}"><path d="M0 -18 C-14 -16 -22 -6 -20 6 C-40 -6 -74 -18 -106 -14 C-84 -2 -66 14 -40 22 C-60 26 -72 34 -78 42 C-52 44 -28 40 -10 30 L0 60 L10 30 C28 40 52 44 78 42 C72 34 60 26 40 22 C66 14 84 -2 106 -14 C74 -18 40 -6 20 6 C22 -6 14 -16 0 -18Z" opacity=".95"/><circle cx="0" cy="-26" r="11"/><path d="M-4 -30 l-9 -3 l9 7z" fill="${G}"/></g>
+<g transform="translate(0 196)">${[[80,1],[150,1.25],[220,1]].map(([x,s])=>`<g transform="translate(${x} 0) scale(${s})"><path d="M0 -44 C14 -24 22 -12 18 4 C15 16 6 22 0 22 C-6 22 -15 16 -18 4 C-22 -12 -10 -22 0 -44Z" fill="${G}"/><path d="M0 -14 C7 -4 10 4 7 12 C5 17 2 19 0 19 C-2 19 -5 17 -7 12 C-10 4 -6 -4 0 -14Z" fill="${L}" opacity=".9"/></g>`).join('')}</g></g>`,
+// Reis de Israel: a coroa sobre o trono
+jr264:(G,L)=>`<g><circle cx="150" cy="150" r="105" fill="${G}" opacity=".13"/>
+<g transform="translate(150 236)" fill="${L}" opacity=".22"><rect x="-90" y="0" width="180" height="14" rx="2"/><rect x="-74" y="-14" width="148" height="14" rx="2"/><rect x="-58" y="-28" width="116" height="14" rx="2"/></g>
+<g transform="translate(150 140)"><path d="M-62 40 L-72 -26 L-36 4 L0 -44 L36 4 L72 -26 L62 40Z" fill="${G}" stroke="${L}" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="-64" y="40" width="128" height="20" rx="4" fill="${G}" stroke="${L}" stroke-width="2.5"/>
+<circle cx="0" cy="-48" r="7" fill="${L}"/><circle cx="-72" cy="-30" r="6" fill="${L}"/><circle cx="72" cy="-30" r="6" fill="${L}"/>
+<circle cx="0" cy="50" r="6" fill="${L}" opacity=".9"/><circle cx="-36" cy="50" r="4.5" fill="${L}" opacity=".8"/><circle cx="36" cy="50" r="4.5" fill="${L}" opacity=".8"/><path d="M0 0 l8 14 l-8 14 l-8 -14z" fill="${L}" opacity=".9"/></g>
+<g fill="${L}" opacity=".8">${[[60,90],[245,70],[230,200],[70,215]].map(([x,y])=>`<path d="M${x} ${y-7} l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/>`).join('')}</g></g>`,
+// Zacarias: o candelabro de ouro entre as duas oliveiras (Zc 4)
+ad271:(G,L)=>`<g>${[[48,1],[252,-1]].map(([x,f])=>`<g transform="translate(${x} 250) scale(${f} 1)"><path d="M-4 0 C-2 -40 4 -70 0 -110" stroke="${L}" stroke-width="7" fill="none" opacity=".55" stroke-linecap="round"/>
+<g fill="${L}" opacity=".5">${[[-6,-112,-30],[10,-100,30],[-8,-86,-40],[12,-74,40],[-6,-62,-35],[8,-128,20],[-2,-140,-10]].map(([dx,dy,r])=>`<ellipse cx="${dx}" cy="${dy}" rx="18" ry="6" transform="rotate(${r} ${dx} ${dy})"/>`).join('')}</g></g>`).join('')}
+<circle cx="150" cy="105" r="70" fill="${G}" opacity=".14"/>
+<g transform="translate(150 0)" fill="none" stroke="${G}" stroke-width="5" stroke-linecap="round"><line x1="0" y1="110" x2="0" y2="238"/>${[30,60,90].map(r=>`<path d="M${-r} 110 v18 a${r} ${r} 0 0 0 ${2*r} 0 v-18"/>`).join('')}<path d="M-26 248 h52 l-10 -12 h-32z" fill="${G}"/></g>
+<g transform="translate(150 0)">${[-90,-60,-30,0,30,60,90].map(x=>`<g transform="translate(${x} 104)"><rect x="-8" y="0" width="16" height="7" rx="2" fill="${G}"/><path d="M0 -20 C6 -12 8 -6 6 -1 C5 2 2 3 0 3 C-2 3 -5 2 -6 -1 C-8 -6 -6 -12 0 -20Z" fill="${L}"/></g>`).join('')}</g></g>`,
+// Hebreus: a âncora da alma, firme diante do véu aberto (Hb 6:19)
+jv271:(G,L)=>`<g><path d="M30 20 C60 120 70 200 46 300 L0 300 V20Z" fill="${L}" opacity=".1"/><path d="M270 20 C240 120 230 200 254 300 L300 300 V20Z" fill="${L}" opacity=".1"/>
+<path d="M30 20 C60 120 70 200 46 300" stroke="${G}" stroke-width="2" fill="none" opacity=".6"/><path d="M270 20 C240 120 230 200 254 300" stroke="${G}" stroke-width="2" fill="none" opacity=".6"/>
+<path d="M150 20 L60 300 H240Z" fill="${G}" opacity=".13"/>
+<g transform="translate(150 160)" fill="none" stroke="${L}" stroke-width="9" stroke-linecap="round"><circle cx="0" cy="-74" r="14" stroke-width="7"/><line x1="0" y1="-60" x2="0" y2="74"/><line x1="-34" y1="-36" x2="34" y2="-36" stroke-width="8"/>
+<path d="M-70 30 C-62 62 -32 78 0 78 C32 78 62 62 70 30"/><path d="M-82 40 l12 -12 l8 16" stroke-width="7" stroke-linejoin="round"/><path d="M82 40 l-12 -12 l-8 16" stroke-width="7" stroke-linejoin="round"/></g>
+<path d="M164 -6 C200 30 190 60 164 86" stroke="${G}" stroke-width="3" fill="none" opacity=".7" stroke-dasharray="2 7" stroke-linecap="round"/></g>`,
+// Salmos: a harpa e as notas de louvor
+jr271:(G,L)=>`<g><circle cx="150" cy="160" r="104" fill="${G}" opacity=".15"/>
+<g transform="translate(150 182)"><path d="M-62 92 C-76 30 -70 -48 -40 -96 C-28 -112 -6 -110 8 -96 C26 -78 52 -74 74 -88 C66 -20 58 40 52 92Z" fill="none" stroke="${G}" stroke-width="9" stroke-linejoin="round"/>
+<path d="M-62 92 H52" stroke="${G}" stroke-width="10" stroke-linecap="round"/>
+<g stroke="${L}" stroke-width="2.2" opacity=".9">${[-44,-28,-12,4,20,36].map((x,i)=>`<line x1="${x}" y1="${[-92,-88,-90,-86,-82,-80][i]}" x2="${x}" y2="88"/>`).join('')}</g>
+<circle cx="-40" cy="-96" r="6" fill="${L}"/></g>
+<g fill="${L}" opacity=".9"><g transform="translate(236 110)"><ellipse cx="0" cy="22" rx="9" ry="7" transform="rotate(-20 0 22)"/><rect x="7" y="-14" width="3" height="36"/><path d="M10 -14 q14 6 10 22 q-2 -10 -10 -12z"/></g>
+<g transform="translate(40 150)"><ellipse cx="0" cy="18" rx="8" ry="6" transform="rotate(-20 0 18)"/><ellipse cx="26" cy="12" rx="8" ry="6" transform="rotate(-20 26 12)"/><rect x="6" y="-14" width="3" height="32"/><rect x="32" y="-20" width="3" height="32"/><path d="M6 -14 L35 -20 V-12 L9 -6Z"/></g>
+<g transform="translate(250 220)"><ellipse cx="0" cy="12" rx="7" ry="5" transform="rotate(-20 0 12)"/><rect x="5" y="-12" width="2.6" height="25"/></g></g></g>`
+};
 function ebdCapa(r,big){const c=r.cor||['#5c1a24','#b8892a'],B=BOOKS[r.b],ab=r.cl||(B?B.n:(r.ed||'EBD'));
-  return `<div class="ebd-capa${big?' big':''}" style="--c1:${esc(c[0])};--c2:${esc(c[1])}" aria-hidden="true"><span class="ebd-capa-l">${esc(ab)}</span><b>${esc(r.t)}</b><i></i><small>${esc(r.p||'')}${r.tri?' · '+esc(r.tri)+'º trim. '+esc(r.ano||''):''}</small></div>`}
+  return `<div class="ebd-capa${big?' big':''}" style="--c1:${esc(c[0])};--c2:${esc(c[1])}" aria-hidden="true">${EBD_ART[r.id]?`<svg class="ebd-art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMin slice"><g transform="translate(18 -4) scale(.88)">${EBD_ART[r.id](/^#[0-9a-f]{6}$/i.test(c[1])?c[1]:'#d9a441','#fbf3e4')}</g></svg><span class="ebd-sh"></span>`:''}<span class="ebd-capa-l">${esc(ab)}</span><b>${esc(r.t)}</b><i></i><small>${esc(r.p||'')}${r.tri?' · '+esc(r.tri)+'º trim. '+esc(r.ano||''):''}</small></div>`}
 function ebdRefs(s){return achaRefs(String(s||''))}
 function ebdLink(t){let o='',p=0;t=String(t||'');for(const r of achaRefs(t)){o+=esc(t.slice(p,r.i))+`<button type="button" class="ebd-ref" data-pv="${r.b}:${r.c}:${r.v}:${r.w}">${esc(r.txt)}</button>`;p=r.i+r.len}return o+esc(t.slice(p))}
 function ebdVers(b,c,v,w){const ch=((PT(b)||[])[c-1])||[];if(!v)return ch.map((x,i)=>`<sup>${i+1}</sup>${esc(x)}`).join(' ');const e=Math.min(Math.max(v,w||v),ch.length);let o='';for(let i=v;i<=e;i++)if(ch[i-1])o+=`<sup>${i}</sup>${esc(ch[i-1])} `;return o.trim()}
