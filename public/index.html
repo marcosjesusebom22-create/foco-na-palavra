@@ -1138,6 +1138,8 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 :root[data-theme=dark] .ebd-lc .ebd-ln{color:var(--gold)}
 
 .ebd-lt-r{font:700 13px/1.2 Inter,sans-serif;color:var(--gold);margin:12px 0 4px!important}
+.ebd-pdf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0}
+.ebd-pdf .note{margin:0;font-size:13px}
 /* Genealogias */
 .gn-busca{display:block;margin:0 0 16px}
 .gn-busca input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field,var(--panel));color:var(--ink)}
@@ -2834,6 +2836,7 @@ function ebdRevista(box,r){ebdSt();const notas=k=>Object.keys(S.ebdN).filter(x=>
     <p class="note" style="margin:.4rem 0 0">${r.ed?'Editora: '+esc(r.ed):''}${r.com?' · Comentarista: '+esc(r.com):''}${r.mine?'':`<br>${r.prov?'Os títulos destas lições são provisórios: a lista oficial ainda não foi cadastrada.':(r.lo?'Títulos e datas conforme a revista oficial.':'Títulos, datas e leituras bíblicas conforme a revista oficial.')} Material de apoio preparado pela Equipe Foco na Palavra.`}</p>
     ${r.mine?`<div class="ebd-ac"><button type="button" class="sm" id="ebdEditR">Editar revista</button><button type="button" class="sm" id="ebdDelR">Excluir revista</button></div>`:''}</div></div>
   <div class="ebd-aviso fina">Use estas lições como material complementar à revista oficial.</div>
+  ${(r.l||[]).length?`<div class="ebd-pdf"><button type="button" class="pdfb" data-pdf="ebdrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>PDF da revista inteira</button><span class="note">Todas as lições, com as suas anotações</span><span class="status" id="ebdPdfSt" aria-live="polite"></span></div>`:''}
   <h3 class="ebd-h">Conteúdo da revista<small>Lições do trimestre</small></h3>
   <div class="ebd-ls">${(r.l||[]).map((L,k)=>{const d=ebdData(r,k),n=notas(k);return `<button type="button" class="ebd-lc" data-el="${k}"><span class="ebd-ln">Lição ${k+1}</span><span class="ebd-ld">${esc(L.d?ebdDataTxt(parse(L.d)):ebdDataTxt(d))}</span><b>${esc(L.t)}</b>${L.vp?`<span class="ebd-lr">${esc(L.vp)}</span>`:''}<span class="ebd-lx">${esc(L.lb||'')}${n?` · ✎ ${n} anotaç${n>1?'ões':'ão'}`:''}</span></button>`}).join('')||'<p class="note">Nenhuma lição cadastrada ainda.</p>'}
   ${r.mine&&(r.l||[]).length<13?`<button type="button" class="ebd-lc ebd-nova" id="ebdNovaL"><span class="ebd-mais">＋</span><b>Adicionar lição ${(r.l||[]).length+1}</b></button>`:''}</div>`}
@@ -2845,6 +2848,7 @@ function ebdLicaoTela(box,r){const k=EBQ.l,L=ebdLicao(r,k);if(!L){EBQ.v='rev';re
   const cab=`<button type="button" class="ebd-vol" data-ev="rev">‹ ${esc(r.t)}</button>
    <header class="ebd-lh"><span class="ebd-ey">Material de apoio · Lição ${k+1}${d?' · '+esc(ebdDataTxt(d)):''}</span><h3>${esc(L.t)}</h3><span class="ebd-sb">${esc(r.mine?(r.ed||'Minha revista'):'Material de apoio Foco na Palavra')} · ${esc(r.p||'')}</span>
    <p class="ebd-ok">Exibindo o material de apoio preparado para esta lição.${r.mine?'':r.lo?' Os títulos seguem a revista; as leituras, a verdade prática e os comentários são do Foco na Palavra.':' As leituras seguem a revista; a verdade prática e os comentários são do Foco na Palavra.'}</p>
+   <div class="ebd-pdf"><button type="button" class="pdfb" data-pdf="ebdlic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>PDF desta lição</button><span class="note">Inclui o material e as suas anotações</span></div>
    <nav class="ebd-pn">${k>0?`<button type="button" class="sm" data-el="${k-1}">‹ Lição ${k}</button>`:'<span></span>'}${k<r.l.length-1?`<button type="button" class="sm" data-el="${k+1}">Lição ${k+2} ›</button>`:''}</nav></header>`;
   const ta=TA?ebdSec('ta',`<h4 class="ebd-k">Texto áureo</h4>`,`<blockquote class="ebd-q">“${ebdVers(TA.b,TA.c,TA.v,TA.w).replace(/<sup>\d+<\/sup>/g,'')}”<cite><button type="button" class="ebd-ref" data-pv="${TA.b}:${TA.c}:${TA.v}:${TA.w}">${esc(TA.txt)}</button></cite></blockquote>`,'ebd-card'):'';
   const vp=L.vp?ebdSec('vp',`<h4 class="ebd-k">Verdade prática</h4>`,`<p class="ebd-vp">${ebdLink(L.vp)}</p>`,'ebd-card'):'';
@@ -2933,6 +2937,46 @@ document.addEventListener('click',e=>{const sec=$('ebd');if(!sec||sec.hidden)ret
     if(m){if(m[0]==='formatBlock'){const cur=(document.queryCommandValue('formatBlock')||'').toLowerCase();document.execCommand('formatBlock',false,cur===m[1].slice(1,-1)?'<p>':m[1])}else document.execCommand(m[0],false,null)}
     a.dispatchEvent(new Event('input',{bubbles:true}));return}});
 
+/* ---------- PDF da Escola Bíblica (lição e revista inteira, com as anotações) ---------- */
+function ebdNotaBlocos(html){const d=document.createElement('div');d.innerHTML=ebdLimpa(html);const B=[];let buf='';
+  const flush=()=>{buf.split(/\n+/).map(s=>s.trim()).filter(Boolean).forEach(s=>B.push({p:s}));buf=''};
+  const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3){buf+=c.nodeValue;continue}if(c.nodeType!==1)continue;const t=c.tagName;
+    if(t==='BR'){buf+='\n';continue}
+    if(/^(H1|H2|H3|H4)$/.test(t)){flush();B.push({h2:c.textContent.trim()});continue}
+    if(t==='UL'||t==='OL'){flush();const L=[...c.children].map((li,i)=>(t==='OL'?(i+1)+'. ':'')+li.textContent.trim()).filter(Boolean);if(L.length)B.push({li:L});continue}
+    if(t==='BLOCKQUOTE'){flush();B.push({q:c.textContent.trim()});continue}
+    if(t==='P'||t==='DIV'){flush();walk(c);flush();continue}
+    walk(c)}};
+  walk(d);flush();return B}
+function ebdBlocosDaTela(art,r,k){const B=[];const tx=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('sup').forEach(x=>x.textContent=' '+x.textContent+' ');c.querySelectorAll('small').forEach(x=>x.textContent=' — '+x.textContent);return c.textContent.replace(/\s+/g,' ').trim()};
+  for(const s of art.querySelectorAll('section.ebd-s')){const h=s.querySelector('h4');B.push({h:tx(h)});
+    for(const el of s.children){if(el===h||el.matches('.ebd-ed,.ebd-nota,.ebd-add,button'))continue;
+      if(el.matches('blockquote')){const c=el.querySelector('cite');const q=[...el.childNodes].filter(n=>n!==c).map(n=>n.nodeType===1?tx(n):n.textContent).join(' ').replace(/\s+/g,' ').trim();B.push({q,cite:tx(c)});continue}
+      if(el.matches('h5')){B.push({h2:tx(el)});continue}
+      if(el.matches('ul,ol')){B.push({li:[...el.children].map(tx)});continue}
+      if(el.matches('.ebd-sem')){B.push({li:[...el.querySelectorAll('.ebd-dia')].map(d=>[...d.children].map(tx).filter(Boolean).join(' — '))});continue}
+      if(el.matches('details')){const sm=tx(el.querySelector('summary'));const refs=[...el.querySelectorAll('.ebd-ref')].map(tx);if(refs.length)B.push({small:sm+': '+refs.join('; ')});continue}
+      if(el.matches('.ebd-lt-r')){B.push({h2:tx(el)});continue}
+      const t=tx(el);if(t)B.push({p:t})}
+    const nk=r.id+':'+k+':'+s.dataset.es,nh=S.ebdN[nk];
+    if(nh&&!ebdVazio(nh)){B.push({h2:'Minha anotação'});B.push(...ebdNotaBlocos(nh))}}
+  return B}
+async function ebdLicaoBlocos(r,k){await ebdPreparar(r,k);const sv={l:EBQ.l,prep:EBQ.prep,ed:EBQ.ed,v:EBQ.v,r:EBQ.r};
+  EBQ.l=k;EBQ.r=r.id;EBQ.prep=r.id+':'+k;EBQ.ed=null;EBQ.v='lic';const div=document.createElement('div');
+  try{ebdLicaoTela(div,r)}finally{Object.assign(EBQ,sv)}
+  const art=div.querySelector('.ebd-lic');return art?ebdBlocosDaTela(art,r,k):[]}
+async function ebdPDF(tipo){ebdSt();const r=EBQ.r&&ebdRev(EBQ.r);if(!r)return null;
+  if(EBQ.ed){const ed=document.querySelector('#ebqBox .ebd-ed');if(ed)ebdSalvarEd(ed)}
+  const cred={small:'Material de apoio preparado pela Equipe Foco na Palavra. Não substitui nem reproduz a revista oficial da sua igreja. As anotações são suas e ficam salvas no seu aparelho.'};
+  if(tipo==='ebd'){const k=EBQ.l,L=r.l[k];if(!L)return null;const d=L.d?parse(L.d):ebdData(r,k);
+    const B=await ebdLicaoBlocos(r,k);B.push({hr:1},cred);
+    return['Lição '+(k+1)+': '+L.t,[r.t,d?ebdDataTxt(d):'',r.p].filter(Boolean).join(' · '),B]}
+  const B=[];if(r.desc)B.push({p:r.desc});B.push({kv:['Revista: ',[r.ed,r.com?'comentarista '+r.com:''].filter(Boolean).join(' · ')||'—']});
+  B.push({h:'Lições do trimestre'},{li:r.l.map((L,k)=>{const d=L.d?parse(L.d):ebdData(r,k);return 'Lição '+(k+1)+(d?' ('+ebdDataTxt(d)+')':'')+': '+L.t})});
+  for(let k=0;k<r.l.length;k++){const L=r.l[k],st=$('ebdPdfSt');if(st)st.textContent='Preparando a lição '+(k+1)+' de '+r.l.length+'…';
+    B.push({hr:1},{h:'Lição '+(k+1)+': '+L.t});B.push(...(await ebdLicaoBlocos(r,k)).map(b=>b.h?{h2:b.h}:b))}
+  const st=$('ebdPdfSt');if(st)st.textContent='';B.push({hr:1},cred);
+  return[r.t,[r.s,r.p,r.tri&&r.ano?r.tri+'º trimestre de '+r.ano:''].filter(Boolean).join(' · '),B]}
 /* ---------- Genealogias ---------- */
 // campos de cada pessoa em d/gen.json:
 // 0 nome, 1 sexo (m/f/g), 2 época, 3 função, 4 tribo, 5 pais [[i,versículo]], 6 cônjuges [[i,v]], 7 irmãos [i],
@@ -3679,6 +3723,7 @@ function pdfConteudo(t){
     const nt=(S.notes[key()]||'').trim();if(nt){bl.push({h:'Minhas anotações'});nt.split(/\n{2,}/).forEach(x=>bl.push({p:x}))}
     return['Estudo de '+ref,epoca,bl]}
   if(t==='genealogia')return gPdfBlocos();
+  if(t==='ebdlic'||t==='ebdrev')return ebdPDF(t==='ebdlic'?'ebd':'rev');
   if(t==='personagens'){const n=$('pLista').children.length;return['Personagens de '+ref,(n?n+(n>1?' personagens':' personagem'):'Nenhum personagem citado pelo nome')+(epoca?' · '+epoca:''),[...cardsToBlocks($('pLista')),{small:'Fontes: STEPBible.org (CC BY 4.0). Significados e resumos escritos pelo Claude.'}]]}
   if(t==='mapas'){const m=mapaPNG(),n=geoList().length;return['Mapa de '+ref,(n?n+(n>1?' lugares':' lugar'):'Nenhum lugar citado')+(epoca?' · '+epoca:''),[...(m?[{img:m.img,r:m.r},{small:'Pontos vermelhos: lugares deste capítulo. Pontos cinza: cidades e regiões de referência.'}]:[]),...cardsToBlocks($('gLista')),...(()=>{const k=tplDoCap();if(!k)return[];const t=TPL[k];return[{h:t.n+': medidas'},{small:t.s},{p:t.txt},{li:t.m.map(([p,v,r])=>p+': '+v+(/\d/.test(v)&&!/côvado/.test(v)?' côvados':'')+(/\d/.test(v)?' (≈ '+toM(v,t.cv)+')':'')+' - '+r)},{small:'1 côvado ≈ '+String(t.cv).replace('.',',')+' m. Conversões aproximadas.'}]})(),{small:'Localização: OpenBible.info (CC BY). Contornos: Natural Earth (domínio público).'}]]}
   if(t==='mensagem'){const s=cur();if(!s)return null;return[s.titulo||'Esboço de mensagem',[s.texto&&'Texto base: '+s.texto,s.tipo,s.ocasiao,s.data&&s.data.split('-').reverse().join('/')].filter(Boolean).join(' · '),[
@@ -3698,7 +3743,7 @@ function pdfConteudo(t){
 async function abrirPDF(t,btn){
   const o=btn&&btn.innerHTML;if(btn){btn.disabled=true;btn.innerHTML='Gerando…'}
   try{
-    const c=pdfConteudo(t);if(!c)throw new Error('vazio');
+    const c=await pdfConteudo(t);if(!c)throw new Error('vazio');
     const blob=await buildPDF(c[0],c[1],c[2]),nome=nomeArq(c[0]),file=new File([blob],nome,{type:'application/pdf'});
     const podeEnviar=!!(navigator.canShare&&navigator.canShare({files:[file]}));
     $('dlgBody').innerHTML=`<div class="dlg-h"><div class="tag">PDF pronto</div><h3>${esc(c[0])}</h3><blockquote style="font-style:normal;font-family:Inter,sans-serif;font-size:15px">${esc(nome)} · ${Math.max(1,Math.round(blob.size/1024))} KB</blockquote></div>
