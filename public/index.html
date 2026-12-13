@@ -1140,6 +1140,41 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 .ebd-lt-r{font:700 13px/1.2 Inter,sans-serif;color:var(--gold);margin:12px 0 4px!important}
 .ebd-pdf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0}
 .ebd-pdf .note{margin:0;font-size:13px}
+/* Mensagem: ouvir e esboçar */
+.ma-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ma-hd h3{margin:0;font:700 22px/1.2 Literata,Georgia,serif}
+.ma-src{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.ma-abrir{cursor:pointer}
+.ma-rec{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ribbon) 45%,var(--line));background:color-mix(in srgb,var(--ribbon) 7%,var(--panel));width:100%}
+.ma-rec b{font:700 22px Inter,sans-serif;font-variant-numeric:tabular-nums;min-width:70px}
+.ma-dot{width:14px;height:14px;border-radius:50%;background:var(--ribbon);animation:audp 1.2s infinite}
+.ma-dot.pz{animation:none;opacity:.4}
+@keyframes audp{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.ma-dot{animation:none}}
+.ma-pl{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:0 0 12px}
+.ma-nm{display:block;font:600 14px Inter,sans-serif;margin:0 0 8px}
+.ma-pl audio{width:100%}
+.ma-vel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ma-vel .on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.ma-bt{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:6px 0 4px;position:sticky;top:6px;z-index:3;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px)}
+.ma-b{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:12px 8px;border-radius:12px;font:600 14px Inter,sans-serif;background:var(--panel);border:1px solid var(--line);border-bottom:3px solid var(--line)}
+.ma-b:active{transform:translateY(1px)}
+.ma-b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ma-b.ma-ponto{background:var(--gold);color:#fff;border-color:var(--gold)}
+.ma-b.ma-texto,.ma-b.ma-vers{border-bottom-color:var(--accent)}
+.ma-b.ma-il{border-bottom-color:var(--ribbon)}
+.ma-h{font:700 17px Literata,Georgia,serif;margin:18px 0 8px}
+.ma-lst{list-style:none;margin:0;padding:0}
+.ma-m{display:grid;grid-template-columns:auto 132px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ma-m.ma-ponto{border-left:3px solid var(--gold);padding-left:8px;background:color-mix(in srgb,var(--gold) 6%,transparent)}
+.ma-m select,.ma-m input{font:15px Inter,sans-serif;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--field,var(--bg));color:var(--ink);min-width:0}
+.ma-t{all:unset;cursor:pointer;font:600 13px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--gold);padding:8px 6px;white-space:nowrap}
+.ma-x{all:unset;cursor:pointer;padding:8px 10px;color:var(--muted)}
+.ma-rf{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px}
+.ma-vz{padding:10px 0}
+.ma-ft{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 4px}
+.ma-ft .note{flex:1 1 220px;margin:0}
+@media (max-width:560px){.ma-m{grid-template-columns:auto 1fr auto}.ma-m input{grid-column:1/-1}.ma-rf{grid-column:1/-1}}
 /* Genealogias */
 .gn-busca{display:block;margin:0 0 16px}
 .gn-busca input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field,var(--panel));color:var(--ink)}
@@ -1447,7 +1482,7 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
   <h2>Montar mensagem</h2>
   <p class="lead">Prepare pregações e estudos passo a passo: texto base, ideia central, introdução, pontos com versículos e ilustrações, aplicação e conclusão. Depois pregue no modo púlpito, compartilhe ou baixe em PDF.</p>
   <div class="esb-wrap">
-    <aside class="esb-side"><div class="esb-side-h"><b>Meus esboços</b><button class="pri sm" id="btnNovo">+ Novo</button></div><div class="esb-list" id="esbLista"></div></aside>
+    <aside class="esb-side"><div class="esb-side-h"><b>Meus esboços</b><button class="sm" id="btnAud" title="Gravar ou abrir um áudio e marcar o esboço">🎙 Do áudio</button><button class="pri sm" id="btnNovo">+ Novo</button></div><div class="esb-list" id="esbLista"></div></aside>
     <div class="card esb-ed" id="esbEditor"></div>
   </div>
 </div></section>
@@ -3208,6 +3243,99 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('[data-gback]')){GN.p=GN.h.pop();if(GN.p===undefined)GN.p=null;GN.rel=null;GN.rq='';renderGen();sec.scrollIntoView({block:'start'});return}
   if(t.closest('[data-ghome]')){GN.p=null;GN.h=[];GN.rel=null;GN.rq='';renderGen();sec.scrollIntoView({block:'start'});return}});
 /* ---------- Mensagem ---------- */
+/* ---------- Mensagem: ouvir um áudio e marcar o esboço (sem I.A., sem internet) ---------- */
+const MAUDT=[['texto','Texto base'],['prop','Ideia central'],['intro','Introdução'],['ponto','Ponto'],['vers','Versículo'],['expl','Explicação'],['il','Ilustração'],['aplic','Aplicação'],['concl','Conclusão']];
+const MAUDN=Object.fromEntries(MAUDT);
+const MAUDPH={texto:'Ex.: Sl 23:1-6',prop:'A frase principal da mensagem',intro:'Como o pregador começou',ponto:'Título do ponto',vers:'Ex.: Jo 10:11',expl:'O que foi explicado',il:'A história ou exemplo usado',aplic:'O que fazer com isso',concl:'Como terminou'};
+const MAUD={rec:null,chunks:[],t0:0,acc:0,tick:0,url:'',st:'',blobOk:false};
+function mAudSt(){if(!Array.isArray(S.maM))S.maM=[];if(typeof S.maNome!=='string')S.maNome=''}
+const mAudFmt=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
+/* o áudio fica guardado no aparelho (IndexedDB), nunca sai dele */
+function mAudDB(){return new Promise((ok,er)=>{try{const r=indexedDB.open('foco-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error)}catch(e){er(e)}})}
+async function mAudGuardar(blob){try{const db=await mAudDB();await new Promise((ok,er)=>{const tx=db.transaction('a','readwrite');tx.objectStore('a').put(blob,'atual');tx.oncomplete=ok;tx.onerror=()=>er(tx.error)});MAUD.blobOk=true}catch(e){MAUD.blobOk=false}}
+async function mAudLer(){try{const db=await mAudDB();return await new Promise(ok=>{const r=db.transaction('a').objectStore('a').get('atual');r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}catch(e){return null}}
+async function mAudApagar(){try{const db=await mAudDB();db.transaction('a','readwrite').objectStore('a').delete('atual')}catch(e){}}
+function mAudUsar(blob){if(MAUD.url)URL.revokeObjectURL(MAUD.url);MAUD.url=blob?URL.createObjectURL(blob):''}
+const mAudEl=()=>$('maPl');
+const mAudAgora=()=>MAUD.rec?(MAUD.acc+(MAUD.rec.state==='recording'?(Date.now()-MAUD.t0)/1000:0)):((mAudEl()&&mAudEl().currentTime)||0);
+function mAudMarcar(k){mAudSt();const t=Math.max(0,mAudAgora()-(MAUD.rec?2:3));S.maM.push({k,t:Math.round(t*10)/10,tx:''});S.maM.sort((a,b)=>a.t-b.t);save();mAudLista();
+  const st=$('mAudSt');if(st){st.className='status';st.textContent=MAUDN[k]+' marcado aos '+mAudFmt(t)+'.'}}
+function mAudLista(){mAudSt();const el=$('maLst');if(!el)return;let np=0;
+  el.innerHTML=S.maM.length?S.maM.map((m,i)=>{if(m.k==='ponto')np++;const R=m.k==='vers'||m.k==='texto'?achaRefs(m.tx||''):[];
+    return `<li class="ma-m ma-${m.k}"><button type="button" class="ma-t" data-aplay="${m.t}" aria-label="Ouvir a partir de ${mAudFmt(m.t)}">▶ ${mAudFmt(m.t)}</button>
+    <select data-ak="${i}" aria-label="Tipo da marcação">${MAUDT.map(([k,n])=>`<option value="${k}"${k===m.k?' selected':''}>${k==='ponto'&&m.k==='ponto'?'Ponto '+np:n}</option>`).join('')}</select>
+    <input type="text" data-atx="${i}" value="${esc(m.tx)}" placeholder="${esc(MAUDPH[m.k]||'')}" aria-label="Texto da marcação">
+    <button type="button" class="ma-x" data-adel="${i}" aria-label="Apagar marcação">✕</button>
+    ${R.length?`<div class="ma-rf">${R.map(r=>`<button type="button" class="chip" data-apv="${r.b}:${r.c}:${r.v||1}:${r.w||0}">${esc(r.txt)}</button>`).join('')}</div>`:''}</li>`}).join('')
+   :'<li class="note ma-vz">Nenhuma marcação ainda. Dê o play e toque nos botões acima quando o pregador ler o texto, anunciar um ponto, citar um versículo ou contar uma ilustração.</li>';
+  const b=$('mAudMontar');if(b)b.disabled=!S.maM.length}
+function renderMAud(){mAudSt();const ed=$('esbEditor');const temAud=!!MAUD.url,gr=!!MAUD.rec;
+  ed.innerHTML=`<div class="ma">
+  <div class="ma-hd"><button type="button" class="sm" id="maSair">‹ Voltar aos esboços</button><h3>Ouvir e esboçar</h3></div>
+  <p class="note">Grave a pregação ou abra um áudio do celular. Enquanto ouve, toque nos botões para marcar cada parte. Depois toque em cada marcação para ouvir o trecho de novo e escrever o título. Funciona sem internet e o áudio fica só neste aparelho.</p>
+  <div class="ma-src">${gr?`<div class="ma-rec"><span class="ma-dot${MAUD.rec.state==='paused'?' pz':''}" aria-hidden="true"></span><b id="maTempo">${mAudFmt(mAudAgora())}</b><span>${MAUD.rec.state==='paused'?'Gravação pausada':'Gravando…'}</span>
+      <button type="button" class="btn" id="maPausa">${MAUD.rec.state==='paused'?'Continuar':'Pausar'}</button><button type="button" class="pri" id="maParar">Parar e salvar</button></div>`
+    :`<button type="button" class="pri" id="mAudGravar">🎙 Gravar agora</button><label class="btn ma-abrir">📂 Abrir áudio<input type="file" id="maArq" accept="audio/*,video/*" hidden></label>${temAud?'<button type="button" class="btn" id="maNovo">Começar outro</button>':''}`}</div>
+  ${temAud&&!gr?`<div class="ma-pl"><b class="ma-nm">${esc(S.maNome||'Áudio')}</b><audio id="maPl" controls preload="metadata" src="${MAUD.url}"></audio>
+    <div class="ma-vel"><button type="button" class="sm" data-askip="-10">−10 s</button><button type="button" class="sm" data-askip="10">+10 s</button>${[1,1.25,1.5,2].map(v=>`<button type="button" class="sm${(S.maVel||1)===v?' on':''}" data-avel="${v}">${String(v).replace('.',',')}×</button>`).join('')}</div></div>`:''}
+  ${temAud||gr?`<div class="ma-bt" role="group" aria-label="Marcar agora">${MAUDT.map(([k,n])=>`<button type="button" class="ma-b ma-${k}" data-amk="${k}">${n}</button>`).join('')}</div>
+  <p class="note">A marcação volta ${gr?'2':'3'} segundos, para pegar o começo da frase.</p><div class="status" id="mAudSt" aria-live="polite"></div>`:''}
+  <h4 class="ma-h">Marcações</h4><ol class="ma-lst" id="maLst"></ol>
+  <div class="ma-ft"><button type="button" class="pri" id="mAudMontar">Montar o esboço</button><span class="note">Cria um esboço novo em “Meus esboços”, com os pontos na ordem em que foram marcados. As marcações continuam aqui.</span></div></div>`;
+  mAudLista();const a=mAudEl();if(a){a.playbackRate=S.maVel||1;a.addEventListener('ratechange',()=>{})}
+  if(gr){clearInterval(MAUD.tick);MAUD.tick=setInterval(()=>{const t=$('maTempo');if(!t||!MAUD.rec){clearInterval(MAUD.tick);return}t.textContent=mAudFmt(mAudAgora())},500)}}
+async function mAudGravar(){const st=()=>$('mAudSt')||$('esbStatus');
+  if(!navigator.mediaDevices||!window.MediaRecorder){alert('Este aparelho não permite gravar pelo aplicativo. Grave com o gravador do celular e depois toque em “Abrir áudio”.');return}
+  let ms;try{ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true}})}catch(e){alert('Não foi possível usar o microfone. Libere o microfone para o Foco na Palavra nas configurações do celular, ou grave com o gravador do celular e toque em “Abrir áudio”.');return}
+  const tipo=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+  const r=new MediaRecorder(ms,tipo?{mimeType:tipo,audioBitsPerSecond:32000}:undefined);MAUD.chunks=[];MAUD.acc=0;MAUD.t0=Date.now();
+  r.ondataavailable=e=>{if(e.data&&e.data.size)MAUD.chunks.push(e.data)};
+  r.onstop=async()=>{ms.getTracks().forEach(t=>t.stop());const blob=new Blob(MAUD.chunks,{type:r.mimeType||'audio/webm'});MAUD.rec=null;clearInterval(MAUD.tick);
+    S.maNome='Gravação de '+new Date().toLocaleDateString('pt-BR')+' às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});save();
+    mAudUsar(blob);await mAudGuardar(blob);renderMAud();const s=$('mAudSt');if(s)s.textContent=MAUD.blobOk?'Gravação salva neste aparelho. Agora você pode ouvir e completar as marcações.':'Gravação pronta. Ela pode se perder se o aplicativo for fechado: salve uma cópia pelo gravador do celular se for importante.'};
+  if(S.maM.length&&!confirm('Começar uma gravação nova apaga as marcações atuais. Os esboços já montados continuam salvos. Continuar?'))return ms.getTracks().forEach(t=>t.stop());
+  S.maM=[];save();mAudUsar(null);await mAudApagar();MAUD.rec=r;r.start(1000);renderMAud()}
+document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('#btnAud')){MSG.aud=true;MSG.novo=false;renderMensagem();$('esbEditor').scrollIntoView({block:'start'});if(!MAUD.url){const b=await mAudLer();if(b){mAudUsar(b);MAUD.blobOk=true;if(MSG.aud)renderMAud()}}return}
+  if(!t.closest('#esbEditor .ma'))return;
+  if(t.closest('#maSair')){if(MAUD.rec&&!confirm('A gravação ainda está ligada. Parar e salvar antes de sair?'))return;if(MAUD.rec)MAUD.rec.stop();MSG.aud=false;const a=mAudEl();if(a)a.pause();renderMensagem();return}
+  if(t.closest('#mAudGravar')){mAudGravar();return}
+  if(t.closest('#maPausa')){const r=MAUD.rec;if(!r)return;if(r.state==='recording'){r.pause();MAUD.acc+=(Date.now()-MAUD.t0)/1000}else{r.resume();MAUD.t0=Date.now()}renderMAud();return}
+  if(t.closest('#maParar')){if(MAUD.rec){if(MAUD.rec.state==='recording')MAUD.acc+=(Date.now()-MAUD.t0)/1000;MAUD.rec.stop()}return}
+  if(t.closest('#maNovo')){if(S.maM.length&&!confirm('Começar outro áudio apaga as marcações atuais. Os esboços já montados continuam salvos. Continuar?'))return;S.maM=[];S.maNome='';save();mAudUsar(null);await mAudApagar();renderMAud();return}
+  const mk=t.closest('[data-amk]');if(mk){mAudMarcar(mk.dataset.amk);return}
+  const pl=t.closest('[data-aplay]');if(pl){const a=mAudEl();if(!a){const s=$('mAudSt');if(s)s.textContent='Pare a gravação para poder ouvir os trechos.';return}a.currentTime=+pl.dataset.aplay;a.play().catch(()=>{});return}
+  const sk=t.closest('[data-askip]');if(sk){const a=mAudEl();if(a)a.currentTime=Math.max(0,a.currentTime+ +sk.dataset.askip);return}
+  const vl=t.closest('[data-avel]');if(vl){S.maVel=+vl.dataset.avel;save();const a=mAudEl();if(a)a.playbackRate=S.maVel;document.querySelectorAll('[data-avel]').forEach(b=>b.classList.toggle('on',+b.dataset.avel===S.maVel));return}
+  const dl=t.closest('[data-adel]');if(dl){S.maM.splice(+dl.dataset.adel,1);save();mAudLista();return}
+  const pv=t.closest('[data-apv]');if(pv){ebdPop(pv.dataset.apv);return}
+  if(t.closest('#mAudMontar')){mAudMontar();return}});
+document.addEventListener('change',async e=>{const t=e.target;
+  if(t.id==='maArq'&&t.files&&t.files[0]){const f=t.files[0];if(S.maM.length&&!confirm('Abrir outro áudio apaga as marcações atuais. Os esboços já montados continuam salvos. Continuar?')){t.value='';return}
+    S.maM=[];S.maNome=f.name.replace(/\.[^.]+$/,'');save();mAudUsar(f);await mAudGuardar(f);renderMAud();const s=$('mAudSt');if(s)s.textContent=MAUD.blobOk?'Áudio aberto. Dê o play e marque as partes.':'Áudio aberto. Ele é grande demais para ficar guardado: se fechar o aplicativo, abra de novo o mesmo arquivo.';return}
+  if(t.dataset&&t.dataset.ak!=null){const m=S.maM[+t.dataset.ak];if(m){m.k=t.value;save();mAudLista()}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.atx!=null){const m=S.maM[+t.dataset.atx];if(m){m.tx=t.value;save()}}});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.atx!=null){const m=S.maM[+t.dataset.atx];if(m&&(m.k==='vers'||m.k==='texto')){const li=t.closest('li');if(!li)return;let rf=li.querySelector('.ma-rf');const R=achaRefs(m.tx||'');if(!R.length){if(rf)rf.remove();return}if(!rf){rf=document.createElement('div');rf.className='ma-rf';li.appendChild(rf)}rf.innerHTML=R.map(r=>`<button type="button" class="chip" data-apv="${r.b}:${r.c}:${r.v||1}:${r.w||0}">${esc(r.txt)}</button>`).join('')}}});
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!MSG.aud)return;if(!t.closest('#esbLista [data-esb],#btnNovo,[data-novo]'))return;
+  if(MAUD.rec){if(!confirm('A gravação ainda está ligada. Parar e salvar a gravação agora?')){e.stopImmediatePropagation();e.preventDefault();return}if(MAUD.rec.state==='recording')MAUD.acc+=(Date.now()-MAUD.t0)/1000;MAUD.rec.stop()}
+  const a=mAudEl();if(a)a.pause();MSG.aud=false},true);
+function mAudMontar(){mAudSt();const M=S.maM;if(!M.length)return;
+  const o={tipo:'Expositivo',titulo:'',texto:'',ocasiao:'Ouvido em: '+(S.maNome||'áudio'),data:'',prop:'',intro:'',pontos:[],aplic:'',concl:''};
+  const add=(a,b)=>a?a+'\n'+b:b;let P=null;
+  for(const m of M){const tx=(m.tx||'').trim(),q='(aos '+mAudFmt(m.t)+' do áudio)';
+    if(m.k==='texto'){o.texto=o.texto?o.texto+'; '+tx:tx;continue}
+    if(m.k==='prop'){o.prop=add(o.prop,tx||q);continue}
+    if(m.k==='intro'){o.intro=add(o.intro,tx||'Introdução '+q);continue}
+    if(m.k==='ponto'){P={t:tx||'Ponto '+(o.pontos.length+1)+' '+q,v:'',x:'',il:''};o.pontos.push(P);continue}
+    if(m.k==='aplic'){o.aplic=add(o.aplic,tx||'Aplicação '+q);continue}
+    if(m.k==='concl'){o.concl=add(o.concl,tx||'Conclusão '+q);continue}
+    if(m.k==='vers'){if(!tx)continue;if(P)P.v=P.v?P.v+'; '+tx:tx;else o.intro=add(o.intro,'Versículo: '+tx);continue}
+    if(m.k==='il'){if(P)P.il=add(P.il,tx||'Ilustração '+q);else o.intro=add(o.intro,'Ilustração: '+(tx||q));continue}
+    if(m.k==='expl'){if(P)P.x=add(P.x,tx||'Explicação '+q);else o.intro=add(o.intro,tx||q);continue}}
+  if(!o.pontos.length)o.pontos=[{t:'',v:'',x:'',il:''}];
+  const tb=achaRefs(o.texto)[0];o.titulo=o.prop&&o.prop.length<70?o.prop:(tb?'Mensagem em '+tb.txt:'Esboço do áudio');
+  MSG.aud=false;esbNovo(o);const st=$('esbStatus');if(st)st.textContent='Esboço montado a partir das suas marcações. Onde ficou sem texto aparece o tempo do áudio: toque em “🎙 Do áudio” para ouvir o trecho e completar.'}
+
 const cur=()=>S.sermons.find(s=>s.id===S.esb)||S.sermons[0];
 let undo=null,delArm=false,MSG={q:'',novo:false};
 const TIPOS=['Expositivo','Temático','Textual','Estudo bíblico / EBD','Evangelístico','Santa Ceia','Casamento','Funeral','Culto de jovens','Missões'];
@@ -3238,7 +3366,7 @@ function renderEsbLista(){
    `<button class="sm cad-b" id="cadAbrir">📒 Caderno de pregações</button>`;
 }
 function renderMensagem(){
-  renderEsbLista();if(MSG.novo||!S.sermons.length){if(!S.sermons.length&&!MSG.novo){$('esbEditor').innerHTML='<div class="esb-vazio"><p class="lead">Você ainda não tem esboços.</p><button class="pri" data-novo="abrir">+ Criar o primeiro esboço</button></div>';return}renderNovo();return}
+  renderEsbLista();if(MSG.aud){renderMAud();return}if(MSG.novo||!S.sermons.length){if(!S.sermons.length&&!MSG.novo){$('esbEditor').innerHTML='<div class="esb-vazio"><p class="lead">Você ainda não tem esboços.</p><button class="pri" data-novo="abrir">+ Criar o primeiro esboço</button></div>';return}renderNovo();return}
   const s=cur(),ed=$('esbEditor');s.pontos=(s.pontos||[]).map(p=>Object.assign({t:'',v:'',x:'',il:''},p));
   const f=(id,l,v,ta,ph,dica)=>`<label for="f_${id}">${l}${dica?` <span class="esb-dica">${dica}</span>`:''}</label>${ta?`<textarea id="f_${id}" data-f="${id}" rows="${ta}" placeholder="${ph||''}">${esc(v||'')}</textarea>`:`<input type="text" id="f_${id}" data-f="${id}" value="${esc(v||'')}" placeholder="${ph||''}">`}`;
   const w=palavras(s),min=Math.max(1,Math.round(w/110));
