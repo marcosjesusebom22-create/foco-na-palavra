@@ -1138,6 +1138,59 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 :root[data-theme=dark] .ebd-lc .ebd-ln{color:var(--gold)}
 
 .ebd-lt-r{font:700 13px/1.2 Inter,sans-serif;color:var(--gold);margin:12px 0 4px!important}
+/* Genealogias */
+.gn-busca{display:block;margin:0 0 16px}
+.gn-busca input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field,var(--panel));color:var(--ink)}
+.gn-h{font:700 18px/1.25 Literata,Georgia,serif;margin:20px 0 10px}
+.gn-grid{display:flex;flex-wrap:wrap;gap:8px}
+.gn-p{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;flex-direction:column;gap:1px;padding:8px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid color-mix(in srgb,var(--accent) 55%,var(--line));min-width:96px;max-width:100%}
+.gn-p.f{border-left-color:color-mix(in srgb,var(--ribbon) 60%,var(--line))}
+.gn-p.g{border-left-color:var(--line)}
+.gn-p b{font:600 15px/1.3 Inter,sans-serif;color:var(--ink)}
+.gn-p small{font:12.5px/1.3 Inter,sans-serif;color:var(--muted)}
+.gn-p .gn-pv{font:600 11.5px/1.3 Inter,sans-serif;color:var(--gold)}
+.gn-p:hover{background:color-mix(in srgb,var(--gold) 8%,var(--panel))}
+.gn-p:focus-visible,.gn-g:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gn-p.on{background:color-mix(in srgb,var(--gold) 16%,var(--panel));border-color:color-mix(in srgb,var(--gold) 55%,var(--line));border-left-color:var(--gold)}
+.gn-lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.gn-g{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.gn-g b{font:600 15px/1.35 Literata,Georgia,serif}
+.gn-g span{font:13px Inter,sans-serif;color:var(--gold)}
+.gn-cred{margin-top:22px}
+.gn-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.gn-hd h3{font:700 26px/1.2 Literata,Georgia,serif;margin:4px 0 2px}
+.gn-hd h3 span{font-size:20px;font-weight:400;margin-left:6px}
+.gn-s{margin:18px 0;padding-top:14px;border-top:1px solid var(--line)}
+.gn-s h4{font:700 17px/1.3 Literata,Georgia,serif;margin:0 0 10px}
+.gn-pq p{margin:0 0 10px;line-height:1.6}
+.gn-nt{border-left:3px solid var(--gold);padding:8px 12px;background:color-mix(in srgb,var(--gold) 7%,var(--panel));border-radius:0 10px 10px 0}
+.gn-tree{display:flex;flex-direction:column;gap:0}
+.gn-row{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start;position:relative;padding:10px 0}
+.gn-row+.gn-row::before{content:"";position:absolute;left:31px;top:-6px;height:14px;border-left:2px solid var(--line)}
+.gn-lb{font:600 12.5px/1.2 Inter,sans-serif;color:var(--muted);padding-top:11px;text-align:right}
+.gn-ps{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gn-eu{background:color-mix(in srgb,var(--gold) 6%,transparent);border-radius:14px;padding:10px 8px 10px 0}
+.gn-amp{color:var(--ribbon);font-size:14px}
+.gn-ln{list-style:none;padding:0;margin:0;position:relative}
+.gn-ln::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;border-left:2px solid var(--line)}
+.gn-ln li{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:5px 0;position:relative}
+.gn-k{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);font:600 12px Inter,sans-serif;color:var(--muted);position:relative}
+.gn-ln li.on .gn-k{background:var(--gold);color:#fff;border-color:var(--gold)}
+.gn-ln .gn-p{padding:6px 10px;min-width:0}
+.gn-v{font-size:12.5px}
+.gn-dl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.gn-tree+.note{margin-top:8px}
+.gn-s>.gn-dl{padding-left:0;border-left:0}
+.gn-dl li{margin:6px 0}
+.gn-dl summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;cursor:pointer;list-style:none}
+.gn-dl summary::-webkit-details-marker{display:none}
+.gn-dl summary::before{content:"▸";color:var(--muted);width:12px}
+.gn-dl details[open]>summary::before{content:"▾"}
+.gn-dr{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-left:20px}
+.gn-dl .gn-p{padding:6px 10px;min-width:0}
+.gn-n{font:12.5px Inter,sans-serif;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:520px){.gn-row{grid-template-columns:1fr;gap:6px}.gn-lb{text-align:left;padding-top:0}.gn-row+.gn-row::before{left:14px}.gn-eu{padding:10px}}
 </style>
 
 <header class="band"><div class="wrap">
@@ -1154,7 +1207,7 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 </div></header>
 
 <nav><div class="wrap">
-  <a href="#hoje" data-t="hoje">Hoje</a><a href="#biblia" data-t="biblia">Bíblia</a><a href="#estudo" data-t="estudo">Estudo</a><a href="#personagens" data-t="personagens">Personagens</a><a href="#mapas" data-t="mapas">Mapas</a><a href="#medidas" data-t="medidas">Medidas</a><a href="#arqueologia" data-t="arqueologia">Arqueologia</a><a href="#missoes" data-t="missoes">Missões</a><a href="#tempo" data-t="tempo">Linha do tempo</a><a href="#acervo" data-t="acervo">Acervo</a><a href="#familia" data-t="familia">Família</a><a href="#ebd" data-t="ebd">Escola Bíblica</a><a href="#mensagem" data-t="mensagem">Mensagem</a><a href="#ajustes" data-t="ajustes">Ajustes</a>
+  <a href="#hoje" data-t="hoje">Hoje</a><a href="#biblia" data-t="biblia">Bíblia</a><a href="#estudo" data-t="estudo">Estudo</a><a href="#personagens" data-t="personagens">Personagens</a><a href="#genealogia" data-t="genealogia">Genealogias</a><a href="#mapas" data-t="mapas">Mapas</a><a href="#medidas" data-t="medidas">Medidas</a><a href="#arqueologia" data-t="arqueologia">Arqueologia</a><a href="#missoes" data-t="missoes">Missões</a><a href="#tempo" data-t="tempo">Linha do tempo</a><a href="#acervo" data-t="acervo">Acervo</a><a href="#familia" data-t="familia">Família</a><a href="#ebd" data-t="ebd">Escola Bíblica</a><a href="#mensagem" data-t="mensagem">Mensagem</a><a href="#ajustes" data-t="ajustes">Ajustes</a>
 </div></nav>
 <nav class="tabbar" id="tabbar" aria-label="Seções principais"></nav>
 <div class="mais" id="maisSheet" hidden><div class="mais-box" role="dialog" aria-label="Todas as seções"><div class="mais-hd"><div id="maisHd"><b>Todas as seções</b></div><button id="maisEd" class="sm">✎ Personalizar barra</button><button id="maisX" aria-label="Fechar">✕</button></div><div class="mais-grid" id="maisGrid"></div></div></div>
@@ -1337,6 +1390,11 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
   <div class="card ac-view" id="acView" hidden></div>
 </div></section>
 
+<section id="genealogia" class="band" hidden><div class="wrap">
+  <h2>Genealogias</h2>
+  <p class="lead">Toque num personagem e veja pais, cônjuges, irmãos, filhos e toda a linhagem, com os versículos.</p>
+  <div id="genBox"></div>
+</div></section>
 <section id="ebd" class="band" hidden><div class="wrap">
   <h2>Escola Bíblica</h2>
   <p class="lead">Revistas e estudos organizados para aprofundar cada lição.</p>
@@ -1438,12 +1496,12 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
   <div class="pul-nav"><button id="pulAnt">‹ Anterior</button><button id="pulProx">Próximo ›</button></div>
 </div>
 <dialog id="dlg" class="dlg"><button class="dlg-x" id="dlgX" aria-label="Fechar">✕</button><div id="dlgBody"></div></dialog>
-<div class="band foot"><div class="wrap">Epígrafes: traduzidas e adaptadas da Berean Standard Bible (domínio público). Textos bíblicos: Bíblia Livre e Bíblia Livre TR (CC BY 3.0 BR) e Nova Versão de Acesso Livre (CC BY-SA 4.0). Hebraico e grego com números de Strong: STEPBible.org (CC BY 4.0). Referências cruzadas: OpenBible.info (CC BY). Os ensinamentos do dia e as explicações fixas de personagens, lugares e palavras foram escritos pelo Claude e funcionam para todos.<p class="autor">Desenvolvido por Marcos Antônio da Silva Garcia · AD Belém, MS</p></div></div>
+<div class="band foot"><div class="wrap">Epígrafes: traduzidas e adaptadas da Berean Standard Bible (domínio público). Textos bíblicos: Bíblia Livre e Bíblia Livre TR (CC BY 3.0 BR) e Nova Versão de Acesso Livre (CC BY-SA 4.0). Hebraico e grego com números de Strong: STEPBible.org (CC BY 4.0). Referências cruzadas: OpenBible.info (CC BY). Genealogias: STEPBible.org (TIPNR, CC BY 4.0). Os ensinamentos do dia e as explicações fixas de personagens, lugares e palavras foram escritos pelo Claude e funcionam para todos.<p class="autor">Desenvolvido por Marcos Antônio da Silva Garcia · AD Belém, MS</p></div></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const NIC={"ebd": "<path d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z\"/><path d=\"M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z\"/><path d=\"M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5\"/><path d=\"M9 21h6\"/>", "missoes": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/>", "arqueologia": "<path d=\"M3 21h18\"/><path d=\"M5 21v-9h14v9\"/><path d=\"M4 12h16l-2-4H6z\"/><path d=\"M9 21v-5h6v5M12 4v4\"/>", "acervo": "<path d=\"M2 9 12 4l10 5-10 5z\"/><path d=\"M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6\"/>", "tempo": "<path d=\"M3 12h18\"/><circle cx=\"7\" cy=\"12\" r=\"2\"/><circle cx=\"14\" cy=\"12\" r=\"2\"/><path d=\"M7 10V5M14 14v5M19 9v6\"/>", "medidas": "<path d=\"M3 17 17 3l4 4L7 21z\"/><path d=\"m7 13 2 2M10 10l2 2M13 7l2 2\"/>", "ajustes": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "hoje": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", "biblia": "<path d=\"M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z\"/><path d=\"M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3\"/><path d=\"M12 6.5v7M9.5 9h5\"/>", "estudo": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/>", "personagens": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M15.8 14.2c2.9.3 5.2 2.7 5.2 5.8\"/>", "mapas": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>", "mensagem": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6\"/>", "livros": "<path d=\"M4 4h4v16H4zM10 4h4v16h-4z\"/><path d=\"m16 5.2 3.4-.9 3.1 15.4-3.4.9z\"/>", "familia": "<path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M12 17.5s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z\"/>", "mais": "<circle cx=\"5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\"/>"};document.querySelectorAll('nav a').forEach(a=>a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true">${NIC[a.dataset.t]||''}</svg>`));
+const NIC={"genealogia": "<circle cx=\"12\" cy=\"4.5\" r=\"2.2\"/><circle cx=\"5.5\" cy=\"19.5\" r=\"2.2\"/><circle cx=\"12\" cy=\"19.5\" r=\"2.2\"/><circle cx=\"18.5\" cy=\"19.5\" r=\"2.2\"/><path d=\"M12 6.7v10.6M5.5 17.3V13h13v4.3\"/>","ebd": "<path d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z\"/><path d=\"M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z\"/><path d=\"M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5\"/><path d=\"M9 21h6\"/>", "missoes": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/>", "arqueologia": "<path d=\"M3 21h18\"/><path d=\"M5 21v-9h14v9\"/><path d=\"M4 12h16l-2-4H6z\"/><path d=\"M9 21v-5h6v5M12 4v4\"/>", "acervo": "<path d=\"M2 9 12 4l10 5-10 5z\"/><path d=\"M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6\"/>", "tempo": "<path d=\"M3 12h18\"/><circle cx=\"7\" cy=\"12\" r=\"2\"/><circle cx=\"14\" cy=\"12\" r=\"2\"/><path d=\"M7 10V5M14 14v5M19 9v6\"/>", "medidas": "<path d=\"M3 17 17 3l4 4L7 21z\"/><path d=\"m7 13 2 2M10 10l2 2M13 7l2 2\"/>", "ajustes": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "hoje": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", "biblia": "<path d=\"M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z\"/><path d=\"M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3\"/><path d=\"M12 6.5v7M9.5 9h5\"/>", "estudo": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/>", "personagens": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M15.8 14.2c2.9.3 5.2 2.7 5.2 5.8\"/>", "mapas": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>", "mensagem": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6\"/>", "livros": "<path d=\"M4 4h4v16H4zM10 4h4v16h-4z\"/><path d=\"m16 5.2 3.4-.9 3.1 15.4-3.4.9z\"/>", "familia": "<path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M12 17.5s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z\"/>", "mais": "<circle cx=\"5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\"/>"};document.querySelectorAll('nav a').forEach(a=>a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true">${NIC[a.dataset.t]||''}</svg>`));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const GR={lei:['Lei','#d9b56a'],hist:['Históricos','#c98f72'],poe:['Poéticos','#a9c7ab'],pma:['Profetas maiores','#93b0d6'],pme:['Profetas menores','#b2a6d9'],ev:['Evangelhos','#f0cf7e'],at:['Atos','#e6a06d'],pau:['Cartas de Paulo','#df8f9c'],ger:['Cartas gerais','#93c8c3'],apo:['Apocalipse','#efe7da']};
 const BOOKS='Gn|Gênesis|50|lei,Ex|Êxodo|40|lei,Lv|Levítico|27|lei,Nm|Números|36|lei,Dt|Deuteronômio|34|lei,Js|Josué|24|hist,Jz|Juízes|21|hist,Rt|Rute|4|hist,1Sm|1 Samuel|31|hist,2Sm|2 Samuel|24|hist,1Rs|1 Reis|22|hist,2Rs|2 Reis|25|hist,1Cr|1 Crônicas|29|hist,2Cr|2 Crônicas|36|hist,Ed|Esdras|10|hist,Ne|Neemias|13|hist,Et|Ester|10|hist,Jó|Jó|42|poe,Sl|Salmos|150|poe,Pv|Provérbios|31|poe,Ec|Eclesiastes|12|poe,Ct|Cantares|8|poe,Is|Isaías|66|pma,Jr|Jeremias|52|pma,Lm|Lamentações|5|pma,Ez|Ezequiel|48|pma,Dn|Daniel|12|pma,Os|Oseias|14|pme,Jl|Joel|3|pme,Am|Amós|9|pme,Ob|Obadias|1|pme,Jn|Jonas|4|pme,Mq|Miqueias|7|pme,Na|Naum|3|pme,Hc|Habacuque|3|pme,Sf|Sofonias|3|pme,Ag|Ageu|2|pme,Zc|Zacarias|14|pme,Ml|Malaquias|4|pme,Mt|Mateus|28|ev,Mc|Marcos|16|ev,Lc|Lucas|24|ev,Jo|João|21|ev,At|Atos|28|at,Rm|Romanos|16|pau,1Co|1 Coríntios|16|pau,2Co|2 Coríntios|13|pau,Gl|Gálatas|6|pau,Ef|Efésios|6|pau,Fp|Filipenses|4|pau,Cl|Colossenses|4|pau,1Ts|1 Tessalonicenses|5|pau,2Ts|2 Tessalonicenses|3|pau,1Tm|1 Timóteo|6|pau,2Tm|2 Timóteo|4|pau,Tt|Tito|3|pau,Fm|Filemom|1|pau,Hb|Hebreus|13|ger,Tg|Tiago|5|ger,1Pe|1 Pedro|5|ger,2Pe|2 Pedro|3|ger,1Jo|1 João|5|ger,2Jo|2 João|1|ger,3Jo|3 João|1|ger,Jd|Judas|1|ger,Ap|Apocalipse|22|apo'.split(',').map(s=>{const[a,n,c,g]=s.split('|');return{a,n,c:+c,g}});
@@ -1702,7 +1760,7 @@ function renderPers(){
     const others=[];const seen=new Set([b*1000+c]);
     for(const[ob,oc,ov]of p[6]){const ck=ob*1000+oc;if(!seen.has(ck)){seen.add(ck);others.push([ob,oc,ov])}}
     const first=p[6][0],chipsO=others.slice(0,60).map(r=>chip(r[0],r[1],r[2])),showO=chipsO.slice(0,10).join(''),moreO=chipsO.slice(10).join('');
-    return `<div class="card pc"><div class="pn">${esc(p[0])}</div>
+    return `<div class="card pc"><div class="pn">${esc(p[0])}</div>${p[2]!=='d'?`<button type="button" class="chip" data-gper="${pi}" style="margin:2px 0 6px">Ver árvore genealógica</button>`:''}
     <div class="note" style="margin:2px 0 8px">${p[2]==='d'?'Divindade':p[2]==='f'?'Mulher':'Homem'} · <span class="${p[3][0]==='H'?'lxh':'lxg'}">${esc(p[4])}</span> <span class="s">${esc(p[3])}</span> · primeira menção: ${esc(rl(first[0],first[1],first[2]))}</div>
     ${(()=>{const x=XT()&&XT().p[pi];const sg=(x&&x[0])||(a&&a.sig);return (sg?`<p class="pm"><b>Significado do nome:</b> ${esc(sg)}</p>`:'')+(x&&x[1]?`<p class="pm"><b>Quem é:</b> ${esc(x[1])}</p>`:'')})()}
     ${a&&a.hist?`<p class="pm"><b>Neste capítulo:</b> ${esc(a.hist)}</p>`:''}
@@ -2839,6 +2897,88 @@ document.addEventListener('click',e=>{const sec=$('ebd');if(!sec||sec.hidden)ret
     if(m){if(m[0]==='formatBlock'){const cur=(document.queryCommandValue('formatBlock')||'').toLowerCase();document.execCommand('formatBlock',false,cur===m[1].slice(1,-1)?'<p>':m[1])}else document.execCommand(m[0],false,null)}
     a.dispatchEvent(new Event('input',{bubbles:true}));return}});
 
+/* ---------- Genealogias ---------- */
+const GN={p:null,h:[],q:''};
+const GD=()=>FJ['d/gen.json'];
+const GERA=['antes do Dilúvio','dos patriarcas','do Egito e do deserto','da conquista e dos juízes','do reino unido (Saul, Davi e Salomão)','do reino dividido','do exílio e do retorno','do Novo Testamento'];
+const GDEST=['Adam@Gen.2.19','Noah@Gen.5.29','Abraham@Gen.11.26','Isaac@Gen.17.19','Israel@Gen.25.26','Joseph@Gen.30.24','Judah@Gen.29.35','Moses@Exo.2.10','Ruth@Rut.1.4','David@Rut.4.17','Solomon@2Sa.5.14','Jesus@Isa.7.14'];
+let GK=null;
+function gIdx(){const D=GD();if(GK)return GK;const kids=D.p.map(()=>[]),sib=D.p.map(x=>new Set(x[7])),byEn={},byPer={};
+  D.p.forEach((x,i)=>{x[5].forEach(([j,v])=>kids[j].push([i,v]));(byEn[x[11]]=byEn[x[11]]||[]).push(i);if(x[10]>=0)byPer[x[10]]=i});
+  kids.forEach(L=>{L.sort((a,b)=>(D.p[a[0]][8]||9e9)-(D.p[b[0]][8]||9e9));for(const[a]of L)for(const[b]of L)if(a!==b)sib[a].add(b)});
+  GK={kids,sib,byEn,byPer,norm:D.p.map(x=>gNorm(x[0]))};return GK}
+const gE=L=>L.length>1?L.slice(0,-1).join(', ')+' e '+L[L.length-1]:L.join('');
+const gNorm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const gv=v=>v?[Math.floor(v/1e6),Math.floor(v/1e3)%1000,v%1000]:null;
+const gVchip=(v,lb)=>{const r=gv(v);return r?`<button type="button" class="chip gn-v" data-pv="${r.join(':')}">${lb?esc(lb)+' ':''}${esc(rl(r[0],r[1],r[2]))}</button>`:''};
+function gKey(k){const D=GD(),[n,r]=k.split('@'),m=r.match(/^(\w+)\.(\d+)\.(\d+)/),L=gIdx().byEn[n]||[];if(L.length===1)return L[0];
+  // escolhe o de mais referências quando o nome se repete
+  return L.slice().sort((a,b)=>D.p[b][9]-D.p[a][9])[0]}
+function gSub(i){const D=GD(),x=D.p[i],ps=x[5].map(p=>D.p[p[0]]).filter(p=>!p[0].startsWith('('));
+  if(ps.length)return(x[1]==='f'?'filha de ':'filho de ')+ps.slice(0,2).map(p=>p[0]).join(' e ');
+  return[x[3],x[2]>=0?'época '+GERA[x[2]].replace(/ \(.*\)/,''):''].filter(Boolean).join(' · ')}
+function gPill(i,o={}){const x=GD().p[i];if(!x)return'';
+  return `<button type="button" class="gn-p ${x[1]}${o.on?' on':''}" data-gp="${i}"><b>${esc(x[0])}</b>${o.sub===false?'':`<small>${esc(o.sub||gSub(i))}</small>`}${o.v?`<span class="gn-pv">${esc(rl(...gv(o.v)))}</span>`:''}</button>`}
+function gSibs(i){return[...gIdx().sib[i]].filter(j=>j!==i).sort((a,b)=>(GD().p[a][8]||9e9)-(GD().p[b][8]||9e9))}
+function gLinha(i){const D=GD(),ch=[[i,0]],vis=new Set([i]);
+  for(let k=0;k<150;k++){const x=D.p[ch[ch.length-1][0]];const ps=x[5].filter(p=>!vis.has(p[0])&&!D.p[p[0]][0].startsWith('('));
+    const p=ps.find(p=>D.p[p[0]][1]==='m')||ps[0];if(!p)break;ch[ch.length-1][1]=p[1];ch.push([p[0],0]);vis.add(p[0])}
+  return ch.reverse()}
+function gDesc(i,d,vis){const K=gIdx().kids[i]||[];if(!K.length)return'';vis=vis||new Set([i]);
+  return `<ul class="gn-dl">${K.filter(([c])=>!vis.has(c)).map(([c,v])=>{vis.add(c);const n=(gIdx().kids[c]||[]).length;
+    return `<li>${n&&d<3?`<details${d<1?' open':''}><summary>${gPill(c,{sub:false})}<span class="gn-n">${n} ${n>1?'filhos':'filho'}</span>${gVchip(v)}</summary>${gDesc(c,d+1,vis)}</details>`:`<div class="gn-dr">${gPill(c,{sub:false})}${n?`<span class="gn-n">${n} ${n>1?'filhos':'filho'}</span>`:''}${gVchip(v)}</div>`}</li>`}).join('')}</ul>`}
+function gContar(i){let n=0;const vis=new Set([i]),st=[i];while(st.length){const k=st.pop();for(const[c]of gIdx().kids[k]||[])if(!vis.has(c)){vis.add(c);n++;st.push(c)}}return n}
+function renderGen(){const box=$('genBox');if(!box)return;
+  if(!GD()){box.innerHTML='<p class="note">Carregando as genealogias…</p>';Promise.all([fj('d/gen.json'),fj('d/extra.json').catch(()=>{})]).then(renderGen).catch(()=>{box.innerHTML='<p class="status err">Não foi possível carregar as genealogias.</p>'});return}
+  gIdx();if(GN.p==null)return gHome(box);gPessoa(box,GN.p)}
+function gHome(box){const D=GD(),q=gNorm(GN.q.trim());
+  let res='';if(q){const K=gIdx(),L=[];D.p.forEach((x,i)=>{if(x[1]==='g'||x[0].startsWith('('))return;const n=K.norm[i];if(n.startsWith(q)||(q.length>2&&n.includes(q)))L.push(i)});
+    L.sort((a,b)=>(K.norm[a].startsWith(q)?0:1)-(K.norm[b].startsWith(q)?0:1)||D.p[b][9]-D.p[a][9]);
+    res=L.length?`<p class="note">${L.length>60?'Mostrando 60 de '+L.length:L.length+(L.length>1?' personagens encontrados':' personagem encontrado')}. Nomes repetidos são pessoas diferentes.</p><div class="gn-grid">${L.slice(0,60).map(i=>gPill(i)).join('')}</div>`:`<p class="note">Nenhum personagem com esse nome. Tente só o começo do nome, por exemplo “Mat” para Matusalém.</p>`}
+  const dest=GDEST.map(gKey).filter(i=>i!=null);
+  box.innerHTML=`<label class="gn-busca"><span class="vh">Pesquisar personagem</span><input id="gnQ" type="search" placeholder="Pesquisar personagem: Abraão, Rute, Davi…" value="${esc(GN.q)}" autocomplete="off"></label>
+  ${q?res:`<h3 class="gn-h">Comece por um destes</h3><div class="gn-grid">${dest.map(i=>gPill(i)).join('')}</div>
+  <h3 class="gn-h">Genealogias da Bíblia</h3><div class="gn-lst">${D.g.map(([t,r,i])=>`<button type="button" class="gn-g" data-gp="${i}"><b>${esc(t)}</b><span>${esc(r)}</span></button>`).join('')}</div>`}
+  <p class="note gn-cred">Árvores montadas a partir do STEPBible.org (TIPNR, CC BY 4.0), que registra pai, mãe, cônjuges e filhos de cada pessoa da Bíblia. As notas de estudo foram escritas pelo Claude. Tudo funciona sem internet depois de baixado.</p>`}
+function gPessoa(box,i){const D=GD(),x=D.p[i],K=gIdx(),X=XT&&XT();
+  const pais=x[5],avos=[];pais.forEach(([p])=>D.p[p][5].forEach(([a,v])=>{if(!avos.some(z=>z[0]===a))avos.push([a,v,p])}));
+  const conj=x[6],irm=gSibs(i),fil=K.kids[i]||[];
+  const ex=x[10]>=0&&X&&X.p&&X.p[x[10]];
+  const meta=[x[1]==='f'?'Mulher':x[1]==='m'?'Homem':'Grupo',x[3],x[2]>=0?'viveu na época '+GERA[x[2]]:'',x[4]].filter(Boolean).join(' · ');
+  const f=gv(x[8]);const pn=pais.map(p=>D.p[p[0]][0]).filter(n=>!n.startsWith('('));
+  const resumo=[pn.length?`${x[1]==='f'?'Filha':'Filho'} de ${pn.join(' e ')}.`:'A Bíblia não registra o nome dos pais.',
+    conj.length?`${x[1]==='f'?'Foi casada com':'Foi casado com'} ${gE(conj.map(c=>D.p[c[0]][0]))}.`:'',
+    fil.length?`Teve ${fil.length} ${fil.length>1?'filhos registrados':'filho registrado'} na Bíblia.`:'',
+    x[9]?`É ${x[1]==='f'?'citada':'citado'} em ${x[9]} ${x[9]>1?'versículos':'versículo'}.`:''].filter(Boolean).join(' ');
+  const L=gLinha(i),nd=gContar(i);
+  const linha=L.length>1?`<section class="gn-s"><h4>Linhagem: ${L.length} gerações até ${esc(x[0])}</h4><p class="note">Seguindo o pai (ou a mãe, quando só ela é citada), desde o ancestral mais antigo registrado. Toque no versículo para ler onde a Bíblia liga cada geração.</p>
+    <ol class="gn-ln">${L.map(([j,v],k)=>`<li${j===i?' class="on"':''}><span class="gn-k">${k+1}</span>${gPill(j,{sub:false,on:j===i})}${v&&k<L.length-1?gVchip(v):''}</li>`).join('')}</ol></section>`:'';
+  box.innerHTML=`<div class="gn-nav">${GN.h.length?'<button type="button" class="btn" data-gback>← Voltar</button>':''}<button type="button" class="btn" data-ghome>Todas as genealogias</button></div>
+  <header class="gn-hd"><h3>${esc(x[0])}${x[13]?` <span class="${/[֐-׿]/.test(x[13])?'lxh':'lxg'}">${esc(x[13])}</span>`:''}</h3><p class="note">${esc(meta)}</p></header>
+  <section class="gn-s gn-pq"><h4>Pesquisa</h4>
+    ${ex&&ex[0]?`<p><b>Significado do nome:</b> ${esc(ex[0])}</p>`:''}${ex&&ex[1]?`<p><b>Quem é:</b> ${esc(ex[1])}</p>`:''}
+    ${x[12]?`<p class="gn-nt">${esc(x[12])}</p>`:''}
+    <p>${esc(resumo)}</p>${f?`<div class="chips" style="margin:0">${gVchip(x[8],'Primeira menção:')}<button type="button" class="chip" data-go="${f.join(':')}">Abrir na Bíblia</button></div>`:''}</section>
+  <section class="gn-s"><h4>Árvore da família</h4><div class="gn-tree">
+    ${avos.length?`<div class="gn-row"><span class="gn-lb">Avós</span><div class="gn-ps">${avos.map(([a])=>gPill(a,{sub:'pai/mãe de '+D.p[avos.find(z=>z[0]===a)[2]][0]})).join('')}</div></div>`:''}
+    <div class="gn-row"><span class="gn-lb">${pais.length>1?'Pais':pais.length?(D.p[pais[0][0]][1]==='f'?'Mãe':'Pai'):'Pais'}</span><div class="gn-ps">${pais.length?pais.map(([p,v])=>gPill(p,{v,sub:i===gKey('Jesus@Isa.7.14')&&D.p[p][1]==='m'?'pai adotivo e legal':undefined})).join(''):'<span class="note">Não registrados na Bíblia</span>'}</div></div>
+    <div class="gn-row gn-eu"><span class="gn-lb">${x[1]==='f'?'Ela':'Ele'}</span><div class="gn-ps">${gPill(i,{on:true,sub:x[3]||(x[2]>=0?'época '+GERA[x[2]].replace(/ \(.*\)/,''):'')})}${conj.map(([c,v])=>`<span class="gn-amp" aria-hidden="true">♥</span>`+gPill(c,{v,sub:x[1]==='f'?'marido':'esposa'})).join('')}</div></div>
+    ${irm.length?`<div class="gn-row"><span class="gn-lb">Irmãos</span><div class="gn-ps">${irm.map(j=>gPill(j,{sub:false})).join('')}</div></div>`:''}
+    <div class="gn-row"><span class="gn-lb">Filhos</span><div class="gn-ps">${fil.length?fil.map(([c,v])=>gPill(c,{v,sub:(()=>{const o=D.p[c][5].filter(p=>p[0]!==i).map(p=>D.p[p[0]][0]);return o.length?(x[1]==='f'?'com ':'com ')+o[0]:false})()})).join(''):'<span class="note">Nenhum filho registrado</span>'}</div></div>
+  </div><p class="note">Toque num nome para ver a família dessa pessoa. O versículo embaixo do nome mostra onde a Bíblia registra o parentesco.</p></section>
+  ${linha}
+  ${fil.length?`<section class="gn-s"><h4>Descendentes registrados (${nd})</h4>${gDesc(i,0)}</section>`:''}
+  <p class="note gn-cred">Parentescos: STEPBible.org (TIPNR, CC BY 4.0). Quando a Bíblia traz duas listas diferentes, mostramos a principal e explicamos na Pesquisa.</p>`}
+function gIr(i){if(GN.p!=null&&GN.p!==i)GN.h.push(GN.p);GN.p=i;renderGen();const s=$('genealogia');if(s)s.scrollIntoView({block:'start'})}
+document.addEventListener('input',e=>{if(e.target.id!=='gnQ')return;GN.q=e.target.value;const p=e.target.selectionStart;renderGen();const q=$('gnQ');if(q){q.focus();try{q.setSelectionRange(p,p)}catch(err){}}});
+document.addEventListener('click',e=>{const t=e.target;
+  const pr=t.closest('[data-gper]');if(pr){e.preventDefault();const pi=+pr.dataset.gper;fj('d/gen.json').then(()=>{const i=gIdx().byPer[pi];GN.h=[];GN.p=i==null?null:i;if(i==null){const D=FJ['d/pers.json'];GN.q=D&&D.p[pi]?D.p[pi][0]:''}location.hash='genealogia';renderGen()}).catch(()=>{});return}
+  const sec=$('genealogia');if(!sec||sec.hidden)return;
+  if(t.closest('summary')&&t.closest('[data-gp]')){e.preventDefault()}
+  const pv=t.closest('#genealogia [data-pv]');if(pv){e.preventDefault();ebdPop(pv.dataset.pv);return}
+  const g=t.closest('#genealogia [data-gp]');if(g){GN.q='';gIr(+g.dataset.gp);return}
+  if(t.closest('[data-gback]')){GN.p=GN.h.pop();if(GN.p==null)GN.p=null;renderGen();sec.scrollIntoView({block:'start'});return}
+  if(t.closest('[data-ghome]')){GN.p=null;GN.h=[];renderGen();sec.scrollIntoView({block:'start'});return}});
 /* ---------- Mensagem ---------- */
 const cur=()=>S.sermons.find(s=>s.id===S.esb)||S.sermons[0];
 let undo=null,delArm=false,MSG={q:'',novo:false};
@@ -4290,11 +4430,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-medalt]');
   p.orig=base;p.alt=ai;p.ll=[a[1],a[2]];p.n=base+' ('+a[0].replace(' · ponto do mapa','')+')';medDesenhar()});
 
 /* ---------- Navegação ---------- */
-const TABS=['hoje','biblia','estudo','personagens','mapas','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'];
+const TABS=['hoje','biblia','estudo','personagens','genealogia','mapas','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'];
 
 /* barra inferior (celular) e menu "Mais" */
 const TAB_PAD=['hoje','biblia','estudo','mensagem'];let TAB_MAIN=TAB_PAD.slice(),TAB_EDIT=false,TAB_CUR='hoje';
-try{const t=JSON.parse(localStorage.getItem('fnp-tabbar')||'null');if(Array.isArray(t)&&t.length&&t.length<=4)TAB_MAIN=t.filter(x=>['hoje','biblia','estudo','personagens','mapas','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'].includes(x))}catch(e){}
+try{const t=JSON.parse(localStorage.getItem('fnp-tabbar')||'null');if(Array.isArray(t)&&t.length&&t.length<=4)TAB_MAIN=t.filter(x=>['hoje','biblia','estudo','personagens','genealogia','mapas','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'].includes(x))}catch(e){}
 if(!TAB_MAIN.length)TAB_MAIN=TAB_PAD.slice();
 function salvarTabbar(){try{localStorage.setItem('fnp-tabbar',JSON.stringify(TAB_MAIN))}catch(e){}}
 const TAB_NOME=t=>{const a=document.querySelector(`nav:not(.tabbar) a[data-t="${t}"]`);return a?a.textContent.trim():t};
@@ -4318,7 +4458,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('maisSheet').hid
 try{const t0=location.hash.slice(1);renderTabbar(TABS.includes(t0)?t0:'hoje')}catch(e){}
 
 function go(t){if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);show(t)}
-function show(t){if(!TABS.includes(t))t='hoje';try{renderTabbar(t)}catch(e){}TABS.forEach(x=>{const el=$(x);el.hidden=x!==t;el.classList.remove('enter');if(x===t){void el.offsetWidth;el.classList.add('enter')}});renderVbar();if(t==='ajustes')renderAjustes();if(t==='familia')renderFamilia();if(t==='ebd')renderEbd();if(t==='medidas')renderTpl();if(t==='arqueologia')renderArq();if(t==='missoes'){renderMissoes();const rf=$('msRefs');if(rf&&!rf.innerHTML)rf.innerHTML=refBtns('Mt 24:14; Mt 28:19-20; Rm 10:14-15; Ap 7:9; Hb 13:3')}if(t==='tempo')renderTempoVis();if(t==='acervo')renderAcervo();if(t==='ajustes')renderOff();renderAud();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='mapas')renderGeo()}
+function show(t){if(!TABS.includes(t))t='hoje';try{renderTabbar(t)}catch(e){}TABS.forEach(x=>{const el=$(x);el.hidden=x!==t;el.classList.remove('enter');if(x===t){void el.offsetWidth;el.classList.add('enter')}});renderVbar();if(t==='ajustes')renderAjustes();if(t==='familia')renderFamilia();if(t==='ebd')renderEbd();if(t==='genealogia')renderGen();if(t==='medidas')renderTpl();if(t==='arqueologia')renderArq();if(t==='missoes'){renderMissoes();const rf=$('msRefs');if(rf&&!rf.innerHTML)rf.innerHTML=refBtns('Mt 24:14; Mt 28:19-20; Rm 10:14-15; Ap 7:9; Hb 13:3')}if(t==='tempo')renderTempoVis();if(t==='acervo')renderAcervo();if(t==='ajustes')renderOff();renderAud();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='mapas')renderGeo()}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 /* se um arquivo não carregar, oferece tentar de novo (sem perder o que já foi feito) */
 const RETRY_RX=/^Não foi possível carregar/;
