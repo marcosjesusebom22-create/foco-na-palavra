@@ -1217,6 +1217,21 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 .ot-caps button{all:unset;box-sizing:border-box;cursor:pointer;height:64px;border-radius:16px;display:grid;place-items:center;font:700 22px Inter,sans-serif;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
 body.ot-on{overflow:hidden}
 .audbar .aud-r small#audVoz{opacity:.8}
+.vbar-in{display:flex!important;flex-direction:column;align-items:stretch!important;gap:10px;padding:12px 12px 10px}
+.vb-top>div{min-width:0}
+.vb-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.vb-voz{display:block;font:12.5px/1.3 Inter,sans-serif;color:var(--muted);margin-top:2px}
+.vb-x{flex:0 0 40px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:16px}
+.vb-cols{justify-content:flex-start!important;flex-wrap:wrap}
+.vb-cols button{width:32px;height:32px;min-height:32px}
+.vb-act{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.vb-act button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:6px 2px!important;font:600 12px/1.1 Inter,sans-serif!important;border-radius:12px}
+.vb-act button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vb-act button{padding:6px 0!important;font-size:11.5px!important}
+@media (max-width:400px){.vb-act{grid-template-columns:repeat(3,minmax(0,1fr))}.vb-act button{flex-direction:row;min-height:46px;gap:6px;font-size:13px!important}.vbar-on{padding-bottom:250px}}
+.vb-act svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vb-act #vbOuvir{background:linear-gradient(160deg,#6e2230,#4a121b);color:#fbefe6;border-color:transparent}
+.vbar-on{padding-bottom:210px}
 /* Genealogias */
 .gn-busca{display:block;margin:0 0 16px}
 .gn-busca input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field,var(--panel));color:var(--ink)}
@@ -1590,9 +1605,16 @@ body.ot-on{overflow:hidden}
 </div></section>
 </main>
 <div class="vbar" id="vbar" hidden><div class="vbar-in">
-  <div class="vb-ref" id="vbRef"></div>
-  <div class="vb-cols" id="vbCols"></div>
-  <div class="vb-act"><button id="vbOuvir">🔊 Ouvir</button><button id="vbCopy">Copiar</button><button id="vbShare">Compartilhar</button><button id="vbImg">🖼 Imagem</button><button id="vbTel">📽 Telão</button><button id="vbOrig">Original</button><button id="vbX" aria-label="Fechar">✕</button></div>
+  <div class="vb-top"><div><div class="vb-ref" id="vbRef"></div><small class="vb-voz" id="vbVoz"></small></div><button id="vbX" class="vb-x" aria-label="Fechar">✕</button></div>
+  <div class="vb-cols" id="vbCols" role="group" aria-label="Marcar com cor"></div>
+  <div class="vb-act">
+    <button id="vbOuvir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ouvir</span></button>
+    <button id="vbCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button>
+    <button id="vbShare"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span>Enviar</span></button>
+    <button id="vbImg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>Imagem</span></button>
+    <button id="vbTel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span>Telão</span></button>
+    <button id="vbOrig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M9 4v2M6 6c0 4 3 7 7 8M12 6c-1 4-4 7-8 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/></svg><span>Original</span></button>
+  </div>
 </div></div>
 <div id="ouvirTela" class="ot" hidden role="dialog" aria-modal="true" aria-label="Ouvir a Bíblia"><div class="ot-in"><div class="ot-hd"><h2>Ouvir a Bíblia</h2><button type="button" class="ot-x" aria-label="Fechar">✕</button></div><div id="otBox"></div></div></div>
 <div class="audbar" id="audbar" hidden><div class="audbar-in">
@@ -3820,7 +3842,7 @@ let vbOpen=false;
 function renderVbar(){
   const bar=$('vbar');bar.hidden=!vbOpen||$('biblia').hidden;document.body.classList.toggle('vbar-on',!bar.hidden);if(bar.hidden)return;
   const{b,c}=S.cur,cur=(S.hl||{})[hlKey(b,c,selV)]||0;
-  $('vbRef').textContent=BOOKS[b].n+' '+c+':'+selV;
+  $('vbRef').textContent=BOOKS[b].n+' '+c+':'+selV;{const vz=$('vbVoz'),t=AUDT[b];if(vz){vz.textContent=t===undefined?'':(t&&t[c]?'🎧 Narração gravada':'Ouvir usa a voz do celular; a narração deste capítulo ainda não foi gravada');if(t===undefined)auTempos(b).then(()=>{if(!$('vbar').hidden)renderVbar()})}}
   $('vbCols').innerHTML=HLC.map((n,i)=>i?`<button data-hl="${i}" class="${cur===i?'on':''}" style="background:var(--h${i})" aria-label="Marcar de ${n}"></button>`:'').join('')+`<button data-hl="0" class="er" aria-label="Tirar marcação">⌫</button>`;
 }
 $('vbCols').addEventListener('click',e=>{const t=e.target.closest('[data-hl]');if(!t)return;const n=+t.dataset.hl,{b,c}=S.cur,k=hlKey(b,c,selV);S.hl=S.hl||{};
