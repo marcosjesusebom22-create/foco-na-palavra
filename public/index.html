@@ -1185,6 +1185,38 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 .ebd-capa.livro{border-radius:4px 12px 12px 4px;box-shadow:inset 10px 0 0 color-mix(in srgb,#000 28%,transparent),inset 12px 0 0 color-mix(in srgb,var(--c2) 45%,transparent)}
 .ebd-capa.livro .ebd-capa-l{left:22px}.ebd-capa.livro{padding-left:22px}
 .ebd-cruz{margin:8px 0 0}
+/* Ouvir a Bíblia */
+.ot-acesso{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 4px}
+.ot-big{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:999px;background:linear-gradient(160deg,#6e2230,#4a121b);color:#fbefe6;font:700 17px Inter,sans-serif;box-shadow:var(--shadow)}
+.ot-big .ot-ic{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.ot-big svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ot-big:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.au-baix{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.au-baix .note{margin:0;font-size:13px}
+#btnOuvir.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.ot{position:fixed;inset:0;z-index:3000;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ot-in{max-width:760px;margin:0 auto;padding:12px 16px calc(40px + env(safe-area-inset-bottom,0px))}
+.ot-hd{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);padding:calc(8px + env(safe-area-inset-top,0px)) 0 10px;z-index:2}
+.ot-hd h2{margin:0;font:700 24px Literata,Georgia,serif}
+.ot-x{all:unset;cursor:pointer;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:600 22px Inter,sans-serif;background:var(--panel);border:1px solid var(--line)}
+.ot-cont{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;background:linear-gradient(160deg,#6e2230,#4a121b);color:#fbefe6;margin:6px 0 10px}
+.ot-cont b{display:block;font:700 22px Inter,sans-serif}.ot-cont small{font:16px Inter,sans-serif;opacity:.85}
+.ot-play{width:64px;height:64px;flex:none;border-radius:50%;background:#fbefe6;color:#6e2230;display:grid;place-items:center;font-size:28px;padding-left:4px;box-sizing:border-box}
+.ot-dica{font:16px Inter,sans-serif;color:var(--muted);margin:10px 0}
+.ot-cat{grid-column:1/-1;margin:14px 0 2px;font:700 15px Inter,sans-serif;color:var(--oc);display:flex;align-items:center;gap:8px}
+.ot-cat::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--oc)}
+.ot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.ot-l{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;padding:10px 6px;border-radius:18px;background:color-mix(in srgb,var(--oc) 14%,var(--panel));border:2px solid color-mix(in srgb,var(--oc) 45%,var(--line));text-align:center}
+.ot-l svg,.ot-nome svg{width:34px;height:34px;fill:none;stroke:var(--oc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ot-l b{font:600 14px/1.2 Inter,sans-serif;color:var(--ink)}
+.ot-l:focus-visible,.ot-caps button:focus-visible,.ot-cont:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ot-top{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.ot-volta{all:unset;cursor:pointer;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:600 30px Inter,sans-serif;background:var(--panel);border:1px solid var(--line)}
+.ot-nome{all:unset;cursor:pointer;flex:1;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:color-mix(in srgb,var(--oc) 14%,var(--panel));border:2px solid color-mix(in srgb,var(--oc) 45%,var(--line))}
+.ot-nome b{font:700 22px Inter,sans-serif;flex:1}.ot-nome span{font-size:24px}
+.ot-caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
+.ot-caps button{all:unset;box-sizing:border-box;cursor:pointer;height:64px;border-radius:16px;display:grid;place-items:center;font:700 22px Inter,sans-serif;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+body.ot-on{overflow:hidden}
+.audbar .aud-r small#audVoz{opacity:.8}
 /* Genealogias */
 .gn-busca{display:block;margin:0 0 16px}
 .gn-busca input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field,var(--panel));color:var(--ink)}
@@ -1342,6 +1374,7 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
     <button id="btnProx" aria-label="Próximo capítulo">›</button>
     <button id="btnOuvir" class="pdfb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>Ouvir</button>
   </div>
+  <div class="ot-acesso"><button type="button" class="ot-big" id="btnOuvirTela"><span class="ot-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg></span>Ouvir a Bíblia</button><div class="au-baix" id="auBaix"></div></div>
   <details class="busca-d" id="buscaD"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Buscar na Bíblia <small>palavra, frase ou palavra original</small></summary>
   <div class="seg bmodo" id="buscaModo" role="tablist" aria-label="Tipo de busca"><button data-bm="txt" aria-pressed="true">No texto em português</button><button data-bm="orig" aria-pressed="false">Palavra original (grego e hebraico)</button></div>
   <div class="srch" id="srchOrig" hidden><input type="search" id="buscaO" placeholder="Ex.: ágape, chesed, G26, amor, graça…" aria-label="Buscar palavra original"><select id="buscaOEsc" aria-label="Onde buscar"><option value="">AT e NT</option><option value="H">Só hebraico (AT)</option><option value="G">Só grego (NT)</option></select><button class="pri" id="btnBuscaO">Buscar</button></div>
@@ -1559,11 +1592,12 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 <div class="vbar" id="vbar" hidden><div class="vbar-in">
   <div class="vb-ref" id="vbRef"></div>
   <div class="vb-cols" id="vbCols"></div>
-  <div class="vb-act"><button id="vbCopy">Copiar</button><button id="vbShare">Compartilhar</button><button id="vbImg">🖼 Imagem</button><button id="vbTel">📽 Telão</button><button id="vbOrig">Original</button><button id="vbX" aria-label="Fechar">✕</button></div>
+  <div class="vb-act"><button id="vbOuvir">🔊 Ouvir</button><button id="vbCopy">Copiar</button><button id="vbShare">Compartilhar</button><button id="vbImg">🖼 Imagem</button><button id="vbTel">📽 Telão</button><button id="vbOrig">Original</button><button id="vbX" aria-label="Fechar">✕</button></div>
 </div></div>
+<div id="ouvirTela" class="ot" hidden role="dialog" aria-modal="true" aria-label="Ouvir a Bíblia"><div class="ot-in"><div class="ot-hd"><h2>Ouvir a Bíblia</h2><button type="button" class="ot-x" aria-label="Fechar">✕</button></div><div id="otBox"></div></div></div>
 <div class="audbar" id="audbar" hidden><div class="audbar-in">
   <button id="audAnt" aria-label="Versículo anterior">⏮</button><button id="audPlay" aria-label="Pausar">❚❚</button><button id="audProx" aria-label="Próximo versículo">⏭</button>
-  <div class="aud-r"><small>Ouvindo</small><span id="audRef"></span></div>
+  <div class="aud-r"><small id="audVoz">Ouvindo</small><span id="audRef"></span></div>
   <select id="audRate" aria-label="Velocidade"><option value="0.8">0,8×</option><option value="1">1×</option><option value="1.2">1,2×</option><option value="1.5">1,5×</option></select>
   <label class="aud-c"><input type="checkbox" id="audCont" checked><span>Seguir</span></label>
   <button id="audStop" aria-label="Parar">■</button>
@@ -1723,7 +1757,7 @@ $('btnAnt').onclick=()=>step(-1);$('btnProx').onclick=()=>step(1);
 $('btnLido').onclick=()=>setRead(S.cur.b,S.cur.c,!isRead(S.cur.b,S.cur.c));
 const verses=()=>{const d=PT(S.cur.b);return d?(d[S.cur.c-1]||[]):null};
 function renderBiblia(){
-  const{b,c}=S.cur;$('selLivro').value=b;fillCaps();$('selCap').value=c;$('selTrad').value=S.trad;
+  const{b,c}=S.cur;try{auPrep(b,c);renderAuBaix()}catch(e){}$('selLivro').value=b;fillCaps();$('selCap').value=c;$('selTrad').value=S.trad;
   $('capTit').textContent=nm(b,c);$('capData').innerHTML=dateHTML(b,c);$('tradNote').textContent='Texto: '+TR[S.trad][1];
   const vs=verses();
   const EPm=epMap(b,c);
@@ -4166,18 +4200,48 @@ $('pulBody').addEventListener('click',async e=>{const b=e.target.closest('[data-
 $('pulpito').addEventListener('click',e=>{if(e.target.closest('.pul-vx'))$('pulVerso').hidden=true});
 
 /* =========================================================
-   2. Ouvir a Bíblia
+   2. Ouvir a Bíblia — narração gravada (voz Cadu) com a voz do celular como reserva
    ========================================================= */
-const AUD={on:false,pause:false,v:1,rate:+(localStorage.getItem('fnp-rate')||1)||1,seq:0};
+const AUD={on:false,pause:false,v:1,rate:+(localStorage.getItem('fnp-rate')||1)||1,seq:0,modo:'tts',so:0,b:-1,c:-1};
+const AUDT={},AUDB={},AEL=new Audio();AEL.preload='auto';
+const auUrl=(b,c)=>'au/b'+String(b).padStart(2,'0')+'/'+String(c).padStart(3,'0')+'.mp3';
+const auNome=b=>'au/n/'+String(b).padStart(2,'0')+'.mp3';
 function vozPT(){const vs=speechSynthesis.getVoices();return vs.find(v=>/pt[-_]BR/i.test(v.lang)&&/google|luciana|natural|premium|enhanced/i.test(v.name))||vs.find(v=>/pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null}
 if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}
-function ouvir(){if(!('speechSynthesis' in window)){$('capStatus').className='status err';$('capStatus').textContent='Este navegador não consegue ler em voz alta.';return}
-  AUD.on=true;AUD.ok=false;AUD.pause=false;$('capStatus').textContent='';AUD.v=selV&&vbOpen?selV:1;vbOpen=false;renderVbar();renderAud();falar()}
+/* tempos de cada versículo (um arquivo pequeno por livro) */
+function auTempos(b){if(AUDT[b]!==undefined)return Promise.resolve(AUDT[b]);
+  return AUDT['p'+b]||(AUDT['p'+b]=fetch('au/b'+String(b).padStart(2,'0')+'/t.json').then(r=>r.ok?r.json():null).catch(()=>null).then(t=>{AUDT[b]=t;delete AUDT['p'+b];return t}))}
+/* se o capítulo foi baixado, prepara o endereço do arquivo guardado antes do toque (o iPhone só toca áudio iniciado direto pelo toque) */
+async function auPrep(b,c){const k=b+':'+c;auTempos(b);if(AUDB[k])return;try{const ch=await caches.open('fnp-audio');const r=await ch.match(new URL(auUrl(b,c),location.href).href);if(r){const bl=await r.blob();AUDB[k]=URL.createObjectURL(bl)}}catch(e){}}
+const auTem=(b,c)=>{const t=AUDT[b];return t&&t[c]?t[c]:null};
+function ouvir(so){if(AUD.on&&!so)return pararAud();
+  const{b,c}=S.cur;AUD.on=true;AUD.pause=false;AUD.ok=false;$('capStatus').textContent='';
+  AUD.v=so||(selV&&vbOpen?selV:1);AUD.so=so||0;vbOpen=false;renderVbar();
+  const conhecido=AUDT[b]!==undefined;
+  if(!conhecido||auTem(b,c)||navigator.onLine===false&&AUDB[b+':'+c]){AUD.modo='mp3';tocarMp3(true)}else{AUD.modo='tts';falar()}
+  renderAud()}
+function tocarMp3(doToque){const{b,c}=S.cur,seq=++AUD.seq;try{speechSynthesis.cancel()}catch(e){}
+  const src=AUDB[b+':'+c]||auUrl(b,c);AUD.b=b;AUD.c=c;
+  if(AEL.dataset.src!==src){AEL.src=src;AEL.dataset.src=src}
+  AEL.playbackRate=AUD.rate;
+  const ir=()=>{const t=auTem(b,c);if(t&&AUD.v>1){try{AEL.currentTime=t[AUD.v-1]||0}catch(e){}}else if(AUD.v<=1&&!AUD.so)try{AEL.currentTime=0}catch(e){}};
+  if(AEL.readyState>=1)ir();else AEL.addEventListener('loadedmetadata',ir,{once:true});
+  const p=AEL.play();if(p&&p.catch)p.catch(err=>{if(seq!==AUD.seq)return;if(err&&err.name==='NotAllowedError'){AUD.pause=true;renderAud();return}trocaTts()});
+  auTempos(b).then(t=>{if(seq!==AUD.seq)return;if(!t||!t[c])return trocaTts();if(AEL.readyState>=1)ir()});
+  marcaLendo();renderAud()}
+function trocaTts(){if(!AUD.on)return;AEL.pause();AUD.modo='tts';falar()}
+AEL.addEventListener('timeupdate',()=>{if(!AUD.on||AUD.modo!=='mp3')return;const t=auTem(AUD.b,AUD.c);if(!t)return;const x=AEL.currentTime;let v=1;for(let i=0;i<t.length-1;i++)if(x>=t[i]-0.05)v=i+1;
+  if(AUD.so&&x>=t[AUD.so]-0.1){AEL.pause();pararAud();return}
+  if(v!==AUD.v){AUD.v=v;marcaLendo();renderAud()}});
+AEL.addEventListener('ended',()=>{if(!AUD.on||AUD.modo!=='mp3')return;if(AUD.so)return pararAud();proxCap()});
+AEL.addEventListener('error',()=>{if(AUD.on&&AUD.modo==='mp3'&&AEL.dataset.src)trocaTts()});
+function proxCap(){const{b,c}=S.cur;if($('audCont').checked&&(c<BOOKS[b].c||b<65)){step(1);setTimeout(()=>{AUD.v=1;const{b:nb,c:nc}=S.cur;auPrep(nb,nc).then(()=>auTempos(nb)).then(()=>{if(!AUD.on)return;getPT(nb).then(()=>{if(auTem(nb,nc)){AUD.modo='mp3';tocarMp3()}else{AUD.modo='tts';falar()}})})},400);return}pararAud()}
 function falar(){
-  speechSynthesis.cancel();if(!AUD.on)return;const vs=verses()||[];const seq=++AUD.seq;
-  if(AUD.v>vs.length){if($('audCont').checked){const{b,c}=S.cur;if(c<BOOKS[b].c||b<65){step(1);setTimeout(()=>{getPT(S.cur.b).then(()=>{AUD.v=1;falar()})},400);return}}pararAud();return}
+  speechSynthesis.cancel();if(!AUD.on)return;if(!('speechSynthesis' in window)){pararAud();$('capStatus').className='status err';$('capStatus').textContent='Este aparelho não consegue ler em voz alta.';return}
+  const vs=verses()||[];const seq=++AUD.seq;
+  if(AUD.v>vs.length||(AUD.so&&AUD.v>AUD.so)){if(AUD.so)return pararAud();return proxCap()}
   if(!vs[AUD.v-1]){AUD.v++;return falar()}
-  const em=epMap(S.cur.b,S.cur.c)[AUD.v],pre=(AUD.v===1?BOOKS[S.cur.b].n+', capítulo '+S.cur.c+'. ':'')+(em?em.map(x=>x[0]).join('. ')+'. ':'');
+  const em=epMap(S.cur.b,S.cur.c)[AUD.v],pre=(AUD.v===1&&!AUD.so?BOOKS[S.cur.b].n+', capítulo '+S.cur.c+'. ':'')+(em&&!AUD.so?em.map(x=>x[0]).join('. ')+'. ':'');
   const u=new SpeechSynthesisUtterance(pre+String(vs[AUD.v-1]).replace(/[¶*]/g,''));const vz=vozPT();if(vz)u.voice=vz;u.lang='pt-BR';u.rate=AUD.rate;
   let ini=false;u.onstart=()=>{ini=true;AUD.ok=true};
   const falhou=()=>{pararAud();$('capStatus').className='status err';$('capStatus').textContent='Não foi possível ler em voz alta. Verifique se o volume está ligado e se o aparelho tem voz em português (Configurações → Acessibilidade → Leitura/Conversão de texto em voz).'};
@@ -4185,16 +4249,67 @@ function falar(){
   u.onerror=e=>{if(seq!==AUD.seq)return;if(e.error==='interrupted'||e.error==='canceled')return;if(!ini&&!AUD.ok)return falhou();AUD.v++;falar()};
   marcaLendo();speechSynthesis.speak(u);renderAud();
 }
-function marcaLendo(){document.querySelectorAll('#versos .v.lendo').forEach(x=>x.classList.remove('lendo'));const el=document.querySelector(`#versos .v[data-v="${AUD.v}"]`);if(el&&AUD.on){el.classList.add('lendo');const r=el.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-130)el.scrollIntoView({behavior:'smooth',block:'center'})}}
-function pararAud(){AUD.on=false;AUD.seq++;try{speechSynthesis.cancel()}catch(e){}marcaLendo();renderAud()}
-function renderAud(){const bar=$('audbar');bar.hidden=!AUD.on||$('biblia').hidden;document.body.classList.toggle('aud-on',!bar.hidden);if(bar.hidden)return;
-  $('audRef').textContent=nm(S.cur.b,S.cur.c)+':'+AUD.v;$('audPlay').textContent=AUD.pause?'▶':'❚❚';$('audPlay').setAttribute('aria-label',AUD.pause?'Continuar':'Pausar');$('audRate').value=String(AUD.rate)}
-$('audPlay').onclick=()=>{if(AUD.pause){AUD.pause=false;falar()}else{AUD.pause=true;AUD.seq++;speechSynthesis.cancel();renderAud()}};
-$('audAnt').onclick=()=>{AUD.v=Math.max(1,AUD.v-1);AUD.pause=false;falar()};
-$('audProx').onclick=()=>{AUD.v++;AUD.pause=false;falar()};
+function marcaLendo(){document.querySelectorAll('#versos .v.lendo').forEach(x=>x.classList.remove('lendo'));if(!AUD.on||(AUD.modo==='mp3'&&(S.cur.b!==AUD.b||S.cur.c!==AUD.c)))return;const el=document.querySelector(`#versos .v[data-v="${AUD.v}"]`);if(el){el.classList.add('lendo');const r=el.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-130)el.scrollIntoView({behavior:'smooth',block:'center'})}}
+function pararAud(){AUD.on=false;AUD.so=0;AUD.seq++;try{AEL.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}marcaLendo();renderAud()}
+function renderAud(){const bar=$('audbar');bar.hidden=!AUD.on||$('biblia').hidden;document.body.classList.toggle('aud-on',!bar.hidden);
+  const bo=$('btnOuvir');if(bo)bo.classList.toggle('on',AUD.on);if(bar.hidden)return;
+  $('audRef').textContent=nm(S.cur.b,S.cur.c)+':'+AUD.v+(AUD.so?' (só este)':'');$('audPlay').textContent=AUD.pause?'▶':'❚❚';$('audPlay').setAttribute('aria-label',AUD.pause?'Continuar':'Pausar');$('audRate').value=String(AUD.rate);
+  const vz=$('audVoz');if(vz)vz.textContent=AUD.modo==='mp3'?'Narração':'Voz do celular'}
+$('audPlay').onclick=()=>{if(AUD.modo==='mp3'){if(AUD.pause||AEL.paused){AUD.pause=false;AEL.play().catch(()=>{})}else{AUD.pause=true;AEL.pause()}renderAud();return}
+  if(AUD.pause){AUD.pause=false;falar()}else{AUD.pause=true;AUD.seq++;speechSynthesis.cancel();renderAud()}};
+$('audAnt').onclick=()=>{AUD.v=Math.max(1,AUD.v-1);AUD.pause=false;AUD.so=0;if(AUD.modo==='mp3'){const t=auTem(AUD.b,AUD.c);if(t)AEL.currentTime=t[AUD.v-1];AEL.play().catch(()=>{});marcaLendo();renderAud()}else falar()};
+$('audProx').onclick=()=>{AUD.v++;AUD.pause=false;AUD.so=0;if(AUD.modo==='mp3'){const t=auTem(AUD.b,AUD.c);if(t&&AUD.v<t.length)AEL.currentTime=t[AUD.v-1];else return proxCap();AEL.play().catch(()=>{});marcaLendo();renderAud()}else falar()};
 $('audStop').onclick=pararAud;
-$('audRate').onchange=()=>{AUD.rate=+$('audRate').value;try{localStorage.setItem('fnp-rate',AUD.rate)}catch(e){}if(AUD.on&&!AUD.pause)falar()};
-$('btnOuvir').onclick=()=>{if(AUD.on)pararAud();else ouvir()};
+$('audRate').onchange=()=>{AUD.rate=+$('audRate').value;try{localStorage.setItem('fnp-rate',AUD.rate)}catch(e){}if(AUD.modo==='mp3')AEL.playbackRate=AUD.rate;else if(AUD.on&&!AUD.pause)falar()};
+$('btnOuvir').onclick=()=>ouvir();
+$('vbOuvir')&&($('vbOuvir').onclick=()=>{const v=selV;if(AUD.on)pararAud();ouvir(v)});
+/* baixar a narração de um livro para ouvir sem internet */
+async function baixarAudioLivro(b,btn){const st=$('capStatus');const n=BOOKS[b].c;let ok=0;
+  try{const t=await auTempos(b);if(!t){st.className='status err';st.textContent='A narração de '+BOOKS[b].n+' ainda não está disponível.';return}
+    const ch=await caches.open('fnp-audio');st.className='status';
+    for(let c=1;c<=n;c++){const u=new URL(auUrl(b,c),location.href).href;if(!(await ch.match(u))){const r=await fetch(u);if(!r.ok)throw new Error('falhou');await ch.put(u,r)}ok++;st.textContent='Baixando a narração de '+BOOKS[b].n+'… '+ok+' de '+n}
+    S.auBaix=S.auBaix||{};S.auBaix[b]=1;save();st.textContent='Narração de '+BOOKS[b].n+' baixada. Agora dá para ouvir sem internet.';renderAuBaix()}
+  catch(e){st.className='status err';st.textContent='O download parou em '+ok+' de '+n+' capítulos. Verifique a internet e toque de novo para continuar.'}}
+async function apagarAudioLivro(b){try{const ch=await caches.open('fnp-audio');for(let c=1;c<=BOOKS[b].c;c++)await ch.delete(new URL(auUrl(b,c),location.href).href)}catch(e){}if(S.auBaix)delete S.auBaix[b];save();for(const k in AUDB)if(k.startsWith(b+':')){URL.revokeObjectURL(AUDB[k]);delete AUDB[k]}renderAuBaix()}
+function renderAuBaix(){const el=$('auBaix');if(!el)return;const b=S.cur.b,t=AUDT[b];
+  if(t===undefined){auTempos(b).then(renderAuBaix);el.innerHTML='';return}
+  if(!t){el.innerHTML='';return}
+  const tem=S.auBaix&&S.auBaix[b];el.innerHTML=tem?`<span class="note">Narração de ${esc(BOOKS[b].n)} guardada no aparelho.</span><button type="button" class="sm" data-aubx="${b}">Apagar</button>`:`<button type="button" class="sm" data-aubd="${b}">⬇ Baixar a narração de ${esc(BOOKS[b].n)} para ouvir sem internet</button>`}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-aubd]');if(d){baixarAudioLivro(+d.dataset.aubd);return}const x=e.target.closest('[data-aubx]');if(x&&confirm('Apagar a narração guardada de '+BOOKS[+x.dataset.aubx].n+'? O texto continua no aparelho.'))apagarAudioLivro(+x.dataset.aubx)});
+/* ---------- Ouvir a Bíblia: tela simples para quem não lê ---------- */
+const OT_CAT={lei:['A Lei','#8a5a2b','<path d="M5 20V8a4 4 0 0 1 7 0v12M12 20V8a4 4 0 0 1 7 0v12M3 20h18"/><path d="M7 11h3M7 14h3M14 11h3M14 14h3"/>'],
+ hist:['História','#6e2230','<path d="M4 18h16l-2-10-4 4-2-6-2 6-4-4z"/><path d="M4 21h16"/>'],
+ poe:['Poesia','#2f6b5a','<path d="M7 20c-1-5-1-10 2-15 3 2 7 2 9 0-1 6-1 11-1 15z"/><path d="M7 20h10M10 8v11M13 8v11"/>'],
+ pma:['Profetas maiores','#3d4f8a','<path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M6 18a2 2 0 0 1 2-2h10M10 8h5M10 11h5"/>'],
+ pme:['Profetas menores','#4f5f9e','<path d="M7 5h9a2 2 0 0 1 2 2v12H9a2 2 0 0 1-2-2z"/><path d="M10 9h5M10 12h4"/>'],
+ ev:['Evangelhos','#9a3b2a','<path d="M12 3v18M6 9h12"/>'],
+ at:['Atos','#a0522d','<path d="M12 21c-4-3-6-6-6-9a6 6 0 0 1 12 0c0 3-2 6-6 9z"/><path d="M12 9c1.5 1.5 2 3 0 5-2-2-1.5-3.5 0-5z"/>'],
+ pau:['Cartas de Paulo','#5b4a8a','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>'],
+ ger:['Outras cartas','#6a5a9e','<rect x="4" y="7" width="16" height="11" rx="2"/><path d="M4 9l8 5 8-5"/>'],
+ apo:['Apocalipse','#7a2a52','<path d="M4 14c4 0 8-3 10-8l2 2c0 5-4 10-12 10z"/><path d="M14 6l5-2-1 5"/>']};
+const OT={b:null};const NEL=new Audio();
+function falaNome(b){try{NEL.pause()}catch(e){}NEL.src=auNome(b);NEL.play().catch(()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(BOOKS[b].n);const vz=vozPT();if(vz)u.voice=vz;u.lang='pt-BR';speechSynthesis.speak(u)}catch(e){}})}
+function abrirOuvirTela(){$('ouvirTela').hidden=false;document.body.classList.add('ot-on');OT.b=null;renderOT();$('ouvirTela').querySelector('.ot-x').focus()}
+function fecharOT(){$('ouvirTela').hidden=true;document.body.classList.remove('ot-on');try{NEL.pause()}catch(e){}}
+function renderOT(){const box=$('otBox'),{b:cb,c:cc}=S.cur;
+  if(OT.b==null){let cat='';box.innerHTML=`<button type="button" class="ot-cont" data-otc="${cb}:${cc}"><span class="ot-play" aria-hidden="true">▶</span><span><b>Continuar</b><small>${esc(nm(cb,cc))}</small></span></button>
+    <p class="ot-dica">Toque num livro para ouvir o nome dele.</p>
+    <div class="ot-grid">${BOOKS.map((B,b)=>{const C=OT_CAT[BOOKS[b].g]||OT_CAT.hist;const novo=BOOKS[b].g!==cat;cat=BOOKS[b].g;
+      return `${novo?`<h3 class="ot-cat" style="--oc:${C[1]}">${esc(C[0])}</h3>`:''}<button type="button" class="ot-l" style="--oc:${C[1]}" data-otb="${b}" aria-label="${esc(B.n)}"><svg viewBox="0 0 24 24" aria-hidden="true">${C[2]}</svg><b>${esc(B.n)}</b></button>`}).join('')}</div>`;return}
+  const b=OT.b,C=OT_CAT[BOOKS[b].g]||OT_CAT.hist;
+  box.innerHTML=`<div class="ot-top"><button type="button" class="ot-volta" data-otv aria-label="Voltar aos livros">‹</button><button type="button" class="ot-nome" style="--oc:${C[1]}" data-otn="${b}"><svg viewBox="0 0 24 24" aria-hidden="true">${C[2]}</svg><b>${esc(BOOKS[b].n)}</b><span aria-hidden="true">🔊</span></button></div>
+   <button type="button" class="ot-cont" data-otc="${b}:1"><span class="ot-play" aria-hidden="true">▶</span><span><b>Ouvir desde o começo</b><small>${esc(BOOKS[b].n)} 1</small></span></button>
+   <p class="ot-dica">Ou toque no número do capítulo.</p>
+   <div class="ot-caps">${Array.from({length:BOOKS[b].c},(_,i)=>`<button type="button" data-otc="${b}:${i+1}" aria-label="Capítulo ${i+1}">${i+1}</button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('#btnOuvirTela')){abrirOuvirTela();return}
+  if(!t.closest('#ouvirTela'))return;
+  if(t.closest('.ot-x')){fecharOT();return}
+  const bl=t.closest('[data-otb]');if(bl){OT.b=+bl.dataset.otb;falaNome(OT.b);renderOT();$('ouvirTela').scrollTop=0;return}
+  const nn=t.closest('[data-otn]');if(nn){falaNome(+nn.dataset.otn);return}
+  if(t.closest('[data-otv]')){OT.b=null;renderOT();return}
+  const c=t.closest('[data-otc]');if(c){const[b,cap]=c.dataset.otc.split(':').map(Number);fecharOT();if(AUD.on)pararAud();go('biblia');S.cur={b,c:cap};selV=1;vbOpen=false;ouvir();openChapter(b,cap);setTimeout(()=>scrollTo({top:$('biblia').offsetTop-60,behavior:'smooth'}),50)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ouvirTela').hidden)fecharOT()});
 
 /* =========================================================
    3. Busca por palavra

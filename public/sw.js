@@ -1,5 +1,5 @@
 /* Foco na Palavra - funcionamento sem internet */
-const V='fnp-app-v46',DADOS='fnp-dados',MAPA='fnp-mapa';
+const V='fnp-app-v47',DADOS='fnp-dados',MAPA='fnp-mapa';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','vendor/leaflet.js','vendor/jspdf.umd.min.js','d/vd.json','d/devo.json','d/ens.json','d/datas.json','d/ep.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 // dados que mudam com frequência: busca a versão nova quando há internet, e usa a cópia guardada quando não há
@@ -14,6 +14,7 @@ self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;const u=new URL(req.url);
   if(u.origin===location.origin){
     if(req.mode==='navigate'||u.pathname.endsWith('/index.html')||u.pathname.endsWith('/'))return e.respondWith(primeiroRede(req));
+    if(u.pathname.includes('/au/')){if(u.pathname.endsWith('.json'))return e.respondWith(dadoNovo(req));return}
     if(NOVOS.test(u.pathname))return e.respondWith(dadoNovo(req));
     if(u.pathname.includes('/d/'))return e.respondWith(primeiroCache(req,DADOS));
     return e.respondWith(primeiroCache(req,V));
