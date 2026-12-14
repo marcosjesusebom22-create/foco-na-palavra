@@ -1178,6 +1178,13 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 .ebd-art{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .ebd-sh{position:absolute;inset:0;z-index:0;background:linear-gradient(to bottom,transparent 42%,color-mix(in srgb,var(--c1) 88%,#000) 74%);pointer-events:none}
 .ebd-capa>b,.ebd-capa>i,.ebd-capa>small{position:relative;z-index:1}.ebd-capa-l{z-index:1}
+.ebd-kt{display:flex;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--muted) 12%,var(--panel));margin:0 0 14px;width:max-content;max-width:100%}
+.ebd-kt button{all:unset;cursor:pointer;padding:9px 16px;border-radius:10px;font:600 14px Inter,sans-serif;color:var(--muted)}
+.ebd-kt button.on{background:var(--bg);color:var(--ink);box-shadow:var(--shadow)}
+.ebd-kt button:focus-visible{outline:2px solid var(--gold)}
+.ebd-capa.livro{border-radius:4px 12px 12px 4px;box-shadow:inset 10px 0 0 color-mix(in srgb,#000 28%,transparent),inset 12px 0 0 color-mix(in srgb,var(--c2) 45%,transparent)}
+.ebd-capa.livro .ebd-capa-l{left:22px}.ebd-capa.livro{padding-left:22px}
+.ebd-cruz{margin:8px 0 0}
 /* Genealogias */
 .gn-busca{display:block;margin:0 0 16px}
 .gn-busca input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field,var(--panel));color:var(--ink)}
@@ -2800,7 +2807,7 @@ document.addEventListener('click',e=>{const t=e.target;
 });
 
 /* ---------- Escola Bíblica (EBD) — material de apoio offline, sem IA ---------- */
-const EBQ={v:'lib',r:null,l:0,q:'',f:'todas',ed:null,prep:0};
+const EBQ={v:'lib',r:null,l:0,q:'',f:'todas',ed:null,prep:0,k:'rev'};
 const EBD_DIAS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const EBD_MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const EBD_TAGS=new Set(['P','BR','B','STRONG','I','EM','H2','H3','UL','OL','LI','BLOCKQUOTE','DIV']);
@@ -2809,6 +2816,7 @@ function ebdRevs(){const F=FJ['d/ebd.json'];ebdSt();return[...((F&&F.r)||[]),...
 function ebdRev(id){return ebdRevs().find(r=>r.id===id)}
 function ebdData(r,k){if(!r.d0)return'';const d=parse(r.d0);if(!d)return'';d.setDate(d.getDate()+7*k);return d}
 function ebdDataTxt(d){return d?`${d.getDate()} de ${EBD_MES[d.getMonth()]} de ${d.getFullYear()}`:''}
+const ebdAp=r=>r&&r.k==='apoio',ebdW=r=>ebdAp(r)?'Capítulo':'Lição';
 function ebdTags(r){return[r.p,r.tri?r.tri+'º trimestre':'',r.ano||''].filter(Boolean).join(' · ')}
 /* ilustrações originais das capas (desenhadas para o Foco na Palavra), em viewBox 300x400; G = dourado da revista, L = claro */
 const EBD_ART={
@@ -2862,7 +2870,7 @@ jr271:(G,L)=>`<g><circle cx="150" cy="160" r="104" fill="${G}" opacity=".15"/>
 <g transform="translate(250 220)"><ellipse cx="0" cy="12" rx="7" ry="5" transform="rotate(-20 0 12)"/><rect x="5" y="-12" width="2.6" height="25"/></g></g></g>`
 };
 function ebdCapa(r,big){const c=r.cor||['#5c1a24','#b8892a'],B=BOOKS[r.b],ab=r.cl||(B?B.n:(r.ed||'EBD'));
-  return `<div class="ebd-capa${big?' big':''}" style="--c1:${esc(c[0])};--c2:${esc(c[1])}" aria-hidden="true">${EBD_ART[r.id]?`<svg class="ebd-art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMin slice"><g transform="translate(18 -4) scale(.88)">${EBD_ART[r.id](/^#[0-9a-f]{6}$/i.test(c[1])?c[1]:'#d9a441','#fbf3e4')}</g></svg><span class="ebd-sh"></span>`:''}<span class="ebd-capa-l">${esc(ab)}</span><b>${esc(r.t)}</b><i></i><small>${esc(r.p||'')}${r.tri?' · '+esc(r.tri)+'º trim. '+esc(r.ano||''):''}</small></div>`}
+  return `<div class="ebd-capa${big?' big':''}${ebdAp(r)?' livro':''}" style="--c1:${esc(c[0])};--c2:${esc(c[1])}" aria-hidden="true">${EBD_ART[r.art||r.id]?`<svg class="ebd-art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMin slice"><g transform="translate(18 -4) scale(.88)">${EBD_ART[r.art||r.id](/^#[0-9a-f]{6}$/i.test(c[1])?c[1]:'#d9a441','#fbf3e4')}</g></svg><span class="ebd-sh"></span>`:''}<span class="ebd-capa-l">${esc(ab)}</span><b>${esc(r.t)}</b><i></i><small>${esc(r.p||'')}${r.tri?' · '+esc(r.tri)+'º trim. '+esc(r.ano||''):''}</small></div>`}
 function ebdRefs(s){return achaRefs(String(s||''))}
 function ebdLink(t){let o='',p=0;t=String(t||'');for(const r of achaRefs(t)){o+=esc(t.slice(p,r.i))+`<button type="button" class="ebd-ref" data-pv="${r.b}:${r.c}:${r.v}:${r.w}">${esc(r.txt)}</button>`;p=r.i+r.len}return o+esc(t.slice(p))}
 function ebdVers(b,c,v,w){const ch=((PT(b)||[])[c-1])||[];if(!v)return ch.map((x,i)=>`<sup>${i+1}</sup>${esc(x)}`).join(' ');const e=Math.min(Math.max(v,w||v),ch.length);let o='';for(let i=v;i<=e;i++)if(ch[i-1])o+=`<sup>${i}</sup>${esc(ch[i-1])} `;return o.trim()}
@@ -2911,34 +2919,35 @@ function renderEbd(){const box=$('ebqBox');if(!box)return;
   if(!FJ['d/ebd.json']){box.innerHTML='<p class="note">Preparando Escola Bíblica…</p>';fj('d/ebd.json').then(renderEbd).catch(()=>{box.innerHTML='<p class="status err">Não foi possível carregar a Escola Bíblica.</p>'});return}
   ebdSt();const r=EBQ.r&&ebdRev(EBQ.r);if(EBQ.v!=='lib'&&!r)EBQ.v='lib';
   if(EBQ.v==='lib')return ebdLib(box);if(EBQ.v==='rev')return ebdRevista(box,r);return ebdLicaoTela(box,r)}
-function ebdLib(box){const q=EBQ.q.trim().toLowerCase(),f=EBQ.f;
-  const lst=ebdRevs().filter(r=>(f==='todas'||(f==='minhas'?r.mine:r.p===f))&&(!q||[r.t,r.s,r.p,r.ed,r.com,r.ano,BOOKS[r.b]&&BOOKS[r.b].n].join(' ').toLowerCase().includes(q)));
+function ebdLib(box){const q=EBQ.q.trim().toLowerCase(),f=EBQ.f,ka=EBQ.k==='apoio';
+  const lst=ebdRevs().filter(r=>ebdAp(r)===ka).filter(r=>(f==='todas'||(f==='minhas'?r.mine:r.p===f))&&(!q||[r.t,r.s,r.p,r.ed,r.com,r.ano,BOOKS[r.b]&&BOOKS[r.b].n].join(' ').toLowerCase().includes(q)));
   box.innerHTML=`<div class="ebd-aviso"><b>Material de apoio</b>Este conteúdo complementa seus estudos e o preparo da aula. Ele não substitui nem reproduz a revista oficial da sua igreja.</div>
-  <div class="ebd-busca"><input type="search" id="ebdQ" placeholder="Buscar revista, livro, editora ou ano" value="${esc(EBQ.q)}" aria-label="Buscar revista"></div>
-  <div class="ebd-fil" role="tablist">${[['todas','Todas'],...[...new Set(ebdRevs().filter(r=>!r.mine).map(r=>r.p))].map(p=>[p,p]),['minhas','Minhas revistas']].map(([k,n])=>`<button type="button" role="tab" aria-selected="${f===k}" class="${f===k?'on':''}" data-ef="${k}">${n}</button>`).join('')}</div>
-  <h3 class="ebd-h">Biblioteca EBD<small>Revistas disponíveis</small></h3>
-  <div class="ebd-grid">${lst.map(r=>`<button type="button" class="ebd-rc" data-er="${esc(r.id)}">${ebdCapa(r)}<span class="ebd-tg">${esc(ebdTags(r))}</span><b>${esc(r.t)}</b><span class="ebd-sb">${esc(r.s||'')}</span><span class="ebd-cm">${r.mine?'Cadastrada por você'+(r.ed?' · '+esc(r.ed):''):`${r.ed?'Revista: '+esc(r.ed):''}${r.com?' · Comentarista: '+esc(r.com):''}<br>Material de apoio: Foco na Palavra`}</span><span class="ebd-vl">Ver lições ›</span></button>`).join('')||(q||f!=='todas'?`<p class="note">Nenhuma revista encontrada${q?' para “'+esc(EBQ.q)+'”':''}.</p>`:'')}
-    <button type="button" class="ebd-rc ebd-nova" id="ebdNova"><span class="ebd-mais">＋</span><b>Cadastrar a revista da minha igreja</b><span class="ebd-sb">Digite o título, as datas e as leituras de cada lição. O app monta o material de apoio com o texto bíblico, o original e as referências.</span></button></div>`}
+  <div class="ebd-kt" role="tablist" aria-label="Tipo de material"><button type="button" role="tab" aria-selected="${!ka}" class="${ka?'':'on'}" data-ek="rev">Revistas</button><button type="button" role="tab" aria-selected="${ka}" class="${ka?'on':''}" data-ek="apoio">Livros de apoio</button></div>
+  <div class="ebd-busca"><input type="search" id="ebdQ" placeholder="${ka?'Buscar livro de apoio, autor ou ano':'Buscar revista, livro, editora ou ano'}" value="${esc(EBQ.q)}" aria-label="Buscar revista"></div>
+  <div class="ebd-fil" role="tablist">${[['todas','Todas'],...[...new Set(ebdRevs().filter(r=>!r.mine&&ebdAp(r)===ka).map(r=>r.p))].map(p=>[p,p]),...(ka?[]:[['minhas','Minhas revistas']])].map(([k,n])=>`<button type="button" role="tab" aria-selected="${f===k}" class="${f===k?'on':''}" data-ef="${k}">${n}</button>`).join('')}</div>
+  <h3 class="ebd-h">${ka?'Livros de apoio<small>Um capítulo para cada lição do trimestre</small>':'Biblioteca EBD<small>Revistas disponíveis</small>'}</h3>
+  <div class="ebd-grid">${lst.map(r=>`<button type="button" class="ebd-rc" data-er="${esc(r.id)}">${ebdCapa(r)}<span class="ebd-tg">${esc(ebdTags(r))}</span><b>${esc(r.t)}</b><span class="ebd-sb">${esc(r.s||'')}</span><span class="ebd-cm">${r.mine?'Cadastrada por você'+(r.ed?' · '+esc(r.ed):''):`${r.ed?(ebdAp(r)?'Livro: ':'Revista: ')+esc(r.ed):''}${r.com?(ebdAp(r)?' · Autor: ':' · Comentarista: ')+esc(r.com):''}<br>${ebdAp(r)?'Comentários':'Material de apoio'}: Foco na Palavra`}</span><span class="ebd-vl">${ebdAp(r)?'Ver capítulos':'Ver lições'} ›</span></button>`).join('')||(q||f!=='todas'?`<p class="note">Nenhum material encontrado${q?' para “'+esc(EBQ.q)+'”':''}.</p>`:'')}
+    ${ka?'':`<button type="button" class="ebd-rc ebd-nova" id="ebdNova"><span class="ebd-mais">＋</span><b>Cadastrar a revista da minha igreja</b><span class="ebd-sb">Digite o título, as datas e as leituras de cada lição. O app monta o material de apoio com o texto bíblico, o original e as referências.</span></button>`}</div>`}
 function ebdRevista(box,r){ebdSt();const notas=k=>Object.keys(S.ebdN).filter(x=>x.startsWith(r.id+':'+k+':')).length;
   box.innerHTML=`<button type="button" class="ebd-vol" data-ev="lib">‹ Biblioteca</button>
-  <div class="ebd-rh">${ebdCapa(r,1)}<div><span class="ebd-tg">${esc(ebdTags(r))}</span><span class="ebd-ey">Revista do trimestre</span><h3>${esc(r.t)}</h3><p class="ebd-sb">${esc(r.s||'')}</p>${r.desc?`<p>${esc(r.desc)}</p>`:''}
-    <p class="note" style="margin:.4rem 0 0">${r.ed?'Editora: '+esc(r.ed):''}${r.com?' · Comentarista: '+esc(r.com):''}${r.mine?'':`<br>${r.prov?'Os títulos destas lições são provisórios: a lista oficial ainda não foi cadastrada.':(r.lo?'Títulos e datas conforme a revista oficial.':'Títulos, datas e leituras bíblicas conforme a revista oficial.')} Material de apoio preparado pela Equipe Foco na Palavra.`}</p>
+  <div class="ebd-rh">${ebdCapa(r,1)}<div><span class="ebd-tg">${esc(ebdTags(r))}</span><span class="ebd-ey">${ebdAp(r)?'Livro de apoio do trimestre':'Revista do trimestre'}</span><h3>${esc(r.t)}</h3><p class="ebd-sb">${esc(r.s||'')}</p>${r.desc?`<p>${esc(r.desc)}</p>`:''}
+    <p class="note" style="margin:.4rem 0 0">${r.ed?'Editora: '+esc(r.ed):''}${r.com?(ebdAp(r)?' · Autor: ':' · Comentarista: ')+esc(r.com):''}${r.mine?'':ebdAp(r)?'<br>Títulos dos capítulos e tópicos conforme o livro de apoio. Os comentários são escritos pela Equipe Foco na Palavra e não reproduzem o livro.':`<br>${r.prov?'Os títulos destas lições são provisórios: a lista oficial ainda não foi cadastrada.':(r.lo?'Títulos e datas conforme a revista oficial.':'Títulos, datas e leituras bíblicas conforme a revista oficial.')} Material de apoio preparado pela Equipe Foco na Palavra.`}</p>
     ${r.mine?`<div class="ebd-ac"><button type="button" class="sm" id="ebdEditR">Editar revista</button><button type="button" class="sm" id="ebdDelR">Excluir revista</button></div>`:''}</div></div>
-  <div class="ebd-aviso fina">Use estas lições como material complementar à revista oficial.</div>
-  ${(r.l||[]).length?`<div class="ebd-pdf"><button type="button" class="pdfb" data-pdf="ebdrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>PDF da revista inteira</button><span class="note">Todas as lições, com as suas anotações</span><span class="status" id="ebdPdfSt" aria-live="polite"></span></div>`:''}
-  <h3 class="ebd-h">Conteúdo da revista<small>Lições do trimestre</small></h3>
-  <div class="ebd-ls">${(r.l||[]).map((L,k)=>{const d=ebdData(r,k),n=notas(k);return `<button type="button" class="ebd-lc" data-el="${k}"><span class="ebd-ln">Lição ${k+1}</span><span class="ebd-ld">${esc(L.d?ebdDataTxt(parse(L.d)):ebdDataTxt(d))}</span><b>${esc(L.t)}</b>${L.vp?`<span class="ebd-lr">${esc(L.vp)}</span>`:''}<span class="ebd-lx">${esc(L.lb||'')}${n?` · ✎ ${n} anotaç${n>1?'ões':'ão'}`:''}</span></button>`}).join('')||'<p class="note">Nenhuma lição cadastrada ainda.</p>'}
+  <div class="ebd-aviso fina">${ebdAp(r)?'Use estes capítulos para aprofundar o estudo da lição. Para o texto completo, adquira o livro oficial.':'Use estas lições como material complementar à revista oficial.'}</div>
+  ${(r.l||[]).length?`<div class="ebd-pdf"><button type="button" class="pdfb" data-pdf="ebdrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>${ebdAp(r)?'PDF do livro inteiro':'PDF da revista inteira'}</button><span class="note">${ebdAp(r)?'Todos os capítulos':'Todas as lições'}, com as suas anotações</span><span class="status" id="ebdPdfSt" aria-live="polite"></span></div>`:''}
+  <h3 class="ebd-h">${ebdAp(r)?'Capítulos<small>Um para cada lição do trimestre</small>':'Conteúdo da revista<small>Lições do trimestre</small>'}</h3>
+  <div class="ebd-ls">${(r.l||[]).map((L,k)=>{const d=ebdData(r,k),n=notas(k);return `<button type="button" class="ebd-lc" data-el="${k}"><span class="ebd-ln">${ebdW(r)} ${k+1}</span><span class="ebd-ld">${ebdAp(r)?'Lição '+(k+1):esc(L.d?ebdDataTxt(parse(L.d)):ebdDataTxt(d))}</span><b>${esc(L.t)}</b>${L.vp?`<span class="ebd-lr">${esc(L.vp)}</span>`:''}<span class="ebd-lx">${esc(L.lb||'')}${n?` · ✎ ${n} anotaç${n>1?'ões':'ão'}`:''}</span></button>`}).join('')||'<p class="note">Nenhuma lição cadastrada ainda.</p>'}
   ${r.mine&&(r.l||[]).length<13?`<button type="button" class="ebd-lc ebd-nova" id="ebdNovaL"><span class="ebd-mais">＋</span><b>Adicionar lição ${(r.l||[]).length+1}</b></button>`:''}</div>`}
 function ebdSec(s,h,corpo,cls){return `<section class="ebd-s${cls?' '+cls:''}" data-es="${s}">${h}${corpo}${ebdNotaBloco(s)}</section>`}
 function ebdLicaoTela(box,r){const k=EBQ.l,L=ebdLicao(r,k);if(!L){EBQ.v='rev';return renderEbd()}
   const pr=EBQ.r+':'+k;if(EBQ.prep!==pr){box.innerHTML='<div class="ebd-load"><i></i><p>Preparando Escola Bíblica…</p></div>';
     ebdPreparar(r,k).then(()=>{EBQ.prep=pr;if(EBQ.v==='lic'&&EBQ.r===r.id&&EBQ.l===k)renderEbd()}).catch(()=>{box.innerHTML='<p class="status err">Não foi possível carregar esta lição. Verifique a conexão na primeira abertura.</p>'});return}
-  const d=L.d?parse(L.d):ebdData(r,k),TA=ebdRefs(L.ta)[0],LB=ebdRefs(L.lb)[0],sem=ebdSemana(L);
+  const d=L.d?parse(L.d):ebdData(r,k),TA=ebdRefs(L.ta)[0],LB=ebdRefs(L.lb)[0],sem=ebdAp(r)?[]:ebdSemana(L);
   const cab=`<button type="button" class="ebd-vol" data-ev="rev">‹ ${esc(r.t)}</button>
-   <header class="ebd-lh"><span class="ebd-ey">Material de apoio · Lição ${k+1}${d?' · '+esc(ebdDataTxt(d)):''}</span><h3>${esc(L.t)}</h3><span class="ebd-sb">${esc(r.mine?(r.ed||'Minha revista'):'Material de apoio Foco na Palavra')} · ${esc(r.p||'')}</span>
-   <p class="ebd-ok">Exibindo o material de apoio preparado para esta lição.${r.mine?'':r.lo?' Os títulos seguem a revista; as leituras, a verdade prática e os comentários são do Foco na Palavra.':' As leituras seguem a revista; a verdade prática e os comentários são do Foco na Palavra.'}</p>
-   <div class="ebd-pdf"><button type="button" class="pdfb" data-pdf="ebdlic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>PDF desta lição</button><span class="note">Inclui o material e as suas anotações</span></div>
-   <nav class="ebd-pn">${k>0?`<button type="button" class="sm" data-el="${k-1}">‹ Lição ${k}</button>`:'<span></span>'}${k<r.l.length-1?`<button type="button" class="sm" data-el="${k+1}">Lição ${k+2} ›</button>`:''}</nav></header>`;
+   <header class="ebd-lh"><span class="ebd-ey">${ebdAp(r)?'Livro de apoio · Capítulo '+(k+1):`Material de apoio · Lição ${k+1}${d?' · '+esc(ebdDataTxt(d)):''}`}</span><h3>${esc(L.t)}</h3><span class="ebd-sb">${esc(r.mine?(r.ed||'Minha revista'):ebdAp(r)?r.t:'Material de apoio Foco na Palavra')} · ${esc(r.p||'')}</span>
+   <p class="ebd-ok">${ebdAp(r)?'Títulos e tópicos conforme o livro de apoio; os comentários são do Foco na Palavra.':`Exibindo o material de apoio preparado para esta lição.${r.mine?'':r.lo?' Os títulos seguem a revista; as leituras, a verdade prática e os comentários são do Foco na Palavra.':' As leituras seguem a revista; a verdade prática e os comentários são do Foco na Palavra.'}`}</p>${(()=>{const o=ebdAp(r)?ebdRev(r.art):ebdRevs().find(x=>ebdAp(x)&&x.art===r.id);return o&&o.l&&o.l[k]?`<button type="button" class="sm ebd-cruz" data-ejr="${esc(o.id)}:${k}">${ebdAp(r)?'Abrir a Lição '+(k+1)+' da revista':'Ler o Capítulo '+(k+1)+' do livro de apoio'} ›</button>`:''})()}
+   <div class="ebd-pdf"><button type="button" class="pdfb" data-pdf="ebdlic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>${ebdAp(r)?'PDF deste capítulo':'PDF desta lição'}</button><span class="note">Inclui o material e as suas anotações</span></div>
+   <nav class="ebd-pn">${k>0?`<button type="button" class="sm" data-el="${k-1}">‹ ${ebdW(r)} ${k}</button>`:'<span></span>'}${k<r.l.length-1?`<button type="button" class="sm" data-el="${k+1}">${ebdW(r)} ${k+2} ›</button>`:''}</nav></header>`;
   const ta=TA?ebdSec('ta',`<h4 class="ebd-k">Texto áureo</h4>`,`<blockquote class="ebd-q">“${ebdVers(TA.b,TA.c,TA.v,TA.w).replace(/<sup>\d+<\/sup>/g,'')}”<cite><button type="button" class="ebd-ref" data-pv="${TA.b}:${TA.c}:${TA.v}:${TA.w}">${esc(TA.txt)}</button></cite></blockquote>`,'ebd-card'):'';
   const vp=L.vp?ebdSec('vp',`<h4 class="ebd-k">Verdade prática</h4>`,`<p class="ebd-vp">${ebdLink(L.vp)}</p>`,'ebd-card'):'';
   const ls=sem.length?ebdSec('ls',`<h4 class="ebd-k">Prepare-se durante a semana<small>Leitura semanal</small></h4>`,`<div class="ebd-sem">${sem.slice(0,6).map((x,i)=>{const[b,c,v,e]=x,ref=x[4]||rl(b,c,v,e&&e>v?e:0),t=ebdPeri(b,c,v);return `<button type="button" class="ebd-dia" data-pv="${b}:${c}:${v}:${e&&e>v?e:0}"><span>${EBD_DIAS[i]}</span><b>${esc(ref)}</b><small>${esc(t||BOOKS[b].n)}</small></button>`}).join('')}</div>`):'';
@@ -2959,7 +2968,7 @@ function ebdLicaoTela(box,r){const k=EBQ.l,L=ebdLicao(r,k);if(!L){EBQ.v='rev';re
     return ebdSec('t'+i,`<h4 class="ebd-tp">${/^(I{1,3}|IV|\d+)\s?[-.–]/.test(t.t)?esc(t.t).replace(/^(I{1,3}|IV|\d+\.?)/,'<span>$1</span>'):`<span>${ROM[i]||i+1}.</span> ${esc(t.t)}`}</h4>`,`${sub.join('')}
       <details class="ebd-det"><summary>Referências bíblicas</summary>${rb||'<p class="note">—</p>'}</details>
       ${rr?`<details class="ebd-det"><summary>Referências relacionadas</summary>${rr}</details>`:''}`)}).join('');
-  const cc=ebdSec('cc',`<h4 class="ebd-k">Conclusão</h4>`,`<p>${L.vp?ebdLink(L.vp)+' ':''}Revise as anotações da semana e leve para a classe uma pergunta e um testemunho sobre o que você aprendeu.</p>`);
+  const cc=L.co?ebdSec('cc',`<h4 class="ebd-k">Conclusão</h4>`,`<p>${ebdLink(L.co)}</p>`):ebdSec('cc',`<h4 class="ebd-k">Conclusão</h4>`,`<p>${L.vp?ebdLink(L.vp)+' ':''}Revise as anotações da semana e leve para a classe uma pergunta e um testemunho sobre o que você aprendeu.</p>`);
   box.innerHTML=`<article class="ebd-lic">${cab}<div class="ebd-cards">${ta}${vp}</div>${ls}${lb}${intro}${tps}${cc}</article>`;
   const a=box.querySelector('.ebd-area');if(a){a.focus();try{const s=getSelection();s.selectAllChildren(a);s.collapseToEnd()}catch(e){}}}
 /* ---------- popup de versículo (vale para toda a Escola Bíblica) ---------- */
@@ -3009,6 +3018,8 @@ document.addEventListener('mousedown',e=>{if(e.target.closest('[data-ecmd]'))e.p
 document.addEventListener('click',e=>{const sec=$('ebd');if(!sec||sec.hidden)return;const t=e.target;
   const pv=t.closest('#ebd [data-pv]');if(pv){ebdPop(pv.dataset.pv);return}
   const f=t.closest('[data-ef]');if(f){EBQ.f=f.dataset.ef;renderEbd();return}
+  const kk=t.closest('[data-ek]');if(kk){EBQ.k=kk.dataset.ek;EBQ.f='todas';renderEbd();return}
+  const jr=t.closest('[data-ejr]');if(jr){const[id,k]=jr.dataset.ejr.split(':');EBQ.r=id;EBQ.l=+k;EBQ.v='lic';EBQ.ed=null;EBQ.k=ebdAp(ebdRev(id))?'apoio':'rev';renderEbd();const sec=$('ebd');if(sec)sec.scrollIntoView({block:'start'});return}
   const er=t.closest('[data-er]');if(er){EBQ.r=er.dataset.er;EBQ.v='rev';EBQ.ed=null;renderEbd();sec.scrollIntoView({block:'start'});return}
   const el=t.closest('[data-el]');if(el){EBQ.l=+el.dataset.el;EBQ.v='lic';EBQ.ed=null;renderEbd();sec.scrollIntoView({block:'start'});return}
   const ev=t.closest('[data-ev]');if(ev){const ed=sec.querySelector('.ebd-ed');if(ed)ebdSalvarEd(ed);EBQ.v=ev.dataset.ev;EBQ.ed=null;renderEbd();sec.scrollIntoView({block:'start'});return}
@@ -3056,14 +3067,14 @@ async function ebdLicaoBlocos(r,k){await ebdPreparar(r,k);const sv={l:EBQ.l,prep
   const art=div.querySelector('.ebd-lic');return art?ebdBlocosDaTela(art,r,k):[]}
 async function ebdPDF(tipo){ebdSt();const r=EBQ.r&&ebdRev(EBQ.r);if(!r)return null;
   if(EBQ.ed){const ed=document.querySelector('#ebqBox .ebd-ed');if(ed)ebdSalvarEd(ed)}
-  const cred={small:'Material de apoio preparado pela Equipe Foco na Palavra. Não substitui nem reproduz a revista oficial da sua igreja. As anotações são suas e ficam salvas no seu aparelho.'};
+  const cred={small:(ebdAp(r)?'Títulos e tópicos conforme o livro de apoio; comentários escritos pela Equipe Foco na Palavra. Não reproduz o livro oficial.':'Material de apoio preparado pela Equipe Foco na Palavra. Não substitui nem reproduz a revista oficial da sua igreja.')+' As anotações são suas e ficam salvas no seu aparelho.'};
   if(tipo==='ebd'){const k=EBQ.l,L=r.l[k];if(!L)return null;const d=L.d?parse(L.d):ebdData(r,k);
     const B=await ebdLicaoBlocos(r,k);B.push({hr:1},cred);
-    return['Lição '+(k+1)+': '+L.t,[r.t,d?ebdDataTxt(d):'',r.p].filter(Boolean).join(' · '),B]}
-  const B=[];if(r.desc)B.push({p:r.desc});B.push({kv:['Revista: ',[r.ed,r.com?'comentarista '+r.com:''].filter(Boolean).join(' · ')||'—']});
-  B.push({h:'Lições do trimestre'},{li:r.l.map((L,k)=>{const d=L.d?parse(L.d):ebdData(r,k);return 'Lição '+(k+1)+(d?' ('+ebdDataTxt(d)+')':'')+': '+L.t})});
-  for(let k=0;k<r.l.length;k++){const L=r.l[k],st=$('ebdPdfSt');if(st)st.textContent='Preparando a lição '+(k+1)+' de '+r.l.length+'…';
-    B.push({hr:1},{h:'Lição '+(k+1)+': '+L.t});B.push(...(await ebdLicaoBlocos(r,k)).map(b=>b.h?{h2:b.h}:b))}
+    return[ebdW(r)+' '+(k+1)+': '+L.t,[r.t,ebdAp(r)?'Livro de apoio':d?ebdDataTxt(d):'',r.p].filter(Boolean).join(' · '),B]}
+  const B=[];if(r.desc)B.push({p:r.desc});B.push({kv:[ebdAp(r)?'Livro: ':'Revista: ',[r.ed,r.com?(ebdAp(r)?'autor ':'comentarista ')+r.com:''].filter(Boolean).join(' · ')||'—']});
+  B.push({h:ebdAp(r)?'Capítulos':'Lições do trimestre'},{li:r.l.map((L,k)=>{const d=ebdAp(r)?null:L.d?parse(L.d):ebdData(r,k);return ebdW(r)+' '+(k+1)+(d?' ('+ebdDataTxt(d)+')':'')+': '+L.t})});
+  for(let k=0;k<r.l.length;k++){const L=r.l[k],st=$('ebdPdfSt');if(st)st.textContent='Preparando '+(ebdAp(r)?'o capítulo ':'a lição ')+(k+1)+' de '+r.l.length+'…';
+    B.push({hr:1},{h:ebdW(r)+' '+(k+1)+': '+L.t});B.push(...(await ebdLicaoBlocos(r,k)).map(b=>b.h?{h2:b.h}:b))}
   const st=$('ebdPdfSt');if(st)st.textContent='';B.push({hr:1},cred);
   return[r.t,[r.s,r.p,r.tri&&r.ano?r.tri+'º trimestre de '+r.ano:''].filter(Boolean).join(' · '),B]}
 /* ---------- Genealogias ---------- */
@@ -3336,7 +3347,11 @@ function renderMAud(){mAudSt();const ed=$('esbEditor');const temAud=!!MAUD.url,g
   <p class="note">A marcação volta ${gr?'2':'3'} segundos, para pegar o começo da frase.</p><div class="status" id="mAudSt" aria-live="polite"></div>`:''}
   <h4 class="ma-h">Marcações</h4><ol class="ma-lst" id="maLst"></ol>
   <div class="ma-ft"><button type="button" class="pri" id="mAudMontar">Montar o esboço</button><span class="note">Cria um esboço novo em “Meus esboços”, com os pontos na ordem em que foram marcados. As marcações continuam aqui.</span></div></div>`;
-  mAudLista();const a=mAudEl();if(a){a.playbackRate=S.maVel||1;a.addEventListener('ratechange',()=>{})}
+  mAudLista();const a=mAudEl();if(a){a.playbackRate=S.maVel||1;
+    // áudio gravado no Android vem sem duração: força o cálculo para permitir pular para os trechos
+    a.addEventListener('loadedmetadata',()=>{if(a.duration===Infinity||isNaN(a.duration)){const f=()=>{a.removeEventListener('timeupdate',f);a.currentTime=0};a.addEventListener('timeupdate',f);try{a.currentTime=1e7}catch(e){}}});
+    a.addEventListener('error',()=>{const s=$('mAudSt')||$('esbStatus');if(s){s.className='status err';s.textContent='Este áudio não toca neste aparelho. No iPhone, os áudios do WhatsApp (.opus) não abrem: grave pelo botão “Gravar agora” ou use um arquivo .m4a ou .mp3.'}});
+    a.addEventListener('play',()=>{a.playbackRate=S.maVel||1})}
   if(gr){clearInterval(MAUD.tick);MAUD.tick=setInterval(()=>{const t=$('maTempo');if(!t||!MAUD.rec){clearInterval(MAUD.tick);return}t.textContent=mAudFmt(mAudAgora())},500)}}
 async function mAudGravar(){const st=()=>$('mAudSt')||$('esbStatus');
   if(!navigator.mediaDevices||!window.MediaRecorder){alert('Este aparelho não permite gravar pelo aplicativo. Grave com o gravador do celular e depois toque em “Abrir áudio”.');return}
@@ -3348,7 +3363,7 @@ async function mAudGravar(){const st=()=>$('mAudSt')||$('esbStatus');
     S.maNome='Gravação de '+new Date().toLocaleDateString('pt-BR')+' às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});save();
     mAudUsar(blob);await mAudGuardar(blob);renderMAud();const s=$('mAudSt');if(s)s.textContent=MAUD.blobOk?'Gravação salva neste aparelho. Agora você pode ouvir e completar as marcações.':'Gravação pronta. Ela pode se perder se o aplicativo for fechado: salve uma cópia pelo gravador do celular se for importante.'};
   if(S.maM.length&&!confirm('Começar uma gravação nova apaga as marcações atuais. Os esboços já montados continuam salvos. Continuar?'))return ms.getTracks().forEach(t=>t.stop());
-  S.maM=[];save();mAudUsar(null);await mAudApagar();MAUD.rec=r;r.start(1000);renderMAud()}
+  S.maM=[];save();mAudUsar(null);await mAudApagar();MAUD.rec=r;r.start();renderMAud()}
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;
   if(t.closest('#btnAud')){MSG.aud=true;MSG.novo=false;renderMensagem();$('esbEditor').scrollIntoView({block:'start'});if(!MAUD.url){const b=await mAudLer();if(b){mAudUsar(b);MAUD.blobOk=true;if(MSG.aud)renderMAud()}}return}
   if(!t.closest('#esbEditor .ma'))return;
@@ -3358,7 +3373,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)retur
   if(t.closest('#maParar')){if(MAUD.rec){if(MAUD.rec.state==='recording')MAUD.acc+=(Date.now()-MAUD.t0)/1000;MAUD.rec.stop()}return}
   if(t.closest('#maNovo')){if(S.maM.length&&!confirm('Começar outro áudio apaga as marcações atuais. Os esboços já montados continuam salvos. Continuar?'))return;S.maM=[];S.maNome='';save();mAudUsar(null);await mAudApagar();renderMAud();return}
   const mk=t.closest('[data-amk]');if(mk){mAudMarcar(mk.dataset.amk);return}
-  const pl=t.closest('[data-aplay]');if(pl){const a=mAudEl();if(!a){const s=$('mAudSt');if(s)s.textContent='Pare a gravação para poder ouvir os trechos.';return}a.currentTime=+pl.dataset.aplay;a.play().catch(()=>{});return}
+  const pl=t.closest('[data-aplay]');if(pl){const a=mAudEl();if(!a){const s=$('mAudSt');if(s)s.textContent='Pare a gravação para poder ouvir os trechos.';return}const ir=()=>{try{a.currentTime=+pl.dataset.aplay}catch(e){}a.play().catch(()=>{const s=$('mAudSt');if(s)s.textContent='Toque no play do áudio e depois na marcação.'})};if(a.readyState>=1)ir();else{a.addEventListener('loadedmetadata',ir,{once:true});a.load()}return}
   const sk=t.closest('[data-askip]');if(sk){const a=mAudEl();if(a)a.currentTime=Math.max(0,a.currentTime+ +sk.dataset.askip);return}
   const vl=t.closest('[data-avel]');if(vl){S.maVel=+vl.dataset.avel;save();const a=mAudEl();if(a)a.playbackRate=S.maVel;document.querySelectorAll('[data-avel]').forEach(b=>b.classList.toggle('on',+b.dataset.avel===S.maVel));return}
   const dl=t.closest('[data-adel]');if(dl){S.maM.splice(+dl.dataset.adel,1);save();mAudLista();return}
