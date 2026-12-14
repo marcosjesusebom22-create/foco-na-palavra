@@ -11,7 +11,7 @@
    COLOUR fundo branco, tinta quase preta, couro vinho #5c1a24, dourado, fita vermelha
    TYPE Literata (títulos e texto bíblico) + Inter (interface) + Noto Serif Hebrew
    LAYOUT faixa de couro com título, progresso e estante; abas fixas; conteúdo em 2 colunas no laptop, 1 no celular */
-:root{color-scheme:light dark;--sea:light-dark(#cfe1ec,#16242d);--landc:light-dark(#f4ecdc,#2a2521);--coast:light-dark(#9db4c2,#3f5866);--riverc:light-dark(#6fa3c7,#3f7da6);--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1b1517,#efe8e4);--muted:light-dark(#6b5f62,#a99ea1);--line:light-dark(#e7e0dd,#352b2e);--panel:light-dark(#f8f4f2,#1e181a);--leather:light-dark(#5c1a24,#3d1118);--gold:light-dark(#9a6f14,#dcb257);--goldbright:#e3bd62;--ribbon:#c8323a;--ok:light-dark(#2f6b45,#7cc596)}
+:root{color-scheme:light dark;--sea:light-dark(#cfe1ec,#16242d);--landc:light-dark(#f4ecdc,#2a2521);--coast:light-dark(#9db4c2,#3f5866);--riverc:light-dark(#6fa3c7,#3f7da6);--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1b1517,#efe8e4);--muted:light-dark(#625659,#b8adb0);--line:light-dark(#e7e0dd,#352b2e);--panel:light-dark(#f8f4f2,#1e181a);--leather:light-dark(#5c1a24,#3d1118);--gold:light-dark(#9a6f14,#dcb257);--goldbright:#e3bd62;--ribbon:#c8323a;--ok:light-dark(#2f6b45,#7cc596)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -1232,6 +1232,44 @@ body.ot-on{overflow:hidden}
 .vb-act svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .vb-act #vbOuvir{background:linear-gradient(160deg,#6e2230,#4a121b);color:#fbefe6;border-color:transparent}
 .vbar-on{padding-bottom:210px}
+/* design geral */
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button>svg,summary>svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#btnAud svg,#btnEstCap svg,#ajIndicar svg,#gMed svg,#oraCard h3 svg{width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:2px}
+.mic .ic{width:30px;height:30px;color:var(--gold);stroke-width:1.6}
+.ac-h .mic .ic{width:40px;height:40px}
+.vmi .ic{width:20px;height:20px}
+.note{font-size:14px}
+.mtile small{font-size:13.5px;line-height:1.35}
+.status{font-size:14px}
+.lead{font-size:16px;margin-bottom:14px}
+.bib-nav{display:grid!important;grid-template-columns:44px minmax(0,1fr) 84px 44px;gap:8px;margin-bottom:10px}
+.bib-nav select{width:100%;min-width:0}
+.bib-seta{min-height:44px;padding:0;font-size:20px}
+.bib-ouvir{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.bib-ouvir select{flex:1 1 130px;min-width:0;width:auto}
+.bib-ouvir .ot-big{padding:8px 18px 8px 8px;font-size:16px}
+.bib-ouvir .ot-big .ot-ic{width:34px;height:34px}
+.bib-ouvir .ot-big.on{background:var(--gold);color:#fff}
+.bib-esc{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border-radius:999px;font-weight:600}
+.bib-esc svg{width:18px;height:18px}
+.audbar .au-baix button{min-width:42px;padding:0 10px}
+.audbar .au-baix svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.seg2{display:flex;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--muted) 12%,var(--panel));margin:-4px 0 14px;width:max-content;max-width:100%}
+.seg2 a{padding:9px 16px;border-radius:10px;font:600 14px Inter,sans-serif;color:var(--muted);text-decoration:none}
+.seg2 a.on{background:var(--bg);color:var(--ink);box-shadow:var(--shadow)}
+.seg2 a:focus-visible{outline:2px solid var(--gold)}
+.esb-bar{display:flex!important;flex-wrap:wrap;gap:8px;align-items:stretch}
+.esb-bar>button{flex:1 1 0}
+.esb-mais{position:relative;display:flex;flex:1 1 0}
+.esb-mais>summary{width:100%;justify-content:center}
+.esb-menu{right:0;left:auto}
+.esb-mais>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.esb-mais>summary::-webkit-details-marker{display:none}
+.esb-menu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:210px;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 40px -10px rgba(0,0,0,.45)}
+.esb-menu button{justify-content:flex-start;text-align:left;width:100%}
+.esb-menu .esb-del{margin-top:8px;border-top:1px solid var(--line);color:#c8323a}
+.esb-menu .esb-del.arm{background:#c8323a;color:#fff}
 /* Genealogias */
 .gn-busca{display:block;margin:0 0 16px}
 .gn-busca input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field,var(--panel));color:var(--ink)}
@@ -1337,10 +1375,10 @@ body.ot-on{overflow:hidden}
 </div></header>
 
 <nav><div class="wrap">
-  <a href="#hoje" data-t="hoje">Hoje</a><a href="#biblia" data-t="biblia">Bíblia</a><a href="#estudo" data-t="estudo">Estudo</a><a href="#personagens" data-t="personagens">Personagens</a><a href="#genealogia" data-t="genealogia">Genealogias</a><a href="#mapas" data-t="mapas">Mapas</a><a href="#medidas" data-t="medidas">Medidas</a><a href="#arqueologia" data-t="arqueologia">Arqueologia</a><a href="#missoes" data-t="missoes">Missões</a><a href="#tempo" data-t="tempo">Linha do tempo</a><a href="#acervo" data-t="acervo">Acervo</a><a href="#familia" data-t="familia">Família</a><a href="#ebd" data-t="ebd">Escola Bíblica</a><a href="#mensagem" data-t="mensagem">Mensagem</a><a href="#ajustes" data-t="ajustes">Ajustes</a>
+  <a href="#hoje" data-t="hoje">Hoje</a><a href="#biblia" data-t="biblia">Bíblia</a><a href="#estudo" data-t="estudo">Estudo</a><a href="#personagens" data-t="personagens">Personagens</a><a href="#mapas" data-t="mapas">Mapas</a><a href="#medidas" data-t="medidas">Medidas</a><a href="#arqueologia" data-t="arqueologia">Arqueologia</a><a href="#missoes" data-t="missoes">Missões</a><a href="#tempo" data-t="tempo">Linha do tempo</a><a href="#acervo" data-t="acervo">Acervo</a><a href="#familia" data-t="familia">Família</a><a href="#ebd" data-t="ebd">Escola Bíblica</a><a href="#mensagem" data-t="mensagem">Mensagem</a><a href="#ajustes" data-t="ajustes">Ajustes</a>
 </div></nav>
 <nav class="tabbar" id="tabbar" aria-label="Seções principais"></nav>
-<div class="mais" id="maisSheet" hidden><div class="mais-box" role="dialog" aria-label="Todas as seções"><div class="mais-hd"><div id="maisHd"><b>Todas as seções</b></div><button id="maisEd" class="sm">✎ Personalizar barra</button><button id="maisX" aria-label="Fechar">✕</button></div><div class="mais-grid" id="maisGrid"></div></div></div>
+<div class="mais" id="maisSheet" hidden><div class="mais-box" role="dialog" aria-label="Todas as seções"><div class="mais-hd"><div id="maisHd"><b>Todas as seções</b></div><button id="maisEd" class="sm">Personalizar barra</button><button id="maisX" aria-label="Fechar">✕</button></div><div class="mais-grid" id="maisGrid"></div></div></div>
 
 <main>
 <section id="hoje" class="band"><div class="wrap" id="devoArea"></div><div class="wrap grid2">
@@ -1368,7 +1406,7 @@ body.ot-on{overflow:hidden}
     <p class="note" id="saveState"></p>
   </div>
   <div class="card" id="oraCard" style="margin-top:22px">
-    <h3 style="margin-top:0">🙏 Diário de oração</h3>
+    <h3 style="margin-top:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3-2-6-5-6-9V6l2 1 1 5"/><path d="M12 21c3-2 6-5 6-9V6l-2 1-1 5"/><path d="M12 21V9"/></svg> Diário de oração</h3>
     <p class="note" id="oraResumo" style="margin-top:-6px"></p>
     <div class="ora-new"><textarea id="oraTxt" placeholder="Escreva um pedido de oração…" aria-label="Pedido de oração"></textarea><select id="oraCat" aria-label="Categoria"></select><button class="pri" id="oraAdd">Adicionar</button></div>
     <div class="seg sm" id="oraFiltro" style="margin:14px 0 4px"><button data-of="p">Em oração</button><button data-of="r">Respondidas</button><button data-of="t">Todas</button></div>
@@ -1379,17 +1417,19 @@ body.ot-on{overflow:hidden}
 
 <section id="biblia" class="band" hidden><div class="wrap">
   <h2>Bíblia</h2>
-  <p class="lead">A Bíblia completa já está no aplicativo. Toque em um versículo para ver o original em hebraico ou grego, palavra por palavra.</p>
-  <div class="ctl">
+  <p class="lead">Toque num versículo para ouvir, marcar ou ver o original.</p>
+  <div class="ctl bib-nav">
+    <button id="btnAnt" class="bib-seta" aria-label="Capítulo anterior">‹</button>
     <select id="selLivro" aria-label="Livro"></select>
     <select id="selCap" class="ch" aria-label="Capítulo"></select>
-    <select id="selTrad" aria-label="Tradução"></select>
-    <button class="pri" id="btnAbrir">Abrir</button>
-    <button id="btnAnt" aria-label="Capítulo anterior">‹</button>
-    <button id="btnProx" aria-label="Próximo capítulo">›</button>
-    <button id="btnOuvir" class="pdfb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>Ouvir</button>
+    <button id="btnProx" class="bib-seta" aria-label="Próximo capítulo">›</button>
+    <button class="pri" id="btnAbrir" hidden>Abrir</button>
   </div>
-  <div class="ot-acesso"><button type="button" class="ot-big" id="btnOuvirTela"><span class="ot-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg></span>Ouvir a Bíblia</button><div class="au-baix" id="auBaix"></div></div>
+  <div class="bib-ouvir">
+    <button type="button" class="ot-big" id="btnOuvir"><span class="ot-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></span><span id="btnOuvirTx">Ouvir</span></button>
+    <button type="button" class="bib-esc" id="btnOuvirTela"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Escolher e ouvir</span></button>
+    <select id="selTrad" aria-label="Tradução"></select>
+  </div>
   <details class="busca-d" id="buscaD"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Buscar na Bíblia <small>palavra, frase ou palavra original</small></summary>
   <div class="seg bmodo" id="buscaModo" role="tablist" aria-label="Tipo de busca"><button data-bm="txt" aria-pressed="true">No texto em português</button><button data-bm="orig" aria-pressed="false">Palavra original (grego e hebraico)</button></div>
   <div class="srch" id="srchOrig" hidden><input type="search" id="buscaO" placeholder="Ex.: ágape, chesed, G26, amor, graça…" aria-label="Buscar palavra original"><select id="buscaOEsc" aria-label="Onde buscar"><option value="">AT e NT</option><option value="H">Só hebraico (AT)</option><option value="G">Só grego (NT)</option></select><button class="pri" id="btnBuscaO">Buscar</button></div>
@@ -1406,7 +1446,7 @@ body.ot-on{overflow:hidden}
       <div id="versos"></div>
       <div class="bibcr" id="bibCristo" hidden></div><div id="arqHint" hidden></div>
       <p class="note" id="tradNote"></p>
-      <div class="ctl bib-acts"><button id="btnLido"></button><button id="btnEstCap">📘 Estudo do capítulo</button><button id="btnStrong"></button></div>
+      <div class="ctl bib-acts"><button id="btnLido"></button><button id="btnEstCap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/></svg> Estudo do capítulo</button><button id="btnStrong"></button></div>
     </div>
     <div class="card orig" id="origBox"></div>
   </div>
@@ -1415,7 +1455,7 @@ body.ot-on{overflow:hidden}
 <section id="estudo" class="band" hidden><div class="wrap grid2">
   <div>
     <h2 id="estTit">Estudo</h2>
-    <p class="lead">Comentários clássicos de domínio público traduzidos (Matthew Henry na Bíblia toda; Spurgeon nos Salmos), o estudo de cada livro, perguntas e quiz para EBD, Cristo em toda a Escritura e as suas anotações.</p>
+    <p class="lead">Comentários clássicos, estudo do livro, perguntas para EBD e suas anotações.</p>
     <div class="ctl"><select id="eLivro" aria-label="Livro"></select><select id="eCap" class="ch" aria-label="Capítulo"></select><button id="eAnt" aria-label="Capítulo anterior">‹</button><button id="eProx" aria-label="Próximo capítulo">›</button></div>
     <div class="card le" id="leBox" style="margin-bottom:22px"></div>
     <div class="card le" id="ebdBox" style="margin-bottom:22px"></div>
@@ -1441,7 +1481,8 @@ body.ot-on{overflow:hidden}
 
 <section id="personagens" class="band" hidden><div class="wrap">
   <h2>Personagens</h2>
-  <p class="lead">Quem aparece em cada capítulo, com o significado do nome, o que a pessoa faz no texto e onde mais a Bíblia fala dela.</p>
+  <div class="seg2" role="tablist" aria-label="Personagens"><a href="#personagens" role="tab" aria-selected="true" class="on">Neste capítulo</a><a href="#genealogia" role="tab" aria-selected="false">Árvore da família</a></div>
+  <p class="lead">Quem aparece no capítulo, o significado do nome e onde mais a Bíblia fala da pessoa.</p>
   <div class="ctl">
     <select id="pLivro" aria-label="Livro"></select>
     <select id="pCap" class="ch" aria-label="Capítulo"></select>
@@ -1455,7 +1496,7 @@ body.ot-on{overflow:hidden}
 
 <section id="mapas" class="band" hidden><div class="wrap">
   <h2>Mapas</h2>
-  <p class="lead">Os lugares de cada capítulo no mapa, com o significado do nome, a história e o contexto. Arraste para mover e use os botões ou dois dedos para aproximar.</p>
+  <p class="lead">Os lugares do capítulo no mapa, com a história de cada um.</p>
   <div class="ctl">
     <select id="gLivro" aria-label="Livro"></select>
     <select id="gCap" class="ch" aria-label="Capítulo"></select>
@@ -1465,7 +1506,7 @@ body.ot-on{overflow:hidden}
   <div id="gTop" style="margin-bottom:14px"></div>
   <div class="gwrap">
     <div class="gmapbox">
-      <div class="gmap" id="gMap"><div id="gLeaf" hidden></div><button class="gmed" id="gMed" type="button">📏 Medir distância</button><div class="gbase" id="gBase" hidden><button data-base="sat" class="on">Satélite</button><button data-base="rel">Relevo</button><button data-base="des">Desenho</button></div><svg id="gSvg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa dos lugares do capítulo"><rect x="-2000" y="-6000" width="9000" height="6000" class="sea"/><g id="gBaseL"></g><g id="gTop2"></g><g id="gCtx"></g><g id="gMk"></g></svg>
+      <div class="gmap" id="gMap"><div id="gLeaf" hidden></div><button class="gmed" id="gMed" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg> Medir distância</button><div class="gbase" id="gBase" hidden><button data-base="sat" class="on">Satélite</button><button data-base="rel">Relevo</button><button data-base="des">Desenho</button></div><svg id="gSvg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa dos lugares do capítulo"><rect x="-2000" y="-6000" width="9000" height="6000" class="sea"/><g id="gBaseL"></g><g id="gTop2"></g><g id="gCtx"></g><g id="gMk"></g></svg>
         <div class="gzoom"><button id="gZin" aria-label="Aproximar">+</button><button id="gZout" aria-label="Afastar">−</button><button id="gFit" aria-label="Ajustar ao capítulo">⤢</button></div>
       </div>
       <p class="note">Pontos vermelhos: lugares deste capítulo. Pontos claros: cidades e regiões de referência. Escolha entre Satélite, Relevo e Desenho no canto do mapa.</p>
@@ -1478,7 +1519,7 @@ body.ot-on{overflow:hidden}
 
 <section id="medidas" class="band" hidden><div class="wrap">
   <h2>Medidas da Bíblia</h2>
-  <p class="lead">Os templos, a arca de Noé, a estátua do sonho de Nabucodonosor e a nova Jerusalém, com as medidas do texto bíblico, plantas desenhadas e o significado de cada parte. Quando o capítulo que você está lendo fala de uma delas, ela aparece marcada.</p>
+  <p class="lead">Templos, a arca e outras medidas da Bíblia, com plantas desenhadas.</p>
   <div class="ctl" style="margin:0 0 14px"><button class="pdfb" data-pdf="medidas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>PDF desta medida</button></div>
   <div class="mtiles" id="mdTiles"></div>
   <div class="card le tp" id="tpBox"></div>
@@ -1486,7 +1527,7 @@ body.ot-on{overflow:hidden}
 
 <section id="arqueologia" class="band" hidden><div class="wrap">
   <h2>Arqueologia bíblica</h2>
-  <p class="lead">Lugares escavados e objetos antigos ligados ao capítulo que você está lendo: inscrições, estelas, rolos, cidades e monumentos. Toque num achado para ver a foto, onde foi encontrado, onde está hoje e o que ele mostra sobre o texto.</p>
+  <p class="lead">Achados arqueológicos ligados ao capítulo que você está lendo.</p>
   <div class="ctl" style="margin:0 0 14px"><button class="pdfb" data-pdf="arq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>PDF do achado</button></div>
   <div id="arqBox"></div>
   <p class="note">Fotos: Wikimedia Commons, só imagens em domínio público ou com licença livre (Creative Commons), com autor e licença indicados em cada foto. Textos deste app. Datas e identificações seguem o consenso arqueológico; onde há debate, isso é dito.</p>
@@ -1494,7 +1535,7 @@ body.ot-on{overflow:hidden}
 
 <section id="missoes" class="band" hidden><div class="wrap">
   <h2>Missões: igreja perseguida e povos não alcançados</h2>
-  <p class="lead">Os 50 países onde é mais difícil seguir a Jesus, do 1º ao 50º, segundo a Lista Mundial da Perseguição 2026. Para cada país: a situação da igreja, quantos cristãos existem, quem persegue, os povos que ainda quase não ouviram o evangelho e motivos de oração.</p>
+  <p class="lead">Os 50 países onde é mais difícil seguir a Jesus, com motivos de oração.</p>
   <div class="ms-intro">
     <div><b>Povo não alcançado</b><span>Grupo étnico em que os cristãos evangélicos são menos de 2% da população e não há uma igreja local forte o bastante para evangelizar o próprio povo sem ajuda de fora.</span></div>
     <div><b>Janela 10/40</b><span>Faixa entre as latitudes 10° e 40° ao norte do Equador, do norte da África à Ásia. Ali vive a maior parte dos povos não alcançados e estão quase todos os países desta lista.</span></div>
@@ -1508,27 +1549,28 @@ body.ot-on{overflow:hidden}
 
 <section id="tempo" class="band" hidden><div class="wrap">
   <h2>Linha do tempo</h2>
-  <p class="lead" id="tlLead">A história da Bíblia em ordem, da criação ao Apocalipse. Arraste para os lados e toque num acontecimento para abrir o texto. As datas são aproximadas e seguem a cronologia tradicional.</p>
+  <p class="lead" id="tlLead">A história da Bíblia em ordem. Toque num acontecimento para abrir o texto.</p>
   <div class="seg tl-vis" id="tlVis"><button data-tv="ev" class="on">Acontecimentos</button><button data-tv="liv">Ordem em que os livros foram escritos</button><button data-tv="igr">Igrejas que Paulo fundou</button><button data-tv="cruz">O caminho da cruz</button></div>
   <div id="tlBox"></div><div id="tlLiv" hidden></div><div id="tlIgr" hidden></div><div id="tlCruz" hidden></div>
 </div></section>
 
 <section id="acervo" class="band" hidden><div class="wrap">
   <h2>Acervo de estudos</h2>
-  <p class="lead">Panorama Bíblico, Teologia Sistemática, História da Igreja, Seitas e Heresias, Biblioteca Teológica e a ferramenta do Professor de EBD.</p>
+  <p class="lead">Cursos, biblioteca teológica e o Professor de EBD.</p>
   <input type="search" id="acQ" placeholder="Procurar no acervo (ex.: Trindade, Niceia, Macabeus)…" aria-label="Procurar no acervo" style="margin-bottom:16px">
   <div class="mtiles" id="acTiles"></div>
   <div class="card ac-view" id="acView" hidden></div>
 </div></section>
 
 <section id="genealogia" class="band" hidden><div class="wrap">
-  <h2>Genealogias</h2>
-  <p class="lead">Toque num personagem e veja pais, cônjuges, irmãos, filhos e toda a linhagem, com os versículos.</p>
+  <h2>Personagens</h2>
+  <div class="seg2" role="tablist" aria-label="Personagens"><a href="#personagens" role="tab" aria-selected="false">Neste capítulo</a><a href="#genealogia" role="tab" aria-selected="true" class="on">Árvore da família</a></div>
+  <p class="lead">Pais, filhos, casamentos e a linhagem de cada pessoa, com os versículos.</p>
   <div id="genBox"></div>
 </div></section>
 <section id="ebd" class="band" hidden><div class="wrap">
   <h2>Escola Bíblica</h2>
-  <p class="lead">Revistas e estudos organizados para aprofundar cada lição.</p>
+  <p class="lead">Revistas e livros de apoio para preparar a aula de domingo.</p>
   <div id="ebqBox"></div>
 </div></section>
 <section id="familia" class="band" hidden><div class="wrap">
@@ -1538,9 +1580,9 @@ body.ot-on{overflow:hidden}
 </div></section>
 <section id="mensagem" class="band" hidden><div class="wrap">
   <h2>Montar mensagem</h2>
-  <p class="lead">Prepare pregações e estudos passo a passo: texto base, ideia central, introdução, pontos com versículos e ilustrações, aplicação e conclusão. Depois pregue no modo púlpito, compartilhe ou baixe em PDF.</p>
+  <p class="lead">Monte pregações passo a passo e pregue no púlpito ou no telão.</p>
   <div class="esb-wrap">
-    <aside class="esb-side"><div class="esb-side-h"><b>Meus esboços</b><button class="sm" id="btnAud" title="Gravar ou abrir um áudio e marcar o esboço">🎙 Do áudio</button><button class="pri sm" id="btnNovo">+ Novo</button></div><div class="esb-list" id="esbLista"></div></aside>
+    <aside class="esb-side"><div class="esb-side-h"><b>Meus esboços</b><button class="sm" id="btnAud" title="Gravar ou abrir um áudio e marcar o esboço"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Do áudio</button><button class="pri sm" id="btnNovo">+ Novo</button></div><div class="esb-list" id="esbLista"></div></aside>
     <div class="card esb-ed" id="esbEditor"></div>
   </div>
 </div></section>
@@ -1548,7 +1590,7 @@ body.ot-on{overflow:hidden}
 
 <section id="ajustes" class="band" hidden><div class="wrap">
   <h2>Ajustes</h2>
-  <p class="lead">Deixe o aplicativo do seu jeito. As escolhas ficam salvas neste aparelho.</p>
+  <p class="lead">Deixe o aplicativo do seu jeito.</p>
   <div class="grid2">
   <div>
     <div class="card aj">
@@ -1578,7 +1620,7 @@ body.ot-on{overflow:hidden}
     </div>
   </div>
   <div>
-    <div class="card aj"><h3>Indique o app</h3><p class="note" style="margin-top:0">Envie para amigos, para a sua igreja ou para a sua classe de EBD uma mensagem pronta com os links de instalação.</p><div class="ctl" style="margin:0"><button class="pri" id="ajIndicar">📲 Indicar o Foco na Palavra</button><a class="btn" id="ajAvaliar" href="https://play.google.com/store/apps/details?id=br.app.foconapalavra" target="_blank" rel="noopener">⭐ Avaliar na Play Store</a></div><div class="status" id="ajIndSt"></div></div>
+    <div class="card aj"><h3>Indique o app</h3><p class="note" style="margin-top:0">Envie para amigos, para a sua igreja ou para a sua classe de EBD uma mensagem pronta com os links de instalação.</p><div class="ctl" style="margin:0"><button class="pri" id="ajIndicar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Indicar o Foco na Palavra</button><a class="btn" id="ajAvaliar" href="https://play.google.com/store/apps/details?id=br.app.foconapalavra" target="_blank" rel="noopener">⭐ Avaliar na Play Store</a></div><div class="status" id="ajIndSt"></div></div>
     <div class="card aj">
       <h3>Lembrete de leitura diária</h3>
       <p class="note" style="margin-top:0">Todo dia, no horário escolhido, um lembrete com o versículo do dia e a leitura do plano.</p>
@@ -1621,7 +1663,7 @@ body.ot-on{overflow:hidden}
   <button id="audAnt" aria-label="Versículo anterior">⏮</button><button id="audPlay" aria-label="Pausar">❚❚</button><button id="audProx" aria-label="Próximo versículo">⏭</button>
   <div class="aud-r"><small id="audVoz">Ouvindo</small><span id="audRef"></span></div>
   <select id="audRate" aria-label="Velocidade"><option value="0.8">0,8×</option><option value="1">1×</option><option value="1.2">1,2×</option><option value="1.5">1,5×</option></select>
-  <label class="aud-c"><input type="checkbox" id="audCont" checked><span>Seguir</span></label>
+  <label class="aud-c"><input type="checkbox" id="audCont" checked><span>Seguir</span></label><span class="au-baix" id="auBaix"></span>
   <button id="audStop" aria-label="Parar">■</button>
 </div></div>
 <div class="lupa" id="cadPreg" hidden><div class="lp-box" role="dialog" aria-label="Caderno de pregações"><div class="lp-hd"><button id="cadX" aria-label="Voltar">←</button><div><b>Caderno de pregações</b><small>Onde e quando</small></div><span></span></div><div class="lp-body" id="cadCorpo"></div></div></div>
@@ -1707,7 +1749,7 @@ function renderHoje(){
     $('atrasos').innerHTML=late.length?`<h3 style="margin-top:24px">Leituras pendentes (${late.length})</h3><div class="chips">${late.slice(0,12).map(([b,c])=>`<button class="chip" data-open="${b}:${c}">${esc(nm(b,c))}</button>`).join('')}${late.length>12?`<span class="note">e mais ${late.length-12}</span>`:''}</div>`:'';
   }
   const done=Math.min(Math.max(d-1,0),DAYS),exp=Math.floor(done*PSEQ.length/DAYS),n=planoLidos(),diff=n-exp,seq=diasSeguidos();
-  $('stats').innerHTML=`<div class="stat"><b>${n}/${PSEQ.length}</b><span>capítulos do plano</span></div><div class="stat"><b>${Math.max(0,Math.min(d,DAYS))}/${DAYS}</b><span>dias do plano</span></div><div class="stat"><b>${seq?'🔥 '+seq:'0'}</b><span>${seq===1?'dia seguido':'dias seguidos'}</span></div><div class="stat"><b style="color:${diff>=0?'var(--ok)':'var(--ribbon)'}">${diff>=0?'Em dia':(-diff)+' atrás'}</b><span>em relação ao plano</span></div>`;
+  $('stats').innerHTML=`<div class="stat"><b>${n}/${PSEQ.length}</b><span>capítulos do plano</span></div><div class="stat"><b>${Math.max(0,Math.min(d,DAYS))}/${DAYS}</b><span>dias do plano</span></div><div class="stat"><b>${seq?ic('chama')+' '+seq:'0'}</b><span>${seq===1?'dia seguido':'dias seguidos'}</span></div><div class="stat"><b style="color:${diff>=0?'var(--ok)':'var(--ribbon)'}">${diff>=0?'Em dia':(-diff)+' atrás'}</b><span>em relação ao plano</span></div>`;
   const wd=['dom','seg','ter','qua','qui','sex','sáb'];let w='';
   for(let k=6;k>=0;k--){const dd=d-k,dt=new Date();dt.setDate(dt.getDate()-k);let cls='';if(dd>=1&&dd<=DAYS){const p=plan(dd),r=p.filter(([b,c])=>isRead(b,c)).length;cls=r===p.length&&p.length?'full':r?'part':''}w+=`<div><i class="${cls}${k===0?' now':''}"></i>${wd[dt.getDay()]}</div>`}
   $('week').innerHTML=w;
@@ -1786,7 +1828,7 @@ function renderBiblia(){
   $('versos').innerHTML=vs?vs.map((t,i)=>{if(!t)return'';let h=WS.on?wrapW(t):esc(t),dc='';const eph=(EPm[i+1]||[]).map(e=>`<span class="ep">${esc(e[0])}${e[1]?`<span class="epr">${epRefs(e[1])}</span>`:''}</span>`).join('');if(i===0){const m=t.match(/^([«"“'(\s]*)(\p{L})/u);if(m){{const rest=t.slice(m[0].length);h=esc(m[1])+'<b class="cap">'+esc(m[2])+'</b>'+(WS.on?wrapW(rest,/^\p{L}/u.test(rest)?m[2]:''):esc(rest))}dc=' dc'}}const hn=(S.hl||{})[b+'-'+c+'-'+(i+1)];return eph+`<span class="v${dc}${hn?' hl'+hn:''}${i+1===selV?' sel':''}" data-v="${i+1}" tabindex="0"><sup>${i+1}</sup>${h}<button class="vm" tabindex="-1" aria-label="Exegese e referências do versículo">ⓘ</button></span> `}).join(''):'';
   $('btnLido').textContent=isRead(b,c)?'✓ Capítulo lido':'Marcar capítulo como lido';
   $('btnLido').className=isRead(b,c)?'':'pri';
-  $('btnStrong').textContent=WS.on?'🔤 Toque na palavra: ligado':'🔤 Toque na palavra: desligado';$('btnStrong').classList.toggle('on',WS.on);$('wsDica').hidden=!WS.on;try{marcaLigadas()}catch(e){}
+  $('btnStrong').innerHTML=ic('letra')+(WS.on?' Toque na palavra: ligado':' Toque na palavra: desligado');$('btnStrong').classList.toggle('on',WS.on);$('wsDica').hidden=!WS.on;try{marcaLigadas()}catch(e){}
   renderOrig();
   try{if(AUD.on)marcaLendo();renderBibCristo()}catch(e){}
 }
@@ -2306,7 +2348,7 @@ const limpaOr=s=>String(s||'').replace(/[,.;:·;׃׀]+$/,'');
 function abrirMenuVerso(btn,v){
   fecharMenuVerso();const r=btn.getBoundingClientRect();
   const m=document.createElement('div');m.className='vmenu';m.id='vmenu';m.setAttribute('role','menu');
-  m.innerHTML=`<button role="menuitem" data-lp="exe" data-v="${v}"><span class="vmi">ⓘ</span>Exegese do versículo</button><button role="menuitem" data-lp="ref" data-v="${v}"><span class="vmi">⇄</span>Referências cruzadas</button><button role="menuitem" data-lp="img" data-v="${v}"><span class="vmi">🖼</span>Compartilhar como imagem</button><button role="menuitem" data-lp="tel" data-v="${v}"><span class="vmi">📽</span>Projetar no telão</button><button role="menuitem" data-lp="mem" data-v="${v}"><span class="vmi">♡</span>Memorizar este versículo</button><button role="menuitem" data-lp="dia" data-v="${v}"><span class="vmi">✎</span>Anotar no diário</button><button role="menuitem" data-lp="sel" data-v="${v}"><span class="vmi">✎</span>Marcar, copiar e anotar</button>`;
+  m.innerHTML=`<button role="menuitem" data-lp="exe" data-v="${v}"><span class="vmi">ⓘ</span>Exegese do versículo</button><button role="menuitem" data-lp="ref" data-v="${v}"><span class="vmi">⇄</span>Referências cruzadas</button><button role="menuitem" data-lp="img" data-v="${v}"><span class="vmi">${ic('imagem')}</span>Compartilhar como imagem</button><button role="menuitem" data-lp="tel" data-v="${v}"><span class="vmi">${ic('telao')}</span>Projetar no telão</button><button role="menuitem" data-lp="mem" data-v="${v}"><span class="vmi">♡</span>Memorizar este versículo</button><button role="menuitem" data-lp="dia" data-v="${v}"><span class="vmi">${ic('lapis')}</span>Anotar no diário</button><button role="menuitem" data-lp="sel" data-v="${v}"><span class="vmi">${ic('lapis')}</span>Marcar, copiar e anotar</button>`;
   m.dataset.sy=scrollY;document.body.appendChild(m);
   const w=Math.min(300,innerWidth-24),left=Math.max(12,Math.min(r.right-w,innerWidth-w-12));
   m.style.width=w+'px';m.style.left=left+'px';
@@ -2353,7 +2395,7 @@ function renderExegese(){
     <div class="lp-orig"><div class="tag">${heb?'Hebraico, Texto Massorético':'Grego, texto crítico'}</div><div class="${heb?'heb':'grk'}" lang="${heb?'he':'grc'}" dir="${heb?'rtl':'ltr'}">${esc(linha)}</div><div class="tr">${esc(ws.map(w=>w[1]).join(' '))}</div></div>
     <p class="note">Toque num número entre parênteses para ir direto à palavra.</p>
     ${cards}
-    <div class="lp-pe"><button class="pri" data-lp="ref" data-v="${v}">⇄ Ver as referências cruzadas</button><button data-go="${b}:${c}:${v}" class="lp-vt">📖 Ver texto</button></div>
+    <div class="lp-pe"><button class="pri" data-lp="ref" data-v="${v}">⇄ Ver as referências cruzadas</button><button data-go="${b}:${c}:${v}" class="lp-vt">${ic('livro')} Ver texto</button></div>
     <p class="note">Texto original, números de Strong, significados e ocorrências: STEPBible.org (CC BY 4.0). Os números de Strong ao lado das palavras em português são ligados automaticamente pelo app e podem não coincidir em todas as palavras; confira na lista das palavras originais.</p>`;
 }
 async function renderRefsLupa(){
@@ -2362,7 +2404,7 @@ async function renderRefsLupa(){
   if(!xs.length){$('lpBody').innerHTML=head+'<p class="note">Não há referências cruzadas registradas para este versículo.</p>';return}
   const card=(r,t)=>{const[bb,cc,vv,ee]=r,rng=ee&&ee>vv;return `<article class="lp-r"><div class="lp-rh"><b>${esc(BOOKS[bb].n+' '+cc+':'+vv+(rng?'-'+ee:''))}</b><button class="lp-go" data-go="${bb}:${cc}:${vv}" aria-label="Abrir na Bíblia">Ler ›</button></div><p>${t==null?'<span class="note">Carregando…</span>':esc(t)}</p></article>`};
   const texto=r=>{const[bb,cc,vv,ee]=r,P=PT(bb);if(!P)return null;const cap=P[cc-1]||[],fim=ee&&ee>vv?ee:vv;return cap.slice(vv-1,fim).filter(Boolean).join(' ')||'—'};
-  const draw=()=>{if($('lupa').hidden||LUP.modo!=='ref'||LUP.v!==v||LUP.b!==b||LUP.c!==c)return;$('lpBody').innerHTML=head+xs.map(r=>card(r,texto(r))).join('')+`<div class="lp-pe"><button class="pri" data-lp="exe" data-v="${v}">ⓘ Exegese deste versículo</button><button data-go="${b}:${c}:${v}" class="lp-vt">📖 Ver texto</button></div><p class="note">Referências cruzadas: OpenBible.info (CC BY). Texto: ${esc(TR[S.trad][0])}.</p>`};
+  const draw=()=>{if($('lupa').hidden||LUP.modo!=='ref'||LUP.v!==v||LUP.b!==b||LUP.c!==c)return;$('lpBody').innerHTML=head+xs.map(r=>card(r,texto(r))).join('')+`<div class="lp-pe"><button class="pri" data-lp="exe" data-v="${v}">ⓘ Exegese deste versículo</button><button data-go="${b}:${c}:${v}" class="lp-vt">${ic('livro')} Ver texto</button></div><p class="note">Referências cruzadas: OpenBible.info (CC BY). Texto: ${esc(TR[S.trad][0])}.</p>`};
   draw();
   const livros=[...new Set(xs.map(r=>r[0]))].filter(bb=>!PT(bb));
   for(const bb of livros){try{await getPT(bb)}catch(e){}draw()}
@@ -3409,7 +3451,7 @@ function renderMAud(){mAudSt();const ed=$('esbEditor');const temAud=!!MAUD.url,g
   <p class="note">Grave a pregação ou abra um áudio do celular. Enquanto ouve, toque nos botões para marcar cada parte. Depois toque em cada marcação para ouvir o trecho de novo e escrever o título. Funciona sem internet e o áudio fica só neste aparelho.</p>
   <div class="ma-src">${gr?`<div class="ma-rec"><span class="ma-dot${MAUD.rec.state==='paused'?' pz':''}" aria-hidden="true"></span><b id="maTempo">${mAudFmt(mAudAgora())}</b><span>${MAUD.rec.state==='paused'?'Gravação pausada':'Gravando…'}</span>
       <button type="button" class="btn" id="maPausa">${MAUD.rec.state==='paused'?'Continuar':'Pausar'}</button><button type="button" class="pri" id="maParar">Parar e salvar</button></div>`
-    :`<button type="button" class="pri" id="mAudGravar">🎙 Gravar agora</button><label class="btn ma-abrir">📂 Abrir áudio<input type="file" id="maArq" accept="audio/*,video/*" hidden></label>${temAud?'<button type="button" class="btn" id="maNovo">Começar outro</button>':''}`}</div>
+    :`<button type="button" class="pri" id="mAudGravar">${ic('mic')} Gravar agora</button><label class="btn ma-abrir">${ic('pasta')} Abrir áudio<input type="file" id="maArq" accept="audio/*,video/*" hidden></label>${temAud?'<button type="button" class="btn" id="maNovo">Começar outro</button>':''}`}</div>
   ${temAud&&!gr?`<div class="ma-pl"><b class="ma-nm">${esc(S.maNome||'Áudio')}</b><audio id="maPl" controls preload="metadata" src="${MAUD.url}"></audio>
     <div class="ma-vel"><button type="button" class="sm" data-askip="-10">−10 s</button><button type="button" class="sm" data-askip="10">+10 s</button>${[1,1.25,1.5,2].map(v=>`<button type="button" class="sm${(S.maVel||1)===v?' on':''}" data-avel="${v}">${String(v).replace('.',',')}×</button>`).join('')}</div></div>`:''}
   ${temAud||gr?`<div class="ma-bt" role="group" aria-label="Marcar agora">${MAUDT.map(([k,n])=>`<button type="button" class="ma-b ma-${k}" data-amk="${k}">${n}</button>`).join('')}</div>
@@ -3472,7 +3514,7 @@ function mAudMontar(){mAudSt();const M=S.maM;if(!M.length)return;
     if(m.k==='expl'){if(P)P.x=add(P.x,tx||'Explicação '+q);else o.intro=add(o.intro,tx||q);continue}}
   if(!o.pontos.length)o.pontos=[{t:'',v:'',x:'',il:''}];
   const tb=achaRefs(o.texto)[0];o.titulo=o.prop&&o.prop.length<70?o.prop:(tb?'Mensagem em '+tb.txt:'Esboço do áudio');
-  MSG.aud=false;esbNovo(o);const st=$('esbStatus');if(st)st.textContent='Esboço montado a partir das suas marcações. Onde ficou sem texto aparece o tempo do áudio: toque em “🎙 Do áudio” para ouvir o trecho e completar.'}
+  MSG.aud=false;esbNovo(o);const st=$('esbStatus');if(st)st.textContent='Esboço montado a partir das suas marcações. Onde ficou sem texto aparece o tempo do áudio: toque em “Do áudio” para ouvir o trecho e completar.'}
 
 const cur=()=>S.sermons.find(s=>s.id===S.esb)||S.sermons[0];
 let undo=null,delArm=false,MSG={q:'',novo:false};
@@ -3501,14 +3543,14 @@ function renderEsbLista(){
   const q=MSG.q.trim().toLowerCase(),L=S.sermons.filter(s=>!q||[s.titulo,s.texto,s.ocasiao,s.tipo].join(' ').toLowerCase().includes(q));
   $('esbLista').innerHTML=(S.sermons.length>3?`<input type="search" id="esbBusca" class="esb-busca" placeholder="Buscar esboço…" value="${esc(MSG.q)}">`:'')+
    (L.length?L.map(s=>`<button class="${s===cur()&&!MSG.novo?'on':''}" data-esb="${esc(s.id)}"><b>${esc(s.titulo||'Sem título')}</b><small>${esc([s.texto||'Sem texto base',s.tipo].filter(Boolean).join(' · '))}${s.ex?' (exemplo)':''}${(s.preg||[]).length?' · pregada '+s.preg.length+'×':''}</small></button>`).join(''):'<p class="note">Nenhum esboço encontrado.</p>')+
-   `<button class="sm cad-b" id="cadAbrir">📒 Caderno de pregações</button>`;
+   `<button class="sm cad-b" id="cadAbrir">${ic('caderno')} Caderno de pregações</button>`;
 }
 function renderMensagem(){
   renderEsbLista();if(MSG.aud){renderMAud();return}if(MSG.novo||!S.sermons.length){if(!S.sermons.length&&!MSG.novo){$('esbEditor').innerHTML='<div class="esb-vazio"><p class="lead">Você ainda não tem esboços.</p><button class="pri" data-novo="abrir">+ Criar o primeiro esboço</button></div>';return}renderNovo();return}
   const s=cur(),ed=$('esbEditor');s.pontos=(s.pontos||[]).map(p=>Object.assign({t:'',v:'',x:'',il:''},p));
   const f=(id,l,v,ta,ph,dica)=>`<label for="f_${id}">${l}${dica?` <span class="esb-dica">${dica}</span>`:''}</label>${ta?`<textarea id="f_${id}" data-f="${id}" rows="${ta}" placeholder="${ph||''}">${esc(v||'')}</textarea>`:`<input type="text" id="f_${id}" data-f="${id}" value="${esc(v||'')}" placeholder="${ph||''}">`}`;
   const w=palavras(s),min=Math.max(1,Math.round(w/110));
-  ed.innerHTML=`<div class="esb-bar"><button class="pri" id="btnPregar">▶ Pregar</button><button id="btnTelao">📽 Telão</button><button id="btnCop">Copiar</button><button id="btnShare">Compartilhar</button><button class="pdfb" data-pdf="mensagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>PDF</button><button id="btnDup">Duplicar</button><button id="btnDel">${delArm?'Confirmar exclusão':'Excluir'}</button>${sample?'<button id="btnSug">✨ Sugerir com Claude</button>':''}${undo?'<button id="btnDesf">Desfazer sugestão</button>':''}</div>
+  ed.innerHTML=`<div class="esb-bar"><button class="pri" id="btnPregar">▶ Pregar</button><button id="btnTelao">${ic('telao')} Telão</button><details class="esb-mais"${delArm?' open':''}><summary aria-label="Mais opções">⋯ Mais</summary><div class="esb-menu"><button id="btnCop">Copiar</button><button id="btnShare">Compartilhar</button><button class="pdfb" data-pdf="mensagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>PDF</button><button id="btnDup">Duplicar</button><button id="btnDel" class="esb-del${delArm?' arm':''}">${delArm?'Toque de novo para excluir':'Excluir esboço'}</button></div></details>${sample?'<button id="btnSug">✨ Sugerir com Claude</button>':''}${undo?'<button id="btnDesf">Desfazer sugestão</button>':''}</div>
   <div class="esb-meta"><span id="esbConta">${w} palavras · cerca de ${min} min de pregação</span><span class="esb-salvo">✓ Salvo automaticamente</span></div><div class="status" id="esbStatus"></div>
   <div class="esb-sec"><div class="esb-h"><i>1</i>Base da mensagem</div>
    ${f('titulo','Título',s.titulo,0,'Ex.: O Pastor que não deixa faltar')}
@@ -3789,7 +3831,7 @@ $('ajZerar').onclick=()=>{const b=$('ajZerar');if(!b.classList.contains('arm')){
 function renderVD(){
   const v=vdOf(new Date()),box=$('vdia');if(!v){box.innerHTML='<div class="vd-k">Versículo do dia</div><div class="vd-t" style="opacity:.6">Carregando…</div>';return}
   box.innerHTML=`<div class="vd-k">Versículo do dia · ${esc(new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'}))}</div><div class="vd-t">${esc(v[4])}</div>
-  <div class="vd-f"><span class="vd-r">${esc(vref(v))}</span><button data-go="${v[0]}:${v[1]}:${v[2]}">Ler no capítulo</button><button id="vdShare">Compartilhar</button><button id="vdImg">🖼 Imagem</button></div>`;
+  <div class="vd-f"><span class="vd-r">${esc(vref(v))}</span><button data-go="${v[0]}:${v[1]}:${v[2]}">Ler no capítulo</button><button id="vdShare">Compartilhar</button><button id="vdImg">${ic('imagem')} Imagem</button></div>`;
   $('vdImg').onclick=()=>abrirArte(v[0],v[1],v[2]);
   $('vdShare').onclick=()=>compartilhar('“'+v[4]+'”\n— '+vref(v),$('vdShare'));
 }
@@ -3805,7 +3847,7 @@ function renderDevos(){
   const D=FJ['d/devo.json'],box=$('devoArea');if(!D){box.innerHTML='';return}
   const n=Math.floor((Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-Date.UTC(2026,0,1))/864e5),hj=((n%D.length)+D.length)%D.length;
   const ord=[hj,...D.map((_,i)=>i).filter(i=>i!==hj)],lidos=S.devl||{};
-  box.innerHTML=`<div class="sechead"><div><h2>Devocionais</h2><p class="lead" style="margin-bottom:8px">Uma palavra para meditar hoje e outras para quando precisar.</p></div><div class="arrows"><button id="dvL" aria-label="Anteriores">‹</button><button id="dvR" aria-label="Próximos">›</button></div></div>
+  box.innerHTML=`<div class="sechead"><div><h2>Devocionais</h2><p class="lead" style="margin-bottom:8px">Uma palavra para meditar hoje.</p></div><div class="arrows"><button id="dvL" aria-label="Anteriores">‹</button><button id="dvR" aria-label="Próximos">›</button></div></div>
   <div class="devos" id="devos">${ord.map((i,k)=>{const d=D[i];return `<button class="devo${k===0?' feat':''}" data-dv="${i}" style="--i:${Math.min(k,8)}">${lidos[i]?'<span class="ok">✓ lido</span>':''}<span class="tag">${k===0?'Devocional de hoje':'Devocional'}</span><span class="dt">${esc(d.t)}</span><span class="dv">“${esc(d.vt)}”</span><span class="dr">${esc(BOOKS[d.b].n+' '+d.c+':'+d.v+(d.w>d.v?'-'+d.w:''))} · Ler →</span></button>`}).join('')}</div>`;
   const sc=$('devos');$('dvL').onclick=()=>sc.scrollBy({left:-sc.clientWidth*.8});$('dvR').onclick=()=>sc.scrollBy({left:sc.clientWidth*.8});
 }
@@ -3842,7 +3884,7 @@ let vbOpen=false;
 function renderVbar(){
   const bar=$('vbar');bar.hidden=!vbOpen||$('biblia').hidden;document.body.classList.toggle('vbar-on',!bar.hidden);if(bar.hidden)return;
   const{b,c}=S.cur,cur=(S.hl||{})[hlKey(b,c,selV)]||0;
-  $('vbRef').textContent=BOOKS[b].n+' '+c+':'+selV;{const vz=$('vbVoz'),t=AUDT[b];if(vz){vz.textContent=t===undefined?'':(t&&t[c]?'🎧 Narração gravada':'Ouvir usa a voz do celular; a narração deste capítulo ainda não foi gravada');if(t===undefined)auTempos(b).then(()=>{if(!$('vbar').hidden)renderVbar()})}}
+  $('vbRef').textContent=BOOKS[b].n+' '+c+':'+selV;{const vz=$('vbVoz'),t=AUDT[b];if(vz){vz.textContent=t===undefined?'':(t&&t[c]?'Narração gravada':'Ouvir usa a voz do celular; a narração deste capítulo ainda não foi gravada');if(t===undefined)auTempos(b).then(()=>{if(!$('vbar').hidden)renderVbar()})}}
   $('vbCols').innerHTML=HLC.map((n,i)=>i?`<button data-hl="${i}" class="${cur===i?'on':''}" style="background:var(--h${i})" aria-label="Marcar de ${n}"></button>`:'').join('')+`<button data-hl="0" class="er" aria-label="Tirar marcação">⌫</button>`;
 }
 $('vbCols').addEventListener('click',e=>{const t=e.target.closest('[data-hl]');if(!t)return;const n=+t.dataset.hl,{b,c}=S.cur,k=hlKey(b,c,selV);S.hl=S.hl||{};
@@ -4029,6 +4071,40 @@ const PDFIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pdf]');if(b)abrirPDF(b.dataset.pdf,b)});
 
 
+/* ---------- Ícones de traço (no lugar dos emojis) ---------- */
+const ICP={
+ rolo:'<path d="M7 4h11a2 2 0 0 1 2 2v1H9"/><path d="M9 7v11a2 2 0 0 1-4 0V6a2 2 0 0 1 2-2"/><path d="M9 18h10a2 2 0 0 0 2-2"/><path d="M12 10h5M12 13h5"/>',
+ colunas:'<path d="M3 9l9-5 9 5"/><path d="M4 9h16M5 20h14M6 9v9M10 9v9M14 9v9M18 9v9"/>',
+ igreja:'<path d="M12 2v4M10 4h4"/><path d="M6 21V11l6-5 6 5v10"/><path d="M10 21v-5h4v5M3 21h18"/>',
+ escudo:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ livros:'<path d="M4 5h4v15H4zM10 5h4v15h-4z"/><path d="M16 6l3.5-1 3 14-3.5 1z"/>',
+ professor:'<rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M7 21v-2a5 5 0 0 1 10 0v2"/><circle cx="12" cy="12.5" r="0" /><path d="M7 8h6M7 11h4"/>',
+ tenda:'<path d="M3 20L12 4l9 16"/><path d="M12 4v16M8 20l4-7 4 7"/><path d="M2 20h20"/>',
+ tijolos:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/>',
+ arca:'<path d="M2 14h20l-3 5H5z"/><path d="M6 14V9h12v5"/><path d="M9 9V6h6v3"/>',
+ coroa:'<path d="M4 18h16l-1.5-10-4 4L12 6l-2.5 6-4-4z"/><path d="M4 21h16"/>',
+ cidade:'<path d="M3 21V9l4-3 4 3v12M11 21V5l5-3 5 3v16"/><path d="M2 21h20M14 8h4M14 12h4M5 13h4"/>',
+ regua:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ telao:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
+ imagem:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+ pasta:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ caderno:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 11h4"/>',
+ livro:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/>',
+ letra:'<path d="M4 19l5-14 5 14M6 14h6"/><path d="M15 19c0-2 1-3 3-3s3 1 3 3v-6"/>',
+ maos:'<path d="M12 21c-3-2-6-5-6-9V6l2 1 1 5"/><path d="M12 21c3-2 6-5 6-9V6l-2 1-1 5"/><path d="M12 21V9"/>',
+ celular:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ vaso:'<path d="M9 3h6M10 3v3c-3 1-5 4-5 8 0 4 3 7 7 7s7-3 7-7c0-4-2-7-5-8V3"/>',
+ local:'<path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ pena:'<path d="M20 4C10 4 6 10 5 19"/><path d="M20 4c0 8-5 12-11 12M5 19l-1 2"/>',
+ alerta:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+ chama:'<path d="M12 21c-4 0-6-3-6-6 0-4 3-6 4-10 2 2 3 4 3 6 1-1 2-2 2-4 2 2 3 5 3 8 0 3-2 6-6 6z"/>',
+ fones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
+ baixar:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+ lapis:'<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>'};
+const ic=(n,c)=>`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${ICP[n]||''}</svg>`;
+const EMO={'📜':'rolo','🏛️':'colunas','🏛':'colunas','⛪':'igreja','🛡️':'escudo','🛡':'escudo','📚':'livros','🧑‍🏫':'professor','⛺':'tenda','🧱':'tijolos','🚢':'arca','👑':'coroa','✨':'cidade','📐':'regua'};
+const icE=e=>EMO[e]?ic(EMO[e]):esc(e||'');
 /* ---------- Templos e medidas ---------- */
 const TPL={
  tab:{ic:'⛺',n:'Tabernáculo',s:'A tenda que Deus mandou Moisés construir no deserto (c. 1440 a.C.)',cv:.45,
@@ -4137,7 +4213,7 @@ function renderTpl(){
   const box=$('tpBox');if(!box)return;const kc=tplDoCap(),ck=S.cur.b+'-'+S.cur.c;if(!tpSel||(kc&&renderTpl.last!==ck))tpSel=kc||tpSel||'tab';renderTpl.last=ck;
   const t=TPL[tpSel],refs=s=>{let lb=-1;return s.split(';').map(x=>x.trim()).map(r=>{const m=r.match(/^(?:(\S+) )?(\d+):(\d+)/);let bi=-1;if(m){bi=m[1]?BOOKS.findIndex(B=>B.a===m[1]):lb;lb=bi}return m&&bi>=0?`<button class="chip" data-go="${bi}:${m[2]}:${m[3]}">${esc(r)}</button>`:esc(r)}).join(' ')};
   const capTxt=x=>Object.entries(x.cap).map(([b,cs])=>BOOKS[b].n+' '+cs[0]+(cs.length>1?'-'+cs[cs.length-1]:'')).join(' · ');
-  $('mdTiles').innerHTML=MDK.map((k,i)=>{const x=TPL[k];return `<button class="mtile${k===tpSel?' on':''}" data-tp="${k}" style="--i:${i}">${k===kc?'<span class="mbadge">neste capítulo</span>':''}<span class="mic">${x.ic||'📐'}</span><b>${esc(x.n)}</b><small>${esc(capTxt(x))}</small></button>`}).join('');
+  $('mdTiles').innerHTML=MDK.map((k,i)=>{const x=TPL[k];return `<button class="mtile${k===tpSel?' on':''}" data-tp="${k}" style="--i:${i}">${k===kc?'<span class="mbadge">neste capítulo</span>':''}<span class="mic">${icE(x.ic||'📐')}</span><b>${esc(x.n)}</b><small>${esc(capTxt(x))}</small></button>`}).join('');
   const val=(v,mt)=>!/\d/.test(v)||tpUn!=='m'||mt==='-'?v:(mt||toM(v,t.cv));
   let extra='';
   if(tpSel==='dan'){const p=t.partes.find(x=>x[0]===estSel)||t.partes[0];
@@ -4151,7 +4227,7 @@ function renderTpl(){
   ${tpSel==='dan'?'':`<div class="tp-svg">${tplSVG(tpSel)}</div>`}
   <table class="tp-t"><thead><tr><th>Parte</th><th>Medida (${tpUn==='m'?'metros':'côvados'})</th><th>Texto</th></tr></thead><tbody>${t.m.map(([p,v,r,_,mt])=>`<tr><td>${esc(p)}</td><td><b>${esc(val(v,mt))}</b></td><td>${refs(r)}</td></tr>`).join('')}</tbody></table>
   <p class="note">1 côvado ≈ ${String(t.cv).replace('.',',')} m${tpSel==='eze'?' (côvado longo: o comum mais um palmo, Ez 40:5)':' (do cotovelo à ponta dos dedos)'}${tpSel==='nj'?'; 1 estádio ≈ 185 m':''}. As conversões são aproximadas. ${tpSel==='tab'?'A divisão interna da tenda segue a tradição judaica.':''}${tpSel==='eze'?'Algumas traduções trazem “canas” em vez de côvados em Ez 42:16-20.':''}${tpSel==='dan'?'A identificação dos reinos depois de Babilônia segue a interpretação cristã tradicional; o texto nomeia Babilônia (2:38), a Média e a Pérsia (8:20) e a Grécia (8:21).':''}</p></div>`;
-  const h=$('mdHint');if(h)h.innerHTML=kc?`<button class="mdlink" data-gomed="${kc}"><span class="mic">${TPL[kc].ic||'📐'}</span><span><b>${esc(nm(S.cur.b,S.cur.c))} traz medidas: ${esc(TPL[kc].n)}</b><small>Ver plantas, medidas em côvados e metros e o significado na aba Medidas</small></span><span aria-hidden="true">→</span></button>`:'';
+  const h=$('mdHint');if(h)h.innerHTML=kc?`<button class="mdlink" data-gomed="${kc}"><span class="mic">${icE(TPL[kc].ic||'📐')}</span><span><b>${esc(nm(S.cur.b,S.cur.c))} traz medidas: ${esc(TPL[kc].n)}</b><small>Ver plantas, medidas em côvados e metros e o significado na aba Medidas</small></span><span aria-hidden="true">→</span></button>`:'';
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-tp]');if(a){tpSel=a.dataset.tp;renderTpl();if(innerWidth<820)$('tpBox').scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -4274,7 +4350,7 @@ function falar(){
 function marcaLendo(){document.querySelectorAll('#versos .v.lendo').forEach(x=>x.classList.remove('lendo'));if(!AUD.on||(AUD.modo==='mp3'&&(S.cur.b!==AUD.b||S.cur.c!==AUD.c)))return;const el=document.querySelector(`#versos .v[data-v="${AUD.v}"]`);if(el){el.classList.add('lendo');const r=el.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-130)el.scrollIntoView({behavior:'smooth',block:'center'})}}
 function pararAud(){AUD.on=false;AUD.so=0;AUD.seq++;try{AEL.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}marcaLendo();renderAud()}
 function renderAud(){const bar=$('audbar');bar.hidden=!AUD.on||$('biblia').hidden;document.body.classList.toggle('aud-on',!bar.hidden);
-  const bo=$('btnOuvir');if(bo)bo.classList.toggle('on',AUD.on);if(bar.hidden)return;
+  const bo=$('btnOuvir');if(bo){bo.classList.toggle('on',AUD.on);const tx=$('btnOuvirTx');if(tx)tx.textContent=AUD.on?'Parar':'Ouvir'}renderAuBaix();if(bar.hidden)return;
   $('audRef').textContent=nm(S.cur.b,S.cur.c)+':'+AUD.v+(AUD.so?' (só este)':'');$('audPlay').textContent=AUD.pause?'▶':'❚❚';$('audPlay').setAttribute('aria-label',AUD.pause?'Continuar':'Pausar');$('audRate').value=String(AUD.rate);
   const vz=$('audVoz');if(vz)vz.textContent=AUD.modo==='mp3'?'Narração':'Voz do celular'}
 $('audPlay').onclick=()=>{if(AUD.modo==='mp3'){if(AUD.pause||AEL.paused){AUD.pause=false;AEL.play().catch(()=>{})}else{AUD.pause=true;AEL.pause()}renderAud();return}
@@ -4296,7 +4372,7 @@ async function apagarAudioLivro(b){try{const ch=await caches.open('fnp-audio');f
 function renderAuBaix(){const el=$('auBaix');if(!el)return;const b=S.cur.b,t=AUDT[b];
   if(t===undefined){auTempos(b).then(renderAuBaix);el.innerHTML='';return}
   if(!t){el.innerHTML='';return}
-  const tem=S.auBaix&&S.auBaix[b];el.innerHTML=tem?`<span class="note">Narração de ${esc(BOOKS[b].n)} guardada no aparelho.</span><button type="button" class="sm" data-aubx="${b}">Apagar</button>`:`<button type="button" class="sm" data-aubd="${b}">⬇ Baixar a narração de ${esc(BOOKS[b].n)} para ouvir sem internet</button>`}
+  const tem=S.auBaix&&S.auBaix[b];el.innerHTML=tem?`<button type="button" data-aubx="${b}" aria-label="Narração de ${esc(BOOKS[b].n)} guardada. Toque para apagar">✓</button>`:`<button type="button" data-aubd="${b}" aria-label="Baixar a narração de ${esc(BOOKS[b].n)} para ouvir sem internet" title="Baixar para ouvir sem internet">${ic('baixar')}</button>`}
 document.addEventListener('click',e=>{const d=e.target.closest('[data-aubd]');if(d){baixarAudioLivro(+d.dataset.aubd);return}const x=e.target.closest('[data-aubx]');if(x&&confirm('Apagar a narração guardada de '+BOOKS[+x.dataset.aubx].n+'? O texto continua no aparelho.'))apagarAudioLivro(+x.dataset.aubx)});
 /* ---------- Ouvir a Bíblia: tela simples para quem não lê ---------- */
 const OT_CAT={lei:['A Lei','#8a5a2b','<path d="M5 20V8a4 4 0 0 1 7 0v12M12 20V8a4 4 0 0 1 7 0v12M3 20h18"/><path d="M7 11h3M7 14h3M14 11h3M14 14h3"/>'],
@@ -4609,7 +4685,7 @@ const acKey=(a,i)=>a+':'+i;
 function acProg(a){const ar=ACAREAS().find(x=>x.id===a);if(!ar||!ar.top)return'';const L=S.acv||{},n=ar.top.filter((_,i)=>L[acKey(a,i)]).length;return n+' de '+ar.top.length+' estudados'}
 function renderAcervo(){
   const A=FJ['d/acervo.json'];if(!A){$('acTiles').innerHTML='<p class="note">Carregando o acervo…</p>';fj('d/acervo.json').then(renderAcervo).catch(()=>{$('acTiles').innerHTML='<p class="status err">Não foi possível carregar o acervo.</p>'});return}
-  $('acTiles').innerHTML=ACAREAS().map((a,i)=>`<button class="mtile ac-tile${ACV.a===a.id?' on':''}" data-ac="${a.id}" style="--i:${i}"><span class="mic">${a.ic}</span><b>${esc(a.t)}</b><small>${esc(a.s)}</small>${a.top?`<span class="ac-pr">${acProg(a.id)}</span>`:a.id==='ebd'?`<span class="ac-pr">${(S.aulas||[]).length} ${((S.aulas||[]).length===1?'aula salva':'aulas salvas')}</span>`:`<span class="ac-pr">${A.glo.length} termos · ${A.cla.length} clássicos</span>`}</button>`).join('');
+  $('acTiles').innerHTML=ACAREAS().map((a,i)=>`<button class="mtile ac-tile${ACV.a===a.id?' on':''}" data-ac="${a.id}" style="--i:${i}"><span class="mic">${icE(a.ic)}</span><b>${esc(a.t)}</b><small>${esc(a.s)}</small>${a.top?`<span class="ac-pr">${acProg(a.id)}</span>`:a.id==='ebd'?`<span class="ac-pr">${(S.aulas||[]).length} ${((S.aulas||[]).length===1?'aula salva':'aulas salvas')}</span>`:`<span class="ac-pr">${A.glo.length} termos · ${A.cla.length} clássicos</span>`}</button>`).join('');
   renderAcView();
 }
 function acRefs(r){return r?`<div class="chips ac-refs">${refBtns(r)}</div>`:''}
@@ -4622,7 +4698,7 @@ function renderAcView(){
   if(ar.id==='bib'){
     const q=foldCh(ACV.gq||'');
     const glo=A.glo.filter(g=>!q||foldCh(g[0]+' '+g[1]).includes(q));
-    box.innerHTML=`<div class="ac-h"><span class="mic">${ar.ic}</span><div><h3>${esc(ar.t)}</h3><p class="note">${esc(ar.d)}</p></div></div>
+    box.innerHTML=`<div class="ac-h"><span class="mic">${icE(ar.ic)}</span><div><h3>${esc(ar.t)}</h3><p class="note">${esc(ar.d)}</p></div></div>
     <div class="le-tabs"><button data-bt="g" class="${ACV.bt==='g'?'on':''}">Glossário teológico</button><button data-bt="c" class="${ACV.bt==='c'?'on':''}">Clássicos da fé</button></div>
     ${ACV.bt==='g'?`<input type="search" id="gloQ" placeholder="Procurar termo…" value="${esc(ACV.gq||'')}" style="margin-bottom:10px"><div class="glo">${glo.map(g=>`<div class="glo-it"><b>${esc(g[0])}</b><p>${esc(g[1])}</p>${acRefs(g[2])}</div>`).join('')||'<p class="note">Nenhum termo encontrado.</p>'}</div>`
     :`<div class="cla">${A.cla.map(c=>`<div class="cla-it"><div class="le-k" style="margin:0">${esc(c[2])}</div><b>${esc(c[0])}</b><span class="au">${esc(c[1])}</span><p>${esc(c[3])}</p></div>`).join('')}</div><p class="note">Obras em domínio público. Resumos escritos pelo Claude.</p>`}
@@ -4631,7 +4707,7 @@ function renderAcView(){
     return;
   }
   const L=S.acv||{};
-  box.innerHTML=`<div class="ac-h"><span class="mic">${ar.ic}</span><div><h3>${esc(ar.t)}</h3><p class="note">${esc(ar.d)}</p></div></div>
+  box.innerHTML=`<div class="ac-h"><span class="mic">${icE(ar.ic)}</span><div><h3>${esc(ar.t)}</h3><p class="note">${esc(ar.d)}</p></div></div>
   <div class="ac-bar"><div class="ac-pbar"><i style="width:${ar.top.filter((_,i)=>L[acKey(ar.id,i)]).length/ar.top.length*100}%"></i></div><span>${acProg(ar.id)}</span></div>
   <div class="ac-list">${ar.top.map((t,i)=>{const op=ACV.open===i,ok=L[acKey(ar.id,i)];return `<div class="ac-it${op?' op':''}" id="acit${i}"><button class="ac-q" data-ai="${i}" aria-expanded="${op}"><span class="ac-n${ok?' ok':''}">${ok?'✓':i+1}</span><span><b>${esc(t.t)}</b><small>${esc(t.s)}</small></span><span class="ac-ar">${op?'−':'+'}</span></button>
    ${op?`<div class="ac-body">${t.sec.map(([h,x])=>`<h4>${esc(h)}</h4><p>${esc(x)}</p>`).join('')}${t.r?`<div class="ac-rt">Textos para ler</div>${acRefs(t.r)}`:''}
@@ -4659,7 +4735,7 @@ let AULA=null;
 const PUBS={adu:'Adultos',jov:'Jovens',ado:'Adolescentes',cri:'Crianças'};
 function renderProf(){
   const box=$('acView'),c=AULA&&AULA.cfg||{b:S.cur.b,c:S.cur.c,v1:'',v2:'',pub:'adu',dur:45,tit:''};
-  box.innerHTML=`<div class="ac-h"><span class="mic">🧑‍🏫</span><div><h3>Professor de EBD</h3><p class="note">Escolha o texto e o público: o app monta um plano de aula completo, que você pode editar, salvar, imprimir em PDF e apresentar.</p></div></div>
+  box.innerHTML=`<div class="ac-h"><span class="mic">${ic('professor')}</span><div><h3>Professor de EBD</h3><p class="note">Escolha o texto e o público: o app monta um plano de aula completo, que você pode editar, salvar, imprimir em PDF e apresentar.</p></div></div>
   <div class="prof-f">
    <label>Livro<select id="pfB">${BOOKS.map((B,i)=>`<option value="${i}"${i===c.b?' selected':''}>${esc(B.n)}</option>`).join('')}</select></label>
    <label>Capítulo<select id="pfC">${Array.from({length:BOOKS[c.b].c},(_,i)=>`<option${i+1===c.c?' selected':''}>${i+1}</option>`).join('')}</select></label>
@@ -4869,7 +4945,7 @@ function msDet(x){if(!x)return'';const k=MS.sel==='kor';const nv=k?null:msNivel(
   <h4 class="aq-h4">${k?'A igreja na Coreia do Sul':'A igreja'}</h4><p class="le-p">${esc(x.ig)}</p>
   ${k?'':`<h4 class="aq-h4">Povos pouco alcançados</h4><p class="le-p">${esc(x.pv)}</p>`}
   <h4 class="aq-h4">Como orar</h4><ul class="ms-or">${x.or.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>
-  <div class="ctl" style="margin:12px 0 0"><button data-msora>🙏 Orar por este país</button><button class="pdfb" data-pdf="missoes">PDF deste país</button></div><div class="status" id="msSt"></div></div>`}
+  <div class="ctl" style="margin:12px 0 0"><button data-msora>${ic('maos')} Orar por este país</button><button class="pdfb" data-pdf="missoes">PDF deste país</button></div><div class="status" id="msSt"></div></div>`}
 function renderMissoes(){
   const box=$('msBox');if(!box)return;const D=msData();
   if(!D){box.innerHTML='<p class="note">Carregando…</p>';fj('d/missoes.json').then(renderMissoes).catch(()=>{box.innerHTML='<p class="note">Não foi possível carregar agora.</p>'});return}
@@ -4915,7 +4991,7 @@ function renderOrdem(){
       html+=`<h3 class="ol-g">${esc(gg)}</h3>`;g=gg}
     const bi=bIdx(x.b),B=BOOKS[bi];
     html+=`<div class="ol-it" style="--c:var(--g-${B.g},var(--gold))"><span class="ol-n">${n}</span><div class="ol-c"><div class="ol-h"><b>${esc(B.n)}</b><span class="ol-d">${esc(x.d)}</span></div>
-      <div class="ol-m"><span>✍ ${esc(x.a)}</span><span>📍 ${esc(x.o)}</span></div><p>${esc(x.t)}</p>
+      <div class="ol-m"><span>${ic('pena')} ${esc(x.a)}</span><span>${ic('local')} ${esc(x.o)}</span></div><p>${esc(x.t)}</p>
       <div class="chips ac-refs">${refBtns(x.k)}<button class="chip ol-ler" data-go="${bi}:1:1">Ler ${esc(B.n)} →</button></div></div></div>`}
   box.innerHTML=`<div class="seg sm" style="margin:0 0 14px">${[['todos','Bíblia toda'],['at','Antigo Testamento'],['nt','Novo Testamento']].map(([k,t])=>`<button data-olf="${k}" class="${olF===k?'on':''}">${t}</button>`).join('')}</div>
   <div class="ol">${html}</div><p class="note">A posição de alguns livros é debatida (por exemplo Jó, Obadias, Joel, Mateus e Marcos). Aqui seguimos as datas mais comuns entre estudiosos conservadores. A ordem dos livros na Bíblia é por tipo de livro, não por data.</p>`}
@@ -4959,10 +5035,10 @@ function renderCruz(){
   const box=$('tlCruz');const D=FJ['d/cruz.json'],A=FJ['d/arq.json'];
   if(!D||!A){box.innerHTML='<p class="note">Carregando…</p>';Promise.all([fj('d/cruz.json'),fj('d/arq.json')]).then(renderCruz).catch(()=>{box.innerHTML='<p class="note">Não foi possível carregar agora.</p>'});return}
   const nm=id=>(A.find(x=>x.id===id)||{}).n||id;let n=0;
-  box.innerHTML=`<div class="ctl" style="margin:0 0 14px"><button data-arqpx="">🏺 Ver todos os achados da Paixão na Arqueologia</button><button class="pdfb" data-pdf="cruz">PDF do caminho da cruz</button></div>
+  box.innerHTML=`<div class="ctl" style="margin:0 0 14px"><button data-arqpx="">${ic('vaso')} Ver todos os achados da Paixão na Arqueologia</button><button class="pdfb" data-pdf="cruz">PDF do caminho da cruz</button></div>
   <div class="ol cz">${D.map(g=>`<h3 class="ol-g">${esc(g.g)}</h3>${g.p.map(p=>{n++;return `<div class="ol-it"><span class="ol-n">${n}</span><div class="ol-c"><div class="ol-h"><b>${esc(p.t)}</b><span class="ol-d">${esc(p.q)}</span></div>
-    <div class="ol-m"><span>📍 ${esc(p.o)}</span></div><p>${esc(p.x)}</p><div class="chips ac-refs">${refBtns(p.r)}</div>
-    ${p.a.length?`<div class="cz-arq"><span>Arqueologia:</span>${p.a.map(a=>`<button class="chip cz-a" data-arqpx="${a}">🏺 ${esc(nm(a))}</button>`).join('')}</div>`:''}</div></div>`}).join('')}`).join('')}</div>
+    <div class="ol-m"><span>${ic('local')} ${esc(p.o)}</span></div><p>${esc(p.x)}</p><div class="chips ac-refs">${refBtns(p.r)}</div>
+    ${p.a.length?`<div class="cz-arq"><span>Arqueologia:</span>${p.a.map(a=>`<button class="chip cz-a" data-arqpx="${a}">${ic('vaso')} ${esc(nm(a))}</button>`).join('')}</div>`:''}</div></div>`}).join('')}`).join('')}</div>
   <p class="note">A ordem segue a harmonia mais comum dos quatro evangelhos. Horários: Marcos conta as horas ao modo judaico (hora terceira = 9h; hora sexta = meio-dia; hora nona = 15h). A identificação de lugares como o Cenáculo, a casa de Caifás e o Gólgota vem da tradição antiga e, em alguns casos, é debatida.</p>`}
 function cruzPDF(){const D=FJ['d/cruz.json']||[];let n=0;const b=[];
   D.forEach(g=>{b.push({h:g.g});g.p.forEach(p=>{n++;b.push({h2:n+'. '+p.t},{small:p.q+' · '+p.o},{p:p.x},{small:'Textos: '+p.r})})});
@@ -4977,7 +5053,7 @@ function medKm(a,b){const R=6371,r=Math.PI/180,dLa=(b[0]-a[0])*r,dLo=(b[1]-a[1])
 const medFmt=k=>k<10?k.toFixed(1).replace('.',','):Math.round(k).toLocaleString('pt-BR');
 const medDias=k=>{const d=k/30;if(d<.75){const hh=k/5;return hh<1?'menos de 1 hora a pé':'≈ '+(Math.round(hh*2)/2).toString().replace('.',',')+(hh<1.25?' hora':' horas')+' a pé'}return '≈ '+(d<10?(Math.round(d*2)/2).toString().replace('.',','):Math.round(d))+(d<1.25?' dia':' dias')+' a pé'};
 function medBox(){let b=$('medBox');if(!b){b=document.createElement('div');b.id='medBox';b.className='med-box';$('gMap').after(b)}return b}
-function medToggle(on){MED.on=on===undefined?!MED.on:on;$('gMed').classList.toggle('on',MED.on);$('gMed').innerHTML=MED.on?'✓ Medindo…':'📏 Medir distância';
+function medToggle(on){MED.on=on===undefined?!MED.on:on;$('gMed').classList.toggle('on',MED.on);$('gMed').innerHTML=MED.on?'✓ Medindo…':ic('regua')+' Medir distância';
   const gl=$('gLeaf');if(gl)gl.classList.toggle('med-on',MED.on);if(MED.on&&!MED.pts.length&&typeof gMsg==='function'){}medDesenhar()}
 function medAdd(ll,n){MED.pts.push({ll:[+ll[0],+ll[1]],n:n||('Ponto '+(MED.pts.length+1))});medDesenhar()}
 function medDesenhar(){
@@ -4987,7 +5063,7 @@ function medDesenhar(){
   P.forEach((p,i)=>L.circleMarker(p.ll,{radius:7,weight:3,color:'#1b1517',fillColor:'#f5c542',fillOpacity:1,interactive:false}).addTo(MED.ly));
   const box=medBox();box.hidden=!MED.on&&!P.length;if(box.hidden)return;let tot=0;
   const lin=P.map((p,i)=>{if(!i)return `<li><b>${esc(p.n)}</b><span>início</span></li>`;const k=medKm(P[i-1].ll,p.ll);tot+=k;return `<li><b>${esc(p.n)}</b><span>+ ${medFmt(k)} km · ${medDias(k)}</span></li>`}).join('');
-  box.innerHTML=`<div class="med-hd"><b>📏 Medir distância</b><span>${P.length<2?(MED.on?'Toque num lugar do mapa (ou em qualquer ponto) e depois em outro, e outro…':''):'Total: <strong>'+medFmt(tot)+' km</strong> · '+medDias(tot)}</span></div>
+  box.innerHTML=`<div class="med-hd"><b>${ic('regua')} Medir distância</b><span>${P.length<2?(MED.on?'Toque num lugar do mapa (ou em qualquer ponto) e depois em outro, e outro…':''):'Total: <strong>'+medFmt(tot)+' km</strong> · '+medDias(tot)}</span></div>
   ${P.length?`<ol class="med-ls">${lin}</ol>`:''}${medIncerto()}
   <div class="ctl" style="margin:8px 0 0">${MED.on?'<button data-medx="fim">Concluir</button>':'<button data-medx="vol">Continuar medindo</button>'}<button data-medx="undo" ${P.length?'':'disabled'}>Desfazer último</button><button data-medx="clr" ${P.length?'':'disabled'}>Limpar</button></div>
   <p class="note" style="margin:6px 0 0">Distância em linha reta entre os pontos. Os caminhos antigos contornavam montes e vales, então a viagem real era maior (a Bíblia, quando dá distâncias, conta pelo caminho). Dias a pé calculados com cerca de 30 km por dia, o ritmo comum de viajantes da época.</p>`}
@@ -5000,9 +5076,9 @@ document.addEventListener('click',e=>{
 /* ---------- Lugares de localização incerta ---------- */
 const GEO_INC={'Emaús':{nota:'Localização incerta. Lucas diz que Emaús ficava a 60 estádios de Jerusalém (1 estádio ≈ 185 m, ou seja, cerca de 11 km de caminho). Alguns manuscritos antigos dizem 160 estádios (cerca de 30 km). O ponto do mapa é Mosa (Colônia), um dos lugares propostos, a uns 7 km em linha reta.',
   alts:[['Mosa (Colônia) · ponto do mapa',31.790,35.163,'Josefo cita uma Emaús a 30 estádios de Jerusalém.'],['el-Qubeibeh',31.842,35.140,'Tradição dos cruzados; combina com os 60 estádios.'],['Abu Gosh',31.806,35.108,'Perto de Quiriate-Jearim; também próxima dos 60 estádios.'],['Emaús-Nicópolis (Imwas)',31.839,34.989,'Tradição mais antiga (séc. IV); combina com os manuscritos que dizem 160 estádios.']]}};
-function geoIncerto(n){const g=GEO_INC[n];return g?`<p class="geo-inc">⚠ ${esc(g.nota)}</p>`:''}
+function geoIncerto(n){const g=GEO_INC[n];return g?`<p class="geo-inc">${ic('alerta')} ${esc(g.nota)}</p>`:''}
 function medIncerto(){const P=MED.pts;let h='';P.forEach((p,pi)=>{const base=(p.n||'').split(' (')[0],g=GEO_INC[base]||GEO_INC[p.orig];if(!g)return;
-  h+=`<div class="med-inc"><b>⚠ ${esc(p.orig||base)}: localização incerta</b><p>${esc(g.nota.replace(/^Localização incerta\. /,''))}</p><div class="med-alts">${g.alts.map((a,ai)=>`<button class="chip${p.alt===ai?' on':''}" data-medalt="${pi}:${ai}" title="${esc(a[3])}">${esc(a[0])}</button>`).join('')}</div><small>Toque para trocar o ponto e comparar as distâncias.</small></div>`});return h}
+  h+=`<div class="med-inc"><b>${ic('alerta')} ${esc(p.orig||base)}: localização incerta</b><p>${esc(g.nota.replace(/^Localização incerta\. /,''))}</p><div class="med-alts">${g.alts.map((a,ai)=>`<button class="chip${p.alt===ai?' on':''}" data-medalt="${pi}:${ai}" title="${esc(a[3])}">${esc(a[0])}</button>`).join('')}</div><small>Toque para trocar o ponto e comparar as distâncias.</small></div>`});return h}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-medalt]');if(!b)return;const[pi,ai]=b.dataset.medalt.split(':').map(Number),p=MED.pts[pi];if(!p)return;const base=p.orig||(p.n||'').split(' (')[0],a=GEO_INC[base].alts[ai];
   p.orig=base;p.alt=ai;p.ll=[a[1],a[2]];p.n=base+' ('+a[0].replace(' · ponto do mapa','')+')';medDesenhar()});
 
@@ -5014,14 +5090,15 @@ const TAB_PAD=['hoje','biblia','estudo','mensagem'];let TAB_MAIN=TAB_PAD.slice()
 try{const t=JSON.parse(localStorage.getItem('fnp-tabbar')||'null');if(Array.isArray(t)&&t.length&&t.length<=4)TAB_MAIN=t.filter(x=>['hoje','biblia','estudo','personagens','genealogia','mapas','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'].includes(x))}catch(e){}
 if(!TAB_MAIN.length)TAB_MAIN=TAB_PAD.slice();
 function salvarTabbar(){try{localStorage.setItem('fnp-tabbar',JSON.stringify(TAB_MAIN))}catch(e){}}
+const TAB_CURTO={personagens:'Pessoas',genealogia:'Pessoas',arqueologia:'Achados',medidas:'Medidas',missoes:'Missões',tempo:'Linha',ebd:'EBD',mensagem:'Mensagem',familia:'Família',acervo:'Acervo'};
 const TAB_NOME=t=>{const a=document.querySelector(`nav:not(.tabbar) a[data-t="${t}"]`);return a?a.textContent.trim():t};
 const icoT=t=>`<svg viewBox="0 0 24 24" aria-hidden="true">${NIC[t]||''}</svg>`;
 function renderTabbar(t){t=t||TAB_CUR;TAB_CUR=t;const bar=$('tabbar');if(!bar)return;const fora=!TAB_MAIN.includes(t);bar.style.gridTemplateColumns=`repeat(${TAB_MAIN.length+1},1fr)`;
-  bar.innerHTML=TAB_MAIN.map(x=>`<a href="#${x}" data-tb="${x}" class="${x===t?'atv':''}"${x===t?' aria-current="page"':''}>${icoT(x)}<span>${esc(TAB_NOME(x))}</span></a>`).join('')+`<button data-tb="mais" class="${fora?'atv':''}" aria-haspopup="dialog">${fora?icoT(t):icoT('mais')}<span>${fora?esc(TAB_NOME(t)):'Mais'}</span></button>`;
+  bar.innerHTML=TAB_MAIN.map(x=>`<a href="#${x}" data-tb="${x}" class="${x===t?'atv':''}"${x===t?' aria-current="page"':''}>${icoT(x)}<span>${esc(TAB_CURTO[x]||TAB_NOME(x))}</span></a>`).join('')+`<button data-tb="mais" class="${fora?'atv':''}" aria-haspopup="dialog">${fora?icoT(t):icoT('mais')}<span>${fora?esc(TAB_CURTO[t]||TAB_NOME(t)):'Mais'}</span></button>`;
   $('maisHd').innerHTML=TAB_EDIT?`<b>Escolha até 4 atalhos</b><span class="mais-n">${TAB_MAIN.length} de 4 na barra</span>`:`<b>Todas as seções</b>`;
-  $('maisEd').textContent=TAB_EDIT?'Pronto':'✎ Personalizar barra';
+  $('maisEd').textContent=TAB_EDIT?'Pronto':'Personalizar barra';
   $('maisGrid').classList.toggle('ed',TAB_EDIT);
-  $('maisGrid').innerHTML=TABS.map(x=>{const i=TAB_MAIN.indexOf(x);return TAB_EDIT?`<button class="${i>=0?'fx':''}" data-tbx="${x}" aria-pressed="${i>=0}">${icoT(x)}<span>${esc(TAB_NOME(x))}</span>${i>=0?`<i class="mais-pos">${i+1}</i>`:''}</button>`:`<a href="#${x}" class="${x===t?'on':''}">${icoT(x)}<span>${esc(TAB_NOME(x))}</span>${i>=0?'<i class="mais-pin" aria-label="Está na barra">📌</i>':''}</a>`}).join('')+
+  $('maisGrid').innerHTML=TABS.filter(x=>x!=='genealogia').map(x=>{const i=TAB_MAIN.indexOf(x);return TAB_EDIT?`<button class="${i>=0?'fx':''}" data-tbx="${x}" aria-pressed="${i>=0}">${icoT(x)}<span>${esc(TAB_NOME(x))}</span>${i>=0?`<i class="mais-pos">${i+1}</i>`:''}</button>`:`<a href="#${x}" class="${x===t?'on':''}">${icoT(x)}<span>${esc(TAB_NOME(x))}</span>${i>=0?'<i class="mais-pin" aria-label="Está na barra">•</i>':''}</a>`}).join('')+
     (TAB_EDIT?`<p class="mais-dica">Toque para colocar ou tirar da barra de baixo. A ordem segue a ordem em que você tocar.${TAB_MAIN.join()!==TAB_PAD.join()?' <button class="sm" id="maisPad">Voltar ao padrão</button>':''}</p><p class="status" id="maisSt"></p>`:'')}
 document.addEventListener('click',e=>{const m=e.target.closest('[data-tb="mais"]');if(m){TAB_EDIT=false;renderTabbar();$('maisSheet').hidden=false;return}
   if(e.target.closest('#maisEd')){TAB_EDIT=!TAB_EDIT;renderTabbar();return}
@@ -5035,7 +5112,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('maisSheet').hid
 try{const t0=location.hash.slice(1);renderTabbar(TABS.includes(t0)?t0:'hoje')}catch(e){}
 
 function go(t){if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);show(t)}
-function show(t){if(!TABS.includes(t))t='hoje';try{renderTabbar(t)}catch(e){}TABS.forEach(x=>{const el=$(x);el.hidden=x!==t;el.classList.remove('enter');if(x===t){void el.offsetWidth;el.classList.add('enter')}});renderVbar();if(t==='ajustes')renderAjustes();if(t==='familia')renderFamilia();if(t==='ebd')renderEbd();if(t==='genealogia')renderGen();if(t==='medidas')renderTpl();if(t==='arqueologia')renderArq();if(t==='missoes'){renderMissoes();const rf=$('msRefs');if(rf&&!rf.innerHTML)rf.innerHTML=refBtns('Mt 24:14; Mt 28:19-20; Rm 10:14-15; Ap 7:9; Hb 13:3')}if(t==='tempo')renderTempoVis();if(t==='acervo')renderAcervo();if(t==='ajustes')renderOff();renderAud();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='mapas')renderGeo()}
+function show(t){if(!TABS.includes(t))t='hoje';try{renderTabbar(t==='genealogia'?'personagens':t)}catch(e){}TABS.forEach(x=>{const el=$(x);el.hidden=x!==t;el.classList.remove('enter');if(x===t){void el.offsetWidth;el.classList.add('enter')}});renderVbar();if(t==='ajustes')renderAjustes();if(t==='familia')renderFamilia();if(t==='ebd')renderEbd();if(t==='genealogia')renderGen();if(t==='medidas')renderTpl();if(t==='arqueologia')renderArq();if(t==='missoes'){renderMissoes();const rf=$('msRefs');if(rf&&!rf.innerHTML)rf.innerHTML=refBtns('Mt 24:14; Mt 28:19-20; Rm 10:14-15; Ap 7:9; Hb 13:3')}if(t==='tempo')renderTempoVis();if(t==='acervo')renderAcervo();if(t==='ajustes')renderOff();renderAud();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='mapas')renderGeo()}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 /* se um arquivo não carregar, oferece tentar de novo (sem perder o que já foi feito) */
 const RETRY_RX=/^Não foi possível carregar/;
