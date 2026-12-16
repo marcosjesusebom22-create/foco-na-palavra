@@ -2914,6 +2914,7 @@ function ebdRevs(){const F=FJ['d/ebd.json'];ebdSt();return[...((F&&F.r)||[]),...
 function ebdRev(id){return ebdRevs().find(r=>r.id===id)}
 function ebdData(r,k){if(!r.d0)return'';const d=parse(r.d0);if(!d)return'';d.setDate(d.getDate()+7*k);return d}
 function ebdDataTxt(d){return d?`${d.getDate()} de ${EBD_MES[d.getMonth()]} de ${d.getFullYear()}`:''}
+const ebdParas=t=>String(t||'').split(/\n\s*\n/).map(x=>`<p>${ebdLink(x.trim())}</p>`).join('');
 const ebdAp=r=>r&&r.k==='apoio',ebdW=r=>ebdAp(r)?'Capítulo':'Lição';
 function ebdTags(r){return[r.p,r.tri?r.tri+'º trimestre':'',r.ano||''].filter(Boolean).join(' · ')}
 /* ilustrações originais das capas (desenhadas para o Foco na Palavra), em viewBox 300x400; G = dourado da revista, L = claro */
@@ -3070,9 +3071,9 @@ function ebdLicaoTela(box,r){const k=EBQ.l,L=ebdLicao(r,k);if(!L){EBQ.v='rev';re
     if(r0){const heb=r0.b<39,C=FJ[heb?'d/concH.json':'d/concG.json'],D=OD(r0.b),nv=(((PT(r0.b)||[])[r0.c-1])||[]).length,f=r0.v?(r0.w||r0.v):nv,ini=r0.v||1;
       const per=[...new Set(R.flatMap(x=>secoes(x.b,x.c).filter(s=>s.f>=(x.v||1)&&s.i<=(x.v?(x.w||x.v):999)).map(s=>s.t)))];
       let best=ini,bs=-1;for(let v=ini;v<=f;v++){const q=(((D&&D.x||[])[r0.c-1]||[])[v-1]||[]).length;if(q>bs){bs=q;best=v}}
-      if(t.s&&t.s.length){sub.push(`<blockquote class="ebd-qv">${ebdVers(r0.b,r0.c,best,best)}<cite>${esc(rl(r0.b,r0.c,best))}</cite></blockquote>`);const tn=(String(t.t).match(/^(\d+)\./)||[])[1];t.s.forEach((q,k)=>sub.push(`<h5>${tn?tn+'.'+(k+1):k+1}. ${esc(q[0])}</h5><p>${ebdLink(q[1])}</p>`))}else sub.push(`<h5>${n++}. O texto</h5><p>${per.length?`Neste trecho (${ebdLink(t.r)}): ${per.map(esc).join('; ')}.`:`Leia ${ebdLink(t.r)}.`}</p><blockquote class="ebd-qv">${ebdVers(r0.b,r0.c,best,best)}<cite>${esc(rl(r0.b,r0.c,best))}</cite></blockquote>`);
+      if(t.s&&t.s.length){sub.push(`<blockquote class="ebd-qv">${ebdVers(r0.b,r0.c,best,best)}<cite>${esc(rl(r0.b,r0.c,best))}</cite></blockquote>`);const tn=(String(t.t).match(/^(\d+)\./)||[])[1];t.s.forEach((q,k)=>sub.push(`<h5>${tn?tn+'.'+(k+1):k+1}. ${esc(q[0])}</h5>${ebdParas(q[1])}`))}else sub.push(`<h5>${n++}. O texto</h5><p>${per.length?`Neste trecho (${ebdLink(t.r)}): ${per.map(esc).join('; ')}.`:`Leia ${ebdLink(t.r)}.`}</p><blockquote class="ebd-qv">${ebdVers(r0.b,r0.c,best,best)}<cite>${esc(rl(r0.b,r0.c,best))}</cite></blockquote>`);
       if(D&&C){const ch=chavesDoTrecho(r0.b,r0.c,ini,f,C,3);if(ch.length)sub.push(`<h5>${t.s&&t.s.length?'':n++ +'. '}Palavras do original</h5><ul class="ebd-pw">${ch.map(o=>{const Lx=lxOf(D.lx,o.w[3])||[],pt=Lx[2]||(Lx[1]||'').replace(/_/g,' ');return `<li><span class="${heb?'heb':'grk'}" dir="${heb?'rtl':'ltr'}">${esc(Lx[0]||limpaOr(o.w[0]))}</span> <i>${esc(o.w[1])}</i> <span class="lp-code">${esc(scode(o.w[3]))}</span> — ${esc(pt)}${o.t<99999?` <span class="note">(${o.t===1?'só aqui na Bíblia':o.t+' versículos na Bíblia'})</span>`:''}</li>`}).join('')}</ul>`)}}
-    if(t.ob)sub.push(`<h5>Observação teológica</h5><p>${ebdLink(t.ob)}</p>`);
+    if(t.ob)sub.push(`<h5>${t.s&&t.s.length?'Observação teológica':'Comentário'}</h5>${ebdParas(t.ob)}`);
     if(t.ap)sub.push(`<h5>Aplicação</h5><p class="ebd-apl">${ebdLink(t.ap)}</p>`);
     const rb=R.map(x=>`<div class="ebd-rf"><button type="button" class="ebd-ref" data-pv="${x.b}:${x.c}:${x.v}:${x.w}">${esc(x.txt)}</button><p>${ebdVers(x.b,x.c,x.v,x.w)}</p></div>`).join('');
     const rr=ebdRelac(t.r).map(x=>{const[b,c,v,e]=x;return `<div class="ebd-rf"><button type="button" class="ebd-ref" data-pv="${b}:${c}:${v}:${e&&e>v?e:0}">${esc(rl(b,c,v,e&&e>v?e:0))}</button><p>${ebdVers(b,c,v,e)}</p></div>`}).join('');
