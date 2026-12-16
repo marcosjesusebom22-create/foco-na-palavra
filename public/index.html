@@ -88,6 +88,17 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 td.o{font-size:20px;white-space:nowrap}
 td.o.he{font-family:"Noto Serif Hebrew",serif;direction:rtl}
 .s{white-space:nowrap;color:var(--gold);font-weight:600;font-size:14px}
+.or-nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}.or-nav h3{flex:1;margin:0;text-align:center}.or-nav button{min-width:44px;min-height:44px;font-size:22px;padding:0;border-radius:22px}
+.or-pt{margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--gold);background:var(--field);border-radius:0 8px 8px 0;font:17px/1.6 Literata,Georgia,serif}.or-pt small{display:block;margin-top:4px;font:13px Inter,sans-serif;color:var(--muted)}
+.or-il{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.il{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:56px;padding:8px 8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:center;line-height:1.2;min-height:0}
+.il .ilo{font-size:24px;line-height:1.35}.il .ilo.grk{font-size:20px}.il .ilt{font-size:13px;font-style:italic;color:var(--muted)}.il .ilp{font-size:14px;font-weight:600;max-width:120px}
+.il.pq{opacity:.6}.il.pq .ilo{font-size:18px}.il.on{opacity:1;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:var(--field)}
+.or-dica{margin:6px 0 12px}
+.or-det{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 16px;background:var(--bg)}
+.or-dh{display:flex;gap:14px;align-items:flex-start}.or-dh .wo{min-width:56px}
+.or-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.or-acts button{min-height:42px}
+.or-x{margin:8px 0 12px}.or-x summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}.or-x summary small{color:var(--muted);font-weight:500}
 .words{display:grid;gap:0}
 .wd{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
 .wo{font-size:26px;line-height:1.3;text-align:center}
@@ -1852,45 +1863,36 @@ let palBusy='';
 async function loadPal(f){const k=palKey();if(k in PAL&&!(f&&!PAL[k]))return;PAL[k]=null;const o=await kvGet(k);if(o&&Array.isArray(o.p)){PAL[k]=o;if(palKey()===k)renderOrig()}else delete PAL[k]}
 function concFor(he){const p='d/conc'+(he?'H':'G')+'.json';if(!FJ[p])fj(p).then(()=>renderOrig()).catch(()=>{});return FJ[p]}
 const chip=(b,c,v,e)=>`<button class="chip" data-go="${b}:${c}:${v}">${esc(rl(b,c,v,e))}</button>`;
+const ORW={k:'',i:-1};
+const PEQ=new Set(['G3588','G2532','G1161','G1722','G1519','G1537','G575','G1063','G3754','G3767','G2443','G5613','G1909','G4314','G1223','G2596','G3326','G4012','G5228','G5259','H853','H413','H5921','H854','H3588','H834','H5973','H4480','H3605']);
+const peq=k=>PEQ.has(strong(k))||/^H90\d\d/.test(k);
 function renderOrig(){
-  const{b,c}=S.cur,d=OD(b),box=$('origBox'),he=b<39,v=selV;
-  const head=`<h3>Original de ${esc(nm(b,c))}:${v}</h3>`;
-  if(!d){box.innerHTML=head+`<p class="note">Carregando…</p>`;return}
+  const{b,c}=S.cur,d=OD(b),box=$('origBox'),he=b<39,v=selV,nv=(verses()||[]).length;
+  const nav=`<div class="or-nav"><button data-orv="-1" aria-label="Versículo anterior"${v<=1?' disabled':''}>‹</button><h3>Original de ${esc(nm(b,c))}:${v}</h3><button data-orv="1" aria-label="Próximo versículo"${nv&&v>=nv?' disabled':''}>›</button></div>`;
+  if(!d){box.innerHTML=nav+`<p class="note">Carregando…</p>`;return}
   const ws=(d.o[c-1]||[])[v-1]||[],xs=((d.x||[])[c-1]||[])[v-1]||[];
-  const xr=xs.length?`<h3 style="margin-top:22px">Referências cruzadas</h3><p class="note" style="margin-top:-4px">Textos da Bíblia ligados a este versículo.</p><div class="chips">${xs.map(r=>chip(r[0],r[1],r[2],r[3])).join('')}</div>`:'';
-  if(!ws.length){box.innerHTML=head+`<p class="note">Este versículo não tem texto correspondente no ${he?'hebraico':'grego'} usado aqui (pode ser uma diferença de manuscritos ou de numeração).</p>`+xr;return}
-  const pal=PAL[palKey()],conc=concFor(he),me=b*1e6+c*1e3+v;
-  const line=ws.map(w=>w[0]).join(' ').replace(/־ /g,'־');
-  const cards=ws.map((w,i)=>{
-    const lx=d.lx[w[3]]||d.lx[strong(w[3])],p=pal&&pal.p.find(x=>+x.i===i),oc=conc&&conc[w[3]];
-    const refs=oc?oc.slice(1).filter(r=>r!==me).slice(0,8).map(r=>chip(Math.floor(r/1e6),Math.floor(r/1e3)%1e3,r%1e3)).join(''):'';
-    return `<div class="wd"><div class="wo ${he?'heb':'grk'}" lang="${he?'he':'grc'}">${esc(w[0])}</div><div class="wb">
-      <div><i>${esc(w[1])}</i> <span class="s">${esc(strong(w[3]))}</span>${lx?` <span class="${he?'lxh':'lxg'}">${esc(lx[0])}</span>`:''}</div>
-      <div class="wpt">${lx&&lx[2]?esc(lx[2]):lx&&/^[A-Z]/.test(lx[1])?esc(lx[1].replace(/_/g,' '))+' <span class="note">(nome próprio)</span>':esc(w[2])}</div>
-      ${p&&p.pt?`<div class="wctx">Neste versículo: <b>${esc(p.pt)}</b></div>`:''}
-      ${p&&p.exp?`<p class="wexp">${esc(p.exp)}</p>`:(XT()&&(XT().l[w[3]]||XT().l[strong(w[3])])?`<p class="wexp">${esc(XT().l[w[3]]||XT().l[strong(w[3])])}</p>`:'')}
-      ${oc?`<div class="note" style="margin:6px 0 2px">Aparece ${oc[0]===1?'só aqui':'em '+oc[0]+' versículos'}${oc[0]>1?':':''}</div>${refs?`<div class="chips" style="margin:0">${refs}</div>`:''}`:''}
-    </div></div>`}).join('');
-  box.innerHTML=head+`<div class="tag">${he?'Hebraico, Texto Massorético (Códice de Leningrado)':'Grego, texto crítico (NA28)'}</div>
-  <div class="${he?'heb':'grk'}" lang="${he?'he':'grc'}">${esc(line)}</div><div class="tr">${esc(ws.map(w=>w[1]).join(' '))}</div>
-  ${pal?(pal.resumo?`<p style="margin:0 0 12px">${esc(pal.resumo)}</p>`:''):!sample?'':`<button class="pri" id="btnPal"${palBusy===palKey()?' disabled':''}>Explicar cada palavra deste versículo</button><div class="status" id="palStatus">${palBusy===palKey()?'Preparando a explicação…':''}</div>`}
-  <div class="words">${cards}</div>${xr}
-  <p class="note">Texto original, números de Strong e ocorrências: STEPBible.org (CC BY 4.0). Significados traduzidos para o português a partir do léxico do STEPBible. Referências cruzadas: OpenBible.info (CC BY).${pal?' O sentido neste versículo e as explicações são escritos pelo Claude; confira em um léxico.':''}</p>`;
-  if($('btnPal'))$('btnPal').onclick=explainWords;
+  const xr=xs.length?`<details class="or-x"><summary>Referências cruzadas <small>${xs.length}</small></summary><div class="chips">${xs.map(r=>chip(r[0],r[1],r[2],r[3])).join('')}</div></details>`:'';
+  const pt=verseText(b,c,v);
+  const ptH=pt?`<blockquote class="or-pt">${esc(pt)}<small>${esc(TR[S.trad][0])}</small></blockquote>`:'';
+  if(!ws.length){box.innerHTML=nav+ptH+`<p class="note">Este versículo não tem texto correspondente no ${he?'hebraico':'grego'} usado aqui (pode ser uma diferença de manuscritos ou de numeração).</p>`+xr;return}
+  const conc=concFor(he),me=b*1e6+c*1e3+v,key=b+'-'+c+'-'+v;if(ORW.k!==key){ORW.k=key;ORW.i=-1}
+  const sent=w=>{const lx=d.lx[w[3]]||d.lx[strong(w[3])];return lx&&lx[2]?lx[2]:lx&&/^[A-Z]/.test(lx[1])?lx[1].replace(/_/g,' '):w[2]};
+  const il=ws.map((w,i)=>`<button class="il${peq(w[3])?' pq':''}${ORW.i===i?' on':''}" data-orw="${i}" aria-expanded="${ORW.i===i}"><span class="ilo ${he?'heb':'grk'}" lang="${he?'he':'grc'}">${esc(w[0])}</span><span class="ilt" dir="ltr">${esc(w[1])}</span><span class="ilp">${esc(sent(w).split(peq(w[3])?/[;,/]/:/[;,]/)[0])}</span></button>`).join('');
+  let det='';
+  if(ORW.i>=0&&ws[ORW.i]){const w=ws[ORW.i],lx=d.lx[w[3]]||d.lx[strong(w[3])],oc=conc&&conc[w[3]],ex=XT()&&(XT().l[w[3]]||XT().l[strong(w[3])]);
+    const refs=oc?oc.slice(1).filter(r=>r!==me).slice(0,6).map(r=>chip(Math.floor(r/1e6),Math.floor(r/1e3)%1e3,r%1e3)).join(''):'';
+    det=`<div class="or-det"><div class="or-dh"><span class="wo ${he?'heb':'grk'}" lang="${he?'he':'grc'}">${esc(w[0])}</span><div><i>${esc(w[1])}</i> <span class="s">${esc(strong(w[3]))}</span>${lx?` <span class="${he?'lxh':'lxg'}" lang="${he?'he':'grc'}">${esc(lx[0])}</span>`:''}<div class="wpt">${esc(sent(w))}${lx&&!lx[2]&&/^[A-Z]/.test(lx[1])?' <span class="note">(nome próprio)</span>':''}</div></div></div>
+      ${ex?`<p class="wexp">${esc(ex)}</p>`:''}
+      ${oc?`<div class="note" style="margin:10px 0 2px">${oc[0]===1?'Aparece só neste versículo.':'Aparece em '+oc[0]+' versículos. Alguns:'}</div>${refs?`<div class="chips" style="margin:4px 0">${refs}</div>`:''}`:''}
+      <div class="or-acts"><button class="pri" data-lxo="${esc(w[3])}">Léxico e todos os versículos</button>${ORW.i>0?`<button data-orw="${ORW.i-1}">‹ Palavra anterior</button>`:''}${ORW.i<ws.length-1?`<button data-orw="${ORW.i+1}">Próxima palavra ›</button>`:''}</div></div>`}
+  box.innerHTML=nav+ptH+`<div class="tag">${he?'Hebraico, Texto Massorético (Códice de Leningrado)':'Grego, texto crítico'}${he?' · lê-se da direita para a esquerda':''}</div>
+  <div class="or-il" dir="${he?'rtl':'ltr'}">${il}</div>
+  <p class="note or-dica">${ORW.i<0?'Toque numa palavra para ver o significado, a explicação e onde mais ela aparece.':'Toque de novo na palavra para fechar.'} As palavras mais claras são artigos, preposições e conjunções.</p>
+  ${det}${xr}
+  <p class="note">Texto original, números de Strong e ocorrências: STEPBible.org (CC BY 4.0). Significados traduzidos para o português a partir do léxico do STEPBible. Referências cruzadas: OpenBible.info (CC BY).</p>`;
 }
-async function explainWords(){
-  const{b,c}=S.cur,v=selV,k=palKey(),d=OD(b),ws=d.o[c-1][v-1],he=b<39,st=$('palStatus');
-  if(!sample){st.textContent=noAI;return}
-  palBusy=k;renderOrig();
-  const rows=ws.map((w,i)=>{const lx=d.lx[w[3]]||d.lx[strong(w[3])];return i+' | '+w[0]+' | '+w[1]+' | '+w[2]+' | '+strong(w[3])+(lx?' | '+lx[0]+' = '+lx[1]:'')}).join('\n');
-  try{
-    const r=await sample.json(`Você é professor de ${he?'hebraico':'grego'} bíblico e escreve para cristãos brasileiros. Versículo: ${BOOKS[b].n} ${c}:${v}.\nTradução em português (${TR[S.trad][0]}): "${verseText(b,c,v)}"\nPalavras do original (índice | palavra | transliteração | sentido em inglês | Strong | forma de dicionário):\n${rows}\n\nPara cada palavra, dê o sentido em português neste versículo (curto, 1 a 5 palavras) e uma explicação de 1 ou 2 frases sobre o significado da palavra, sua raiz ou forma gramatical e seu uso na Bíblia. Para artigos, preposições e partículas simples, a explicação pode ser bem curta. Responda somente com JSON: {"resumo":"uma frase sobre o que o original destaca neste versículo","p":[{"i":0,"pt":"","exp":""}]}`,{cache:DAY});
-    if(!r||!Array.isArray(r.p))throw{code:'invalid_json'};
-    const o={resumo:String(r.resumo||''),p:r.p.map(x=>({i:+x.i,pt:String(x.pt||''),exp:String(x.exp||'')}))};
-    PAL[k]=o;palBusy='';kvSet(k,o);if(palKey()===k)renderOrig();
-  }catch(e){palBusy='';if(palKey()===k){renderOrig();const s=$('palStatus');if(s){s.className='status err';s.textContent=errMsg(e)}}}
-}
-
+document.addEventListener('click',e=>{const w=e.target.closest('[data-orw]');if(w&&w.closest('#origBox')){const i=+w.dataset.orw;ORW.i=ORW.i===i&&w.classList.contains('il')?-1:i;renderOrig();const dt=$('origBox').querySelector('.or-det');if(dt&&!w.classList.contains('il'))dt.scrollIntoView({block:'nearest'});else if(dt)dt.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+  const n=e.target.closest('[data-orv]');if(n){const nv=(verses()||[]).length;const v=selV+ +n.dataset.orv;if(v<1||(nv&&v>nv))return;selV=v;renderBiblia();try{renderVbar()}catch(_){}$('origBox').scrollIntoView({block:'start'})}});
 /* ---------- Ensinamento do dia ---------- */
 const ENS={};let ensBusy=false,ensErr='';
 const ensKey=d=>'ens-'+S.start+'-'+d;
