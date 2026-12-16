@@ -1,9 +1,9 @@
 /* Foco na Palavra - funcionamento sem internet */
-const V='fnp-app-v52',DADOS='fnp-dados',MAPA='fnp-mapa';
+const V='fnp-app-v53',DADOS='fnp-dados',MAPA='fnp-mapa';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','vendor/leaflet.js','vendor/jspdf.umd.min.js','d/vd.json','d/devo.json','d/ens.json','d/datas.json','d/ep.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 // dados que mudam com frequência: busca a versão nova quando há internet, e usa a cópia guardada quando não há
-const NOVOS=/\/d\/(ebd|gen|extra|arquivos)\.json$/;
+const NOVOS=/\/d\/(ebd|gen|extra|arquivos|lexpt)\.json$/;
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('fnp-app-')&&k!==V).map(k=>caches.delete(k))))
   .then(()=>caches.open(DADOS)).then(c=>c.keys().then(ks=>Promise.all(ks.filter(r=>NOVOS.test(new URL(r.url).pathname)).map(r=>c.delete(r))))).then(()=>self.clients.claim()))});
 async function dadoNovo(req){const c=await caches.open(DADOS);try{const r=await Promise.race([fetch(req,{cache:'no-cache'}),new Promise((_,j)=>setTimeout(()=>j(new Error('lento')),6000))]);if(r&&r.ok){c.put(req,r.clone());return r}throw new Error('falhou')}catch(e){const h=await c.match(req);if(h)return h;return fetch(req)}}

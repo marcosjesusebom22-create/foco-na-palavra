@@ -1106,8 +1106,16 @@ main>section.enter>.wrap+.wrap{animation-delay:.08s}
 .ebd-s h5{font:700 15px/1.3 Inter,sans-serif;margin:14px 0 4px}
 .ebd-qv{margin:.5rem 0;padding:8px 14px;border-left:3px solid var(--gold);font:15.5px/1.65 var(--bibf);background:color-mix(in srgb,var(--gold) 6%,transparent);border-radius:0 10px 10px 0}
 .ebd-qv cite{display:block;font:normal 600 12.5px/1.2 Inter,sans-serif;color:var(--muted);margin-top:4px}
-.ebd-pw{margin:.3rem 0;padding-left:1.1rem}.ebd-pw li{margin:.3rem 0;line-height:1.5}
-.ebd-pw .heb{font-size:1.2em}.ebd-pw .grk{font-size:1.08em}
+.ebd-pw{display:grid;gap:10px;margin:.4rem 0 .8rem}
+.pw{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.pw-h{display:flex;align-items:center;gap:14px}.pw-o{font-size:28px;line-height:1.3}.pw-o.grk{font-size:24px}
+.pw-t{display:flex;flex-direction:column;line-height:1.3}.pw-t i{color:var(--muted);font-size:15px}.pw-t b{font-size:17px}
+.pw-l{font-size:13px;color:var(--muted);margin-top:4px}.pw-l .heb{font-size:16px}.pw-l .grk{font-size:15px}
+.pw-n{margin:8px 0 0;font-size:15px;line-height:1.55}
+.pw-f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:var(--muted)}
+.pw-b{min-height:36px;padding:4px 12px;border-radius:18px;font-size:14px;white-space:nowrap}
+.lx-tr{display:grid;gap:4px;margin:10px 0 4px;font-size:15px}.lx-tr small{color:var(--muted);font-size:13px}
+.lx-en{margin-top:10px}.lx-en summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:40px;display:flex;align-items:center}
 .ebd-apl{padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--ribbon) 8%,transparent)}
 .ebd-det{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--panel)}
 .ebd-det summary{cursor:pointer;font:600 14.5px/1 Inter,sans-serif;padding:12px 0;color:var(--leather)}
@@ -1805,7 +1813,7 @@ let DBX=null,UID=null;
 async function kvGet(k){if(DBX&&UID){try{const s=await DBX.doc('data/users/'+UID+'/'+k).get();if(s.exists)return JSON.parse(JSON.stringify(s.data()))}catch(e){}}try{return JSON.parse(localStorage.getItem('foco-kv-'+k)||'null')}catch(e){return null}}
 async function kvSet(k,o){try{localStorage.setItem('foco-kv-'+k,JSON.stringify(o))}catch(e){}if(DBX&&UID){try{await DBX.doc('data/users/'+UID+'/'+k).set(o)}catch(e){}}}
 
-const XT=()=>FJ['d/extra.json'];fj('d/extra.json').then(()=>{renderOrig();renderPers();if(!$('mapas').hidden)renderGeoList()}).catch(()=>{});
+fj('d/lexpt.json').then(()=>{try{renderOrig()}catch(e){}}).catch(()=>{});const XT=()=>FJ['d/extra.json'];fj('d/extra.json').then(()=>{renderOrig();renderPers();if(!$('mapas').hidden)renderGeoList()}).catch(()=>{});
 /* ---------- Datas ---------- */
 const yr=y=>y<0?(-y)+' a.C.':y+' d.C.';
 function dInfo(b,c){const D=FJ['d/datas.json'];if(!D)return null;const x=D[b];const z=x.s.find(q=>c>=q[0]&&c<=q[1])||x.s[0];return{a:x.a,e:x.e,lab:z[4],y0:z[2],y1:z[3]}}
@@ -1879,12 +1887,12 @@ function renderOrig(){
   const sent=w=>{const lx=d.lx[w[3]]||d.lx[strong(w[3])];return lx&&lx[2]?lx[2]:lx&&/^[A-Z]/.test(lx[1])?lx[1].replace(/_/g,' '):w[2]};
   const il=ws.map((w,i)=>`<button class="il${peq(w[3])?' pq':''}${ORW.i===i?' on':''}" data-orw="${i}" aria-expanded="${ORW.i===i}"><span class="ilo ${he?'heb':'grk'}" lang="${he?'he':'grc'}">${esc(w[0])}</span><span class="ilt" dir="ltr">${esc(w[1])}</span><span class="ilp">${esc(sent(w).split(peq(w[3])?/[;,/]/:/[;,]/)[0])}</span></button>`).join('');
   let det='';
-  if(ORW.i>=0&&ws[ORW.i]){const w=ws[ORW.i],lx=d.lx[w[3]]||d.lx[strong(w[3])],oc=conc&&conc[w[3]],ex=XT()&&(XT().l[w[3]]||XT().l[strong(w[3])]);
+  if(ORW.i>=0&&ws[ORW.i]){const w=ws[ORW.i],lx=d.lx[w[3]]||d.lx[strong(w[3])],oc=conc&&conc[w[3]],ex=(LPT(w[3])||[])[1]||(XT()&&(XT().l[w[3]]||XT().l[strong(w[3])]));
     const refs=oc?oc.slice(1).filter(r=>r!==me).slice(0,6).map(r=>chip(Math.floor(r/1e6),Math.floor(r/1e3)%1e3,r%1e3)).join(''):'';
     det=`<div class="or-det"><div class="or-dh"><span class="wo ${he?'heb':'grk'}" lang="${he?'he':'grc'}">${esc(w[0])}</span><div><i>${esc(w[1])}</i> <span class="s">${esc(strong(w[3]))}</span>${lx?` <span class="${he?'lxh':'lxg'}" lang="${he?'he':'grc'}">${esc(lx[0])}</span>`:''}<div class="wpt">${esc(sent(w))}${lx&&!lx[2]&&/^[A-Z]/.test(lx[1])?' <span class="note">(nome próprio)</span>':''}</div></div></div>
       ${ex?`<p class="wexp">${esc(ex)}</p>`:''}
       ${oc?`<div class="note" style="margin:10px 0 2px">${oc[0]===1?'Aparece só neste versículo.':'Aparece em '+oc[0]+' versículos. Alguns:'}</div>${refs?`<div class="chips" style="margin:4px 0">${refs}</div>`:''}`:''}
-      <div class="or-acts"><button class="pri" data-lxo="${esc(w[3])}">Léxico e todos os versículos</button>${ORW.i>0?`<button data-orw="${ORW.i-1}">‹ Palavra anterior</button>`:''}${ORW.i<ws.length-1?`<button data-orw="${ORW.i+1}">Próxima palavra ›</button>`:''}</div></div>`}
+      <div class="or-acts"><button class="pri" data-lxd data-lxo="${esc(w[3])}">Léxico e todos os versículos</button>${ORW.i>0?`<button data-orw="${ORW.i-1}">‹ Palavra anterior</button>`:''}${ORW.i<ws.length-1?`<button data-orw="${ORW.i+1}">Próxima palavra ›</button>`:''}</div></div>`}
   box.innerHTML=nav+ptH+`<div class="tag">${he?'Hebraico, Texto Massorético (Códice de Leningrado)':'Grego, texto crítico'}${he?' · lê-se da direita para a esquerda':''}</div>
   <div class="or-il" dir="${he?'rtl':'ltr'}">${il}</div>
   <p class="note or-dica">${ORW.i<0?'Toque numa palavra para ver o significado, a explicação e onde mais ela aparece.':'Toque de novo na palavra para fechar.'} As palavras mais claras são artigos, preposições e conjunções.</p>
@@ -2262,7 +2270,7 @@ async function abrirLex(code,ctx){
   Object.assign(LX,{code,ctx:ctx||null,tab:'dic',mais:40});
   const sh=$('wsheet');sh.hidden=false;sh.classList.add('lex');document.body.classList.add('ws-on');
   $('wsBody').innerHTML='<p class="note">Abrindo o dicionário…</p>';
-  try{await Promise.all([fj(lexFile(code)),fj(cfile(code)),fj('d/extra.json').catch(()=>null)])}catch(e){$('wsBody').innerHTML='<p class="note">Não foi possível carregar o dicionário agora.</p>';return}
+  try{await Promise.all([fj(lexFile(code)),fj(cfile(code)),fj('d/extra.json').catch(()=>null),fj('d/lexpt.json').catch(()=>null)])}catch(e){$('wsBody').innerHTML='<p class="note">Não foi possível carregar o dicionário agora.</p>';return}
   renderLex();
 }
 function lxLemma(code){
@@ -2285,15 +2293,22 @@ function renderLex(){
   const sentidos=pt?pt.split(/\s*[;,/]\s*/).filter(Boolean):[];
   const defs=[];
   if(sentidos.length)defs.push(`<li><b>${esc(sentidos.join(', '))}</b>${trad.length?`<ol type="a">${trad.slice(0,4).map(t=>`<li>traduzida como <i>“${esc(t[0])}”</i> <small>(${t[1]}×)</small></li>`).join('')}</ol>`:''}</li>`);
+  else if(LPT(code))defs.push(`<li><b>${esc(LPT(code)[0][0])}</b>${trad.length?`<ol type="a">${trad.slice(0,4).map(t=>`<li>traduzida como <i>“${esc(t[0])}”</i> <small>(${t[1]}×)</small></li>`).join('')}</ol>`:''}</li>`);
   else if(en)defs.push(`<li><b>${esc(en)}</b></li>`);
   if(E[2])defs.push(`<li>Origem: ${esc(E[2]).replace(/([GH]\d+)/g,'<button class="lx-ref" data-lxc="$1">$1</button>')}</li>`);
-  const nota=xt||[
+  const P=LPT(code);
+  const cls=/verb/i.test(E[1]||'')?'É um verbo: expressa ação ou estado.':/subst|noun/i.test(E[1]||'')?'É um substantivo.':/adj/i.test(E[1]||'')?'É um adjetivo.':/nome|proper/i.test(E[1]||'')||/^[A-Z]/.test(en)?'É um nome próprio.':'';
+  const tr0=[...new Set((Array.isArray(E[4])?E[4]:[]).map(t=>(t.match(/\((Qal|Niphal|Piel|Pual|Hiphil|Hophal|Hithpael)\)/)||[])[1]).filter(Boolean))];
+  const nAT=C?C.slice(1).filter(r=>Math.floor(r/1e6)<39).length:0;
+  const nota=P?P[1]:xt?xt:[
     `A palavra Strong ${code} (${lema}) ${pt?`significa “${sentidos.slice(0,3).join(', ')}”`:en?`é registrada no léxico como “${en}”`:'é uma palavra do texto original'}.`,
     n?`${n===1?'Aparece em um único versículo da Bíblia':`Aparece em ${n} versículos da Bíblia`}${top.length&&n>1?`, principalmente em ${top.join(', ')}`:''}.`:'',
     trad.length>1?`Na Bíblia em português é traduzida de ${trad.length} formas; as mais comuns são ${trad.slice(0,3).map(t=>'“'+t[0]+'”').join(', ')}.`:trad.length?`Na Bíblia em português é traduzida como “${trad[0][0]}”.`:'',
+    cls,E[2]&&/primitiv/i.test(E[2])?'É uma raiz primitiva, isto é, não deriva de outra palavra hebraica.':'',
+    tr0.length>1?`Aparece em ${tr0.length} formas verbais (${tr0.join(', ')}), que mudam o sentido: veja a definição abaixo.`:'',
     n&&n<=5?`Por ser uma palavra rara, vale observar com atenção cada lugar em que ela aparece.`:''
   ].filter(Boolean).join(' ');
-  const acad=Array.isArray(E[4])?`<ol class="lx-bdb">${E[4].map(t=>{const m=t.match(/^(\d+[a-z]?\d*[a-z]?\d*)\)\s*(.*)$/);const d=m?m[1]:'';return `<li style="margin-left:${Math.max(0,d.length-1)*14}px"><b>${esc(d)}</b> ${esc(m?m[2]:t)}</li>`}).join('')}</ol>`:(E[4]?`<p>${esc(E[4])}</p>`:'');
+  const acadEn=Array.isArray(E[4])?`<ol class="lx-bdb">${E[4].map(t=>{const m=t.match(/^(\d+[a-z]?\d*[a-z]?\d*)\)\s*(.*)$/);const d=m?m[1]:'';return `<li style="margin-left:${Math.max(0,d.length-1)*14}px"><b>${esc(d)}</b> ${esc(m?m[2]:t)}</li>`}).join('')}</ol>`:(E[4]?`<p>${esc(E[4])}</p>`:'');
   const vers=ctx.ws?`<div class="ws-lista"><div class="ws-k">Outras palavras de ${esc(BOOKS[ctx.b].a+' '+ctx.c+':'+ctx.v)}</div>${ctx.ws.map((x,j)=>{const LL=ctx.lx[x[3]]||[];return `<button class="ws-it${lxBase(x[3])===code?' on':''}" data-wi="${j}"><span class="ws-or" dir="${heb?'rtl':'ltr'}">${esc(x[0].replace(/[,.;:·;׃]+$/,''))}</span><span><b>${esc((LL[2]||x[2]||'').split(',')[0])}</b><small>${esc(x[1])} · ${esc(lxBase(x[3]))}</small></span></button>`}).join('')}</div>`:'';
   $('wsBody').innerHTML=tabs+`<div class="lx-top"><span class="lx-badge">Strong ${esc(code)}</span>
      <div class="lx-lema ${heb?'heb':'grk'}" dir="${heb?'rtl':'ltr'}" lang="${heb?'he':'grc'}">${esc(lema)}</div>
@@ -2303,7 +2318,12 @@ function renderLex(){
    <section class="lx-card"><h4><span>ⓘ</span>Definição léxica</h4><ol class="lx-def">${defs.join('')}</ol>
      ${ctx.eng?`<p class="note" style="margin:8px 0 0">Neste versículo: “${esc(ctx.eng)}” (tradução literal em inglês)</p>`:''}</section>
    <section class="lx-card"><h4><span>✦</span>Notas</h4><p class="lx-nota">${esc(nota)}</p></section>
-   ${acad?`<details class="lx-card lx-acad"><summary><h4><span>📚</span>Definição acadêmica (inglês)</h4></summary>${acad}<p class="note">${heb?'Brown-Driver-Briggs, via Open Scriptures (domínio público)':'Dicionário de James Strong, 1890 (domínio público)'}</p></details>`:''}
+   ${(()=>{const fonte=heb?'Brown-Driver-Briggs, via Open Scriptures (domínio público)':'Dicionário de James Strong, 1890 (domínio público)';
+     const orig=acadEn?`<details class="lx-en"><summary>Ver o texto original do dicionário (inglês)</summary>${acadEn}<p class="note">${fonte}</p></details>`:'';
+     const trs=tr0.length?`<div class="lx-tr"><small>Formas do verbo no hebraico</small>${tr0.map(x=>`<span><b>${x}</b> ${TRONCO[x]}</span>`).join('')}</div>`:'';
+     if(P)return `<section class="lx-card lx-acad"><h4><span>📚</span>Definição acadêmica</h4><ol class="lx-def">${P[0].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${trs}<p class="note">Em português pelo Foco na Palavra, a partir de ${heb?'Brown-Driver-Briggs':'Strong'} (domínio público).</p>${orig}</section>`;
+     if(!acadEn&&!trs)return '';
+     return `<section class="lx-card lx-acad"><h4><span>📚</span>Definição acadêmica</h4>${sentidos.length?`<p>Sentidos principais: <b>${esc(sentidos.join(', '))}</b>.</p>`:''}${trs}<p class="note">A tradução completa deste verbete para o português ainda está sendo preparada.</p>${orig}</section>`})()}
    ${vers}
    <p class="note">Fontes: léxico e concordância do STEPBible.org (CC BY 4.0); pronúncia e definição de Strong (domínio público); traduções contadas pelo próprio app no texto bíblico em português.</p>`;
 }
@@ -2345,6 +2365,8 @@ const LUP={b:0,c:0,v:0,modo:''};
 const scode=s=>{s=String(s||'');const m=s.match(/^([HG])0*(\d+)/);return m?m[1]+m[2]:s};
 const lxOf=(lx,k)=>lx[k]||lx[strong(k)]||null;
 const concOf=(C,k)=>C?(C[k]||C[strong(k)]||null):null;
+function LPT(k){const P=FJ['d/lexpt.json'];return P?(P[k]||P[strong(k)]||P[scode(k)]||null):null}
+const TRONCO={Qal:'forma simples, ativa',Niphal:'passiva ou reflexiva',Piel:'intensiva',Pual:'passiva da intensiva',Hiphil:'causativa (“fazer…”)',Hophal:'passiva da causativa',Hithpael:'reflexiva (“a si mesmo”)'};
 const xtOf=k=>{const X=XT();return X?(X.l[k]||X.l[strong(k)]||X.l[scode(k)]||''):''};
 const limpaOr=s=>String(s||'').replace(/[,.;:·;׃׀]+$/,'');
 function abrirMenuVerso(btn,v){
@@ -2999,7 +3021,7 @@ function ebdTopicosAuto(lb){const R=ebdRefs(lb);if(!R.length)return[];const r=R[
 function ebdLicao(r,k){const L=r.l[k];if(!L)return null;const o=Object.assign({},L);if(!o.tp||!o.tp.length)o.tp=ebdTopicosAuto(o.lb);return o}
 /* tudo que a lição precisa (textos, original, perícopes, concordância) antes de desenhar */
 async function ebdPreparar(r,k){const L=ebdLicao(r,k);const refs=[...ebdRefs(L.lb),...ebdRefs(L.ta),...(L.ls||[]).flatMap(ebdRefs),...L.tp.flatMap(t=>ebdRefs(t.r))];
-  const bs=new Set(refs.map(x=>x.b));await fj('d/ep.json');await Promise.all([...bs].flatMap(b=>[getPT(b),getO(b),fj(b<39?'d/concH.json':'d/concG.json')]));
+  const bs=new Set(refs.map(x=>x.b));await fj('d/ep.json');fj('d/lexpt.json').catch(()=>{});await Promise.all([...bs].flatMap(b=>[getPT(b),getO(b),fj(b<39?'d/concH.json':'d/concG.json')]));
   const L2=ebdLicao(r,k),mais=new Set();ebdSemana(L2).forEach(x=>mais.add(x[0]));L2.tp.forEach(t=>ebdRelac(t.r).forEach(x=>mais.add(x[0])));
   await Promise.all([...mais].filter(b=>!PT(b)).map(b=>getPT(b)))}
 function ebdSemana(L){if(L.ls&&L.ls.filter(Boolean).length){return L.ls.filter(Boolean).flatMap(s=>ebdRefs(s).slice(0,1).map(x=>[x.b,x.c,x.v||1,x.w||0,s]))}
@@ -3074,7 +3096,12 @@ function ebdLicaoTela(box,r){const k=EBQ.l,L=ebdLicao(r,k);if(!L){EBQ.v='rev';re
       const per=[...new Set(R.flatMap(x=>secoes(x.b,x.c).filter(s=>s.f>=(x.v||1)&&s.i<=(x.v?(x.w||x.v):999)).map(s=>s.t)))];
       let best=ini,bs=-1;for(let v=ini;v<=f;v++){const q=(((D&&D.x||[])[r0.c-1]||[])[v-1]||[]).length;if(q>bs){bs=q;best=v}}
       if(t.s&&t.s.length){sub.push(`<blockquote class="ebd-qv">${ebdVers(r0.b,r0.c,best,best)}<cite>${esc(rl(r0.b,r0.c,best))}</cite></blockquote>`);const tn=(String(t.t).match(/^(\d+)\./)||[])[1];t.s.forEach((q,k)=>sub.push(`<h5>${tn?tn+'.'+(k+1):k+1}. ${esc(q[0])}</h5>${ebdParas(q[1])}`))}else sub.push(`<h5>${n++}. O texto</h5><p>${per.length?`Neste trecho (${ebdLink(t.r)}): ${per.map(esc).join('; ')}.`:`Leia ${ebdLink(t.r)}.`}</p><blockquote class="ebd-qv">${ebdVers(r0.b,r0.c,best,best)}<cite>${esc(rl(r0.b,r0.c,best))}</cite></blockquote>`);
-      if(D&&C){const ch=chavesDoTrecho(r0.b,r0.c,ini,f,C,3);if(ch.length)sub.push(`<h5>${t.s&&t.s.length?'':n++ +'. '}Palavras do original</h5><ul class="ebd-pw">${ch.map(o=>{const Lx=lxOf(D.lx,o.w[3])||[],pt=Lx[2]||(Lx[1]||'').replace(/_/g,' ');return `<li><span class="${heb?'heb':'grk'}" dir="${heb?'rtl':'ltr'}">${esc(Lx[0]||limpaOr(o.w[0]))}</span> <i>${esc(o.w[1])}</i> <span class="lp-code">${esc(scode(o.w[3]))}</span> — ${esc(pt)}${o.t<99999?` <span class="note">(${o.t===1?'só aqui na Bíblia':o.t+' versículos na Bíblia'})</span>`:''}</li>`}).join('')}</ul>`)}}
+      if(D&&C){const ch=chavesDoTrecho(r0.b,r0.c,ini,f,C,3);if(ch.length)sub.push(`<h5>${t.s&&t.s.length?'':n++ +'. '}Palavras do original</h5><div class="ebd-pw">${ch.map(o=>{const Lx=lxOf(D.lx,o.w[3])||[],pt=Lx[2]||(Lx[1]||'').replace(/_/g,' '),P=LPT(o.w[3]),fo=limpaOr(o.w[0]),cd=scode(o.w[3]);
+        let nt=P?P[1]:xtOf(o.w[3]);if(nt){const fr=nt.match(/[^.!?]+[.!?]+["”)]?/g)||[nt];nt=fr.slice(0,2).join(' ').trim()}
+        return `<article class="pw"><div class="pw-h"><span class="pw-o ${heb?'heb':'grk'}" dir="${heb?'rtl':'ltr'}" lang="${heb?'he':'grc'}">${esc(fo)}</span><div class="pw-t"><i>${esc(o.w[1])}</i><b>${esc((P?P[0][0]:pt).split(/[;(]/)[0])}</b></div></div>
+        ${Lx[0]&&Lx[0]!==fo?`<div class="pw-l">Forma de dicionário: <span class="${heb?'heb':'grk'}" dir="${heb?'rtl':'ltr'}">${esc(Lx[0])}</span> · ${esc(cd)}</div>`:`<div class="pw-l">${esc(cd)}</div>`}
+        ${nt?`<p class="pw-n">${ebdLink(nt)}</p>`:''}
+        <div class="pw-f"><span>${esc(rl(r0.b,r0.c,o.v))}${o.n>1?` e mais ${o.n-1}× neste trecho`:''}${o.t<99999?` · ${o.t===1?'só aqui na Bíblia':o.t+' versículos na Bíblia'}`:''}</span><button type="button" class="pw-b" data-lxd data-lxo="${esc(o.w[3])}">Léxico ›</button></div></article>`}).join('')}</div>`)}}
     if(t.ob)sub.push(`<h5>${t.s&&t.s.length?'Observação teológica':'Comentário'}</h5>${ebdParas(t.ob)}`);
     if(t.ap)sub.push(`<h5>Aplicação</h5><p class="ebd-apl">${ebdLink(t.ap)}</p>`);
     const rb=R.map(x=>`<div class="ebd-rf"><button type="button" class="ebd-ref" data-pv="${x.b}:${x.c}:${x.v}:${x.w}">${esc(x.txt)}</button><p>${ebdVers(x.b,x.c,x.v,x.w)}</p></div>`).join('');
@@ -4461,7 +4488,7 @@ async function buscarOrig(){
   box.innerHTML=res.slice(0,40).map(([,x])=>{const heb=x[0][0]==='H';return `<button class="bres ores" data-lxo="${x[0]}"><b><span class="${heb?'heb':'grk'}" dir="${heb?'rtl':'ltr'}">${esc(x[1])}</span> <i>${esc(x[2].replace(/\./g,''))}</i> <small>${esc(x[0])}</small></b><span>${esc(x[3])} · ${x[4]} ${x[4]>1?'versículos':'versículo'} · ${heb?'hebraico':'grego'}</span></button>`}).join('');
 }
 $('btnBuscaO').onclick=buscarOrig;$('buscaO').addEventListener('keydown',e=>{if(e.key==='Enter')buscarOrig()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lxo]');if(!b)return;LX.hist=[];abrirLex(b.dataset.lxo,null).then(()=>{LX.tab='con';renderLex()})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lxo]');if(!b)return;LX.hist=[];abrirLex(b.dataset.lxo,null).then(()=>{LX.tab=b.hasAttribute('data-lxd')?'dic':'con';renderLex()})});
 
 $('btnBusca').onclick=buscar;$('busca').addEventListener('keydown',e=>{if(e.key==='Enter')buscar()});
 $('buscaLimpa').onclick=()=>{$('busca').value='';BUSCA={q:'',res:null,n:100};$('buscaSt').textContent='';renderBusca()};
