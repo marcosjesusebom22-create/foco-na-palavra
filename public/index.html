@@ -3,7 +3,7 @@
 <title>Foco na Palavra</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Serif+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Serif+Hebrew:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: devoção e estudo, calmo e caprichado
    IDEA uma Bíblia de estudo encadernada em couro: capa vinho, filetes dourados, fita marcadora
@@ -1379,6 +1379,39 @@ button>svg,summary>svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-lin
 .gn-cam li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
 @media (max-width:520px){.gn-regua{grid-template-columns:repeat(4,1fr)}}
 </style>
+<style id="estiloCata">
+/* ===== Estilo catacumbas: paredes de tufo à luz de lamparina, nichos em arco, reboco de afresco, letras gravadas ===== */
+html[data-estilo=cata]{--cinzel:Cinzel,"Trajan Pro",Georgia,serif;--tex-reboco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .045' numOctaves='4' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.4 0 0 0 0 0.24 0 0 0 -1.2 0.34'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23t)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.1 0 0 0 -1.6 0.5'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23t)'/%3E%3C/svg%3E");--tex-tufo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .055' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.1 0 0 0 0 0.14 0 0 0 -1.3 1.05'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23t)'/%3E%3C/svg%3E");--lamp:#e3bd62}
+html[data-estilo=cata]:not([data-theme=sepia]){--bg:light-dark(#f1e6cf,#1a080c);--panel:light-dark(#faf3e3,#2a1217);--field:light-dark(#fdf8ee,#231015);--ink:light-dark(#2a1a12,#f1e4cf);--muted:light-dark(#6b5442,#cdb79f);--line:light-dark(#dcc9a6,#4d2c2f);--gold:light-dark(#8a6312,#dcb257);--landc:light-dark(#f4ead6,#2a2521)}
+html[data-estilo=cata] body{background-color:var(--bg);background-image:var(--tex-reboco);background-attachment:fixed}
+@media(prefers-color-scheme:dark){html[data-estilo=cata]:not([data-theme=light]):not([data-theme=sepia]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.022 .05' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.08 0 0 0 0 0.11 0 0 0 -1 0.4'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23t)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 0,rgba(227,189,98,.10),transparent 60%)}}
+html[data-estilo=cata][data-theme=dark] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.022 .05' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.08 0 0 0 0 0.11 0 0 0 -1 0.4'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23t)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 0,rgba(227,189,98,.10),transparent 60%)}
+html[data-estilo=cata] header.band{background:radial-gradient(ellipse at 50% 30%,rgba(227,189,98,.26),rgba(227,189,98,.05) 55%,rgba(0,0,0,.32)),var(--tex-tufo),#3a1219;border-bottom:0;box-shadow:inset 0 -2px 0 #9a6f14,inset 0 -6px 0 #3a1219,inset 0 -7px 0 #b8892a}
+html[data-estilo=cata] h1{font-family:var(--cinzel);font-weight:700;letter-spacing:.08em}
+html[data-estilo=cata] h2{font-family:var(--cinzel);font-weight:700;letter-spacing:.05em;font-size:clamp(24px,3.2vw,32px)}
+html[data-estilo=cata] .big b{font-family:var(--cinzel)}
+html[data-estilo=cata] nav:not(.tabbar) a{font-family:var(--cinzel);font-weight:700;letter-spacing:.05em}
+html[data-estilo=cata] .card{border-radius:28px 28px 8px 8px;box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px color-mix(in srgb,var(--gold) 45%,transparent)}
+html[data-estilo=cata] .card>h3:first-child,html[data-estilo=cata] .card>.tag:first-child{letter-spacing:.01em}
+html[data-estilo=cata] .tag,html[data-estilo=cata] .devo .tag{font-family:var(--cinzel);font-weight:700;letter-spacing:.14em}
+html[data-estilo=cata] button.pri,html[data-estilo=cata] .btn.pri{background:#5c1a24;border-color:#5c1a24;color:#f6ead2;box-shadow:inset 0 0 0 1px #9a6f14,inset 0 0 0 3px #5c1a24,inset 0 0 0 4px #b8892a;font-family:var(--cinzel);font-weight:700;letter-spacing:.06em}
+html[data-estilo=cata] .devo{border-radius:26px 26px 8px 8px}
+html[data-estilo=cata] .devo.feat{border-radius:150px 150px 10px 10px;padding-top:44px;text-align:center;align-items:center;background:radial-gradient(ellipse at 50% 20%,rgba(227,189,98,.25),rgba(227,189,98,.04) 60%,rgba(0,0,0,.25)),var(--tex-tufo),#4a121b;box-shadow:inset 0 0 0 5px #4a121b,inset 0 0 0 6px #b8892a,0 16px 34px -14px rgba(30,6,10,.6)}
+html[data-estilo=cata] .devo.feat::before{content:"";width:46px;height:26px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 34' fill='none' stroke='%23e3bd62' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 22c0-5 8-8 20-8h12c6 0 10 3 14 1-2 5-7 9-15 9H16c-6 0-10-1-10-2z'/%3E%3Cpath d='M26 14v-3h8v3'/%3E%3Cpath d='M50 15c2-4 1-8-2-11 0 4-3 5-2 9'/%3E%3Cpath d='M20 25l-3 6h22l-3-6'/%3E%3C/svg%3E")}
+html[data-estilo=cata] .devo.feat .dt{font-family:var(--cinzel);letter-spacing:.04em}
+html[data-estilo=cata] .cap{font-family:var(--cinzel);font-weight:700;font-size:44px;line-height:1;color:#f3d58a;background:#5c1a24;padding:8px 10px 6px;margin:6px 12px 0 0;text-shadow:none;box-shadow:inset 0 0 0 2px #5c1a24,inset 0 0 0 3px #b8892a}
+html[data-estilo=cata] .v.sel{background:radial-gradient(ellipse at 25% 40%,rgba(227,189,98,.55),rgba(227,189,98,.16) 75%);text-decoration:none;border-radius:4px;box-shadow:0 0 0 1px rgba(154,111,20,.45)}
+html[data-estilo=cata] .v sup{font-family:var(--cinzel);font-weight:700}
+@media(max-width:760px){
+ html[data-estilo=cata] .tabbar{background:radial-gradient(ellipse at 50% 0,rgba(227,189,98,.14),transparent 70%),var(--tex-tufo),#2a0d12;border-top:1px solid #9a6f14;box-shadow:0 -10px 24px -12px rgba(30,6,10,.6),inset 0 3px 0 #2a0d12,inset 0 4px 0 rgba(184,137,42,.55)}
+ html[data-estilo=cata] .tabbar::before{display:none}
+ html[data-estilo=cata] .tabbar a,html[data-estilo=cata] .tabbar button{font-family:var(--cinzel);font-weight:700;font-size:12px;letter-spacing:.03em;color:#e6d2bb}
+ html[data-estilo=cata] .tabbar .atv{color:#f3d58a}
+ html[data-estilo=cata] .tabbar .atv svg{filter:drop-shadow(0 0 6px rgba(227,189,98,.55))}
+ html[data-estilo=cata] .mais-box{border-radius:28px 28px 0 0}
+ html[data-estilo=cata] .mais-grid a{border-radius:40px 40px 8px 8px}
+}
+</style>
 
 <header class="band"><div class="wrap">
   <div class="top">
@@ -1621,6 +1654,8 @@ button>svg,summary>svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-lin
         <button data-tema="sepia"><i class="sw sepia"></i>Sépia</button>
         <button data-tema="dark"><i class="sw dark"></i>Escuro</button>
       </div>
+      <label>Estilo visual</label>
+      <div class="seg" id="ajEstilo"><button data-estilo="cata">Catacumbas</button><button data-estilo="classico">Clássico</button></div>
       <label for="ajFz">Tamanho da letra <span class="val" id="ajFzV"></span></label>
       <div class="rng"><span style="font-size:14px">A</span><input type="range" id="ajFz" min="0.85" max="1.5" step="0.05"><span style="font-size:24px">A</span></div>
       <label>Letra do texto bíblico</label>
@@ -3754,7 +3789,7 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-novo]');if
 document.addEventListener('change',e=>{if(e.target.id==='cqFoto'&&e.target.files[0])lerFoto(e.target.files[0]);if(e.target.id==='cqArq'&&e.target.files[0])lerArquivo(e.target.files[0])});
 
 /* ---------- Ajustes ---------- */
-const CFG0={tema:'auto',fz:1,fonte:'serif',lh:1,anim:true,wake:false,hora:'07:00',notif:false};
+const CFG0={tema:'auto',estilo:'cata',fz:1,fonte:'serif',lh:1,anim:true,wake:false,hora:'07:00',notif:false};
 const cfg=()=>(S.cfg=Object.assign({},CFG0,S.cfg||{}));
 const APP_URL='https://foconapalavra.app.br/';
 const appLink=()=>/^https?:/.test(location.href)&&window.top===window&&!/claude/.test(location.host)?location.origin+location.pathname:APP_URL;
@@ -3764,11 +3799,13 @@ function applyCfg(){
   r.style.setProperty('--fz',c.fz);r.style.setProperty('--lhm',c.lh);
   r.style.setProperty('--bibf',c.fonte==='sans'?'Inter,system-ui,sans-serif':'Literata,Georgia,serif');
   r.classList.toggle('noanim',!c.anim);
+  r.dataset.estilo=c.estilo==='classico'?'classico':'cata';try{renderTabbar()}catch(e){}
   const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c.tema==='dark'?'#141012':'#5c1a24';
 }
 function renderAjustes(){
   const c=cfg();
   document.querySelectorAll('#ajTema [data-tema]').forEach(b=>b.classList.toggle('on',b.dataset.tema===c.tema));
+  document.querySelectorAll('#ajEstilo [data-estilo]').forEach(b=>b.classList.toggle('on',b.dataset.estilo===(c.estilo||'cata')));
   document.querySelectorAll('#ajFonte [data-fonte]').forEach(b=>b.classList.toggle('on',b.dataset.fonte===c.fonte));
   document.querySelectorAll('#ajLh [data-lh]').forEach(b=>b.classList.toggle('on',+b.dataset.lh===+c.lh));
   $('ajFz').value=c.fz;$('ajFzV').textContent=Math.round(c.fz*100)+'%';
@@ -3778,6 +3815,7 @@ function renderAjustes(){
 }
 const setCfg=(k,v)=>{cfg()[k]=v;applyCfg();save();renderAjustes()};
 $('ajTema').addEventListener('click',e=>{const b=e.target.closest('[data-tema]');if(b)setCfg('tema',b.dataset.tema)});
+$('ajEstilo').addEventListener('click',e=>{const b=e.target.closest('[data-estilo]');if(b)setCfg('estilo',b.dataset.estilo)});
 $('ajFonte').addEventListener('click',e=>{const b=e.target.closest('[data-fonte]');if(b)setCfg('fonte',b.dataset.fonte)});
 $('ajLh').addEventListener('click',e=>{const b=e.target.closest('[data-lh]');if(b)setCfg('lh',+b.dataset.lh)});
 $('ajFz').addEventListener('input',()=>{cfg().fz=+$('ajFz').value;$('ajFzV').textContent=Math.round(cfg().fz*100)+'%';applyCfg()});
@@ -5122,7 +5160,8 @@ if(!TAB_MAIN.length)TAB_MAIN=TAB_PAD.slice();
 function salvarTabbar(){try{localStorage.setItem('fnp-tabbar',JSON.stringify(TAB_MAIN))}catch(e){}}
 const TAB_CURTO={personagens:'Pessoas',genealogia:'Pessoas',arqueologia:'Achados',medidas:'Medidas',missoes:'Missões',tempo:'Linha',ebd:'EBD',mensagem:'Mensagem',familia:'Família',acervo:'Acervo'};
 const TAB_NOME=t=>{const a=document.querySelector(`nav:not(.tabbar) a[data-t="${t}"]`);return a?a.textContent.trim():t};
-const icoT=t=>`<svg viewBox="0 0 24 24" aria-hidden="true">${NIC[t]||''}</svg>`;
+const NIC_CATA={hoje:'<path d="M2.5 15c0-3 4.5-5 10.5-5h3.5c2.5 0 4.5 1 6.5 0-1 3-3.5 5-8 5H7c-3 0-4.5 0-4.5 0z"/><path d="M12 10V8.5h3V10"/><path d="M20.5 9.5c1-2.5.4-4.6-.9-6.2 0 2.2-1.7 2.6-1.1 5"/><path d="M8.5 16.5l-1.5 3.5h11l-1.5-3.5"/>',mensagem:'<path d="M2 12c4-1 6-4 8-7 1 3 3 5 6 5l5-2.5-2.5 4.5c0 5-5 8.5-10 8.5-3 0-5-1-6-3l4-1c-2-1-4.5-2.5-4.5-4.5z"/><circle cx="17.5" cy="9" r=".6"/>',ebd:'<circle cx="12" cy="4" r="2.2"/><path d="M12 6.2V21M7 9.5h10"/><path d="M3.5 14.5c1 4.2 4.3 6.5 8.5 6.5s7.5-2.3 8.5-6.5"/><path d="M3.5 14.5l-1 2M20.5 14.5l1 2"/>'};
+const icoT=t=>`<svg viewBox="0 0 24 24" aria-hidden="true">${(document.documentElement.dataset.estilo==='cata'&&NIC_CATA[t])||NIC[t]||''}</svg>`;
 function renderTabbar(t){t=t||TAB_CUR;TAB_CUR=t;const bar=$('tabbar');if(!bar)return;const fora=!TAB_MAIN.includes(t);bar.style.gridTemplateColumns=`repeat(${TAB_MAIN.length+1},1fr)`;
   bar.innerHTML=TAB_MAIN.map(x=>`<a href="#${x}" data-tb="${x}" class="${x===t?'atv':''}"${x===t?' aria-current="page"':''}>${icoT(x)}<span>${esc(TAB_CURTO[x]||TAB_NOME(x))}</span></a>`).join('')+`<button data-tb="mais" class="${fora?'atv':''}" aria-haspopup="dialog">${fora?icoT(t):icoT('mais')}<span>${fora?esc(TAB_CURTO[t]||TAB_NOME(t)):'Mais'}</span></button>`;
   $('maisHd').innerHTML=TAB_EDIT?`<b>Escolha até 4 atalhos</b><span class="mais-n">${TAB_MAIN.length} de 4 na barra</span>`:`<b>Todas as seções</b>`;
