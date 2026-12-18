@@ -1382,7 +1382,9 @@ button>svg,summary>svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-lin
 </style>
 <style id="m2css">
 .m2-bar{display:flex;align-items:center;gap:8px;margin:0 0 14px;padding:8px 0;background:var(--bg);position:sticky;top:0;z-index:6}
-.m2-bar svg,.m2-f svg,.m2-lb svg,.m2-ev svg,.m2-tools svg,.m2-bh svg,.m2-tph svg,.m2-tb label svg,.m2-up svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.m2-bib svg,#btnPdfImp svg,.m2-bar svg,.m2-f svg,.m2-lb svg,.m2-ev svg,.m2-tools svg,.m2-bh svg,.m2-tph svg,.m2-tb label svg,.m2-up svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(max-width:600px){.esb-side-h{flex-wrap:wrap;gap:8px}.esb-side-h>b{flex-basis:100%}.esb-side-h button{white-space:nowrap}}
+#btnPdfImp{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}#btnPdfImp svg{width:17px;height:17px}
 .m2-volta{width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:23px;background:transparent;border:0}
 .m2-esp{flex:1}
 .m2-preg{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:14px;border:0;background:#e3bd62;color:#2a0d12;font-weight:700;font-size:17px;box-shadow:0 6px 16px -8px rgba(154,111,20,.8)}
@@ -1703,7 +1705,7 @@ html[data-estilo=cata] .v sup{font-family:var(--cinzel);font-weight:700}
   <h2>Montar mensagem</h2>
   <p class="lead">Monte pregações passo a passo e pregue no púlpito ou no telão.</p>
   <div class="esb-wrap">
-    <aside class="esb-side"><div class="esb-side-h"><b>Meus esboços</b><button class="sm" id="btnAud" title="Gravar ou abrir um áudio e marcar o esboço"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Do áudio</button><button class="pri sm" id="btnNovo">+ Novo</button></div><div class="esb-list" id="esbLista"></div></aside>
+    <aside class="esb-side"><div class="esb-side-h"><b>Meus esboços</b><button class="sm" id="btnAud" title="Gravar ou abrir um áudio e marcar o esboço"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Do áudio</button><button class="sm" id="btnPdfImp" title="Importar um esboço pronto de PDF, DOCX ou TXT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 13.5 12 11l2.5 2.5"/></svg> PDF</button><button class="pri sm" id="btnNovo">+ Novo</button></div><div class="esb-list" id="esbLista"></div></aside>
     <div class="card esb-ed" id="esbEditor"></div>
   </div>
 </div></section>
@@ -3760,7 +3762,7 @@ function renderEsbEditor(s){
   topicosDe(s);MSG.ab=MSG.ab||{};const ed=$('esbEditor'),T=s.topicos;
   if(T.length===1&&!T[0].t&&!T[0].b.length)MSG.ab[s.id+':0']=true;
   ed.innerHTML=`<div class="m2-bar"><button type="button" class="m2-volta" id="m2Volta" aria-label="Voltar para meus esboços">${m2i('volta')}</button><span class="m2-esp"></span><button class="m2-preg" id="btnPregar">${m2i('mic')} Pregar</button><button class="m2-salv" id="m2Salvar" aria-label="Salvar">${m2i('salvar')} <span>Salvar</span></button>
-   <details class="esb-mais"${delArm?' open':''}><summary aria-label="Mais opções">⋯</summary><div class="esb-menu"><button id="btnTelao">${ic('telao')} Telão</button><button id="btnCop">Copiar</button><button id="btnShare">Compartilhar</button><button class="pdfb" data-pdf="mensagem">PDF</button><button id="btnDup">Duplicar</button><button id="btnDel" class="esb-del${delArm?' arm':''}">${delArm?'Toque de novo para excluir':'Excluir esboço'}</button></div></details></div>
+   <details class="esb-mais"${delArm?' open':''}><summary aria-label="Mais opções">⋯</summary><div class="esb-menu"><button id="btnTelao">${ic('telao')} Telão</button><button id="btnCop">Copiar</button><button id="btnShare">Compartilhar</button><button class="pdfb" data-pdf="mensagem">PDF</button><button id="btnDup">Duplicar</button><button data-imppdf="1">Importar de PDF ou documento</button><button id="btnDel" class="esb-del${delArm?' arm':''}">${delArm?'Toque de novo para excluir':'Excluir esboço'}</button></div></details></div>
   <div class="status" id="esbStatus"></div>
   <div class="m2-f m2-tit">${m2i('tag')}<input type="text" id="f_titulo" data-f="titulo" value="${esc(s.titulo||'')}" placeholder="Título da mensagem" aria-label="Título da mensagem"></div>
   <select class="m2-f" id="f_tipo" data-f="tipo" aria-label="Tipo de mensagem">${TIPOS.map(t=>`<option${t===s.tipo?' selected':''}>${t}</option>`).join('')}</select>
@@ -3830,6 +3832,8 @@ function esbTexto(s){if(Array.isArray(s.topicos)){const L=[s.titulo,s.texto&&'Te
   return[s.titulo,s.texto&&'Texto base: '+s.texto,[s.tipo,s.ocasiao,s.data&&s.data.split('-').reverse().join('/')].filter(Boolean).join(' · '),s.prop&&'Ideia central: '+s.prop,'','INTRODUÇÃO',s.intro,'',...s.pontos.flatMap((p,i)=>[(i+1)+'. '+p.t,p.v&&'Versículos: '+p.v,p.x,p.il&&'Ilustração: '+p.il,'']),'APLICAÇÃO',s.aplic,'','CONCLUSÃO E APELO',s.concl,'','— Foco na Palavra · foconapalavra.app.br'].filter(x=>x!==undefined&&x!==false&&x!==null).join('\n').replace(/\n{3,}/g,'\n\n')}
 $('esbLista').addEventListener('click',e=>{const t=e.target.closest('[data-esb]');if(!t)return;S.esb=t.dataset.esb;MSG.novo=false;undo=null;delArm=false;save();renderMensagem();if(innerWidth<900)$('esbEditor').scrollIntoView({behavior:'smooth',block:'start'})});
 $('esbLista').addEventListener('input',e=>{if(e.target.id!=='esbBusca')return;MSG.q=e.target.value;const pos=e.target.selectionStart;renderEsbLista();const i=$('esbBusca');if(i){i.focus();i.setSelectionRange(pos,pos)}});
+$('btnPdfImp').onclick=()=>{MSG.novo=true;MSG.vista='menu';renderMensagem();$('cqArq').click()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-imppdf]')){MSG.novo=true;MSG.vista='menu';renderMensagem();$('cqArq').click()}});
 $('btnNovo').onclick=()=>{MSG.novo=true;MSG.vista='menu';renderMensagem();$('esbEditor').scrollIntoView({behavior:'smooth',block:'start'})};
 document.addEventListener('click',e=>{const n=e.target.closest('[data-novo]');if(!n)return;const k=n.dataset.novo;
   if(k==='abrir'){MSG.novo=true;MSG.vista='menu';renderMensagem();return}if(k==='cancelar'){MSG.novo=false;renderMensagem();return}
@@ -3940,6 +3944,33 @@ async function lerArquivo(f){
     revisar(txt,'Texto extraído de “'+f.name+'”.');
   }catch(e){falhaImp('Não foi possível ler este arquivo. Verifique a internet ou tente salvar como PDF, DOCX ou TXT.')}
 }
+/* converte o texto de um PDF/documento em tópicos com ferramentas */
+function refNorm(l){const t=l.trim().replace(/^[(\[]|[)\].;,]$/g,'').trim();const m=t.match(/^((?:[1-3]\s?)?[A-Za-zÀ-ú]+\.?)\s+(\d+)\s*[:.,]\s*(\d+(?:\s*[-–]\s*\d+)?)\s*$/);if(!m)return '';
+  const nz=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,''),nm2=nz(m[1]),i=BOOKS.findIndex(B=>nz(B.a)===nm2||nz(B.n)===nm2||nz(B.n).startsWith(nm2)&&nm2.replace(/\d/g,'').length>=3);
+  return i<0?'':BOOKS[i].a+' '+m[2]+':'+m[3].replace(/\s/g,'').replace('–','-')}
+function textoParaTopicos(txt){
+  const P=txt.replace(/\r/g,'').split(/\n/).map(x=>x.replace(/\s+/g,' ').trim());const T=[];let tp=null,ult=null,base=textoParaEsboco(txt),pulouTit=false;
+  const novo=t=>{tp={t:t||'',b:[]};T.push(tp);ult=null};const bl=b=>{if(!tp)novo('Introdução');tp.b.push(b);ult=b;return b};
+  for(let k=0;k<P.length;k++){const l=P[k];if(!l){ult=ult&&ult.k==='texto'?Object.assign(ult,{fim:true}):ult;continue}
+    if(!pulouTit&&base.titulo&&l===base.titulo){pulouTit=true;continue}
+    const low=wnorm(l.split(':')[0]),resto=l.includes(':')?l.slice(l.indexOf(':')+1).trim():'';
+    if(/^(textobase|texto|leitura|referencia|tema|titulo|ideiacentral|ideia|proposicao|proposito)$/.test(low.replace(/-/g,''))&&!tp)continue;
+    const num=l.match(/^(?:(?:ponto|parte|t[oó]pico)\s*)?((\d{1,2})|([IVX]{1,4}))[\.\)\-–:º°]\s*(.{2,90})$/i);
+    if(/^(introdu|aplica|conclus|apelo|encerramento)/.test(low)&&l.length<60){novo(l.split(':')[0].replace(/\s+/g,' ').replace(/^./,c=>c.toUpperCase()));if(resto)bl({k:'texto',x:resto});continue}
+    if(num&&!/^\d{1,2}[.:]\d/.test(l)){novo(num[4].replace(/[:.]$/,'').trim());continue}
+    if(l.length<55&&/:$/.test(l)&&!/^(obs|observa|ilustra)/.test(low)){novo(l.slice(0,-1));continue}
+    if(l.length<50&&l===l.toUpperCase()&&/[A-ZÀ-Ú]{3}/.test(l)&&!refNorm(l)){novo(l.charAt(0)+l.slice(1).toLowerCase());continue}
+    const r=refNorm(l)||(l.length<40&&parseRefs(l).length?l.replace(/[()]/g,'').trim():'');
+    if(r){bl({k:'biblia',r});continue}
+    const li=l.match(/^(?:[-•*–·▪●]|[a-z]\))\s*(.+)$/);
+    if(li){if(ult&&ult.k==='lista')ult.i.push(li[1]);else bl({k:'lista',i:[li[1]]});continue}
+    if(/^(obs|observa)/.test(low)){bl({k:'obs',x:resto||l});continue}
+    const ci=l.match(/^["“'‘](.+?)["”'’]\s*(?:[-–—]\s*(.+))?$/);
+    if(ci&&l.length>12){bl({k:'cit',x:ci[1],a:ci[2]||''});continue}
+    if(/^(ilustra|exemplo)/.test(low)){bl({k:'texto',x:'Ilustração: '+(resto||l)});continue}
+    if(ult&&ult.k==='texto'&&!ult.fim)ult.x+=(/[-‐]$/.test(ult.x)?'':' ')+l;else bl({k:'texto',x:l})}
+  T.forEach(t=>t.b.forEach(b=>delete b.fim));
+  return T.length?T:[{t:'',b:[]}]}
 function textoParaEsboco(txt){
   const L=txt.split('\n').map(x=>x.trim());const s={tipo:'Expositivo',titulo:'',texto:'',prop:'',intro:'',pontos:[],aplic:'',concl:''};let sec='intro',cur=null,achouTit=false;
   const add=(k,t)=>{s[k]=(s[k]?s[k]+'\n':'')+t};
@@ -3967,7 +3998,7 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-novo]');if
   else if(k==='ascap'){const x=$('cqIn');if(x)x.value=BOOKS[S.cur.b].a+' '+S.cur.c}
   else if(k==='foto'){$('cqFoto').click()}
   else if(k==='arquivo'){$('cqArq').click()}
-  else if(k==='importar'){const t=$('cqTexto').value;const s=textoParaEsboco(t);esbNovo(s);const st=$('esbStatus');if(st)st.textContent='Esboço importado. Confira se cada parte ficou no lugar certo.'}
+  else if(k==='importar'){const t=$('cqTexto').value;const s=textoParaEsboco(t);s.topicos=textoParaTopicos(t);sincEsb(s);esbNovo(s);const st=$('esbStatus');if(st)st.textContent='Esboço importado. Confira se cada parte ficou no lugar certo.'}
   else if(k==='ia'){esbNovo({});setTimeout(()=>{const t=$('f_texto');if(t){t.focus()}const st=$('esbStatus');if(st)st.textContent='Escreva o texto base ou o título e toque em “✨ Sugerir com Claude”.'},60)}
 });
 document.addEventListener('change',e=>{if(e.target.id==='cqFoto'&&e.target.files[0])lerFoto(e.target.files[0]);if(e.target.id==='cqArq'&&e.target.files[0])lerArquivo(e.target.files[0])});
