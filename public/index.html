@@ -767,9 +767,14 @@ button.danger.arm{background:var(--ribbon);color:#fff}
 .le h3{margin:0}
 .le .le-k{font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .le .le-t{font:italic 600 19px/1.45 Literata,serif;margin:10px 0 16px;color:var(--ink)}
-.le-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 -4px 16px;padding:0 4px;scrollbar-width:none}
-.le-tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;min-height:40px;padding:8px 12px;font-size:14px;color:var(--muted);flex:0 0 auto}
-.le-tabs button.on{color:var(--ink);border-color:var(--ribbon)}
+.le-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line)}
+.le-tabs button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 14px 7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel,#fff);font:600 14px/1.1 Inter,system-ui,sans-serif;color:var(--muted);flex:0 0 auto;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.le-tabs button svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+@media(hover:hover){.le-tabs button:hover{color:var(--ink);border-color:color-mix(in srgb,var(--gold,#c9a14a) 60%,var(--line))}}
+.le-tabs button.on{background:var(--wine,#6b1f2a);border-color:var(--gold,#c9a14a);color:#f7ecd3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 4px 12px -6px rgba(60,15,20,.6)}
+.le-tabs button.on svg{opacity:1;stroke:#e9c97a}
+.le-tabs button:focus-visible{outline:2px solid var(--gold,#c9a14a);outline-offset:2px}
+.ebd-top .le-tabs{padding:0;border:0}
 .le-pane{animation:fade .35s ease both}
 .le-p{margin:0 0 12px}
 .kvs{margin:16px 0 0;padding:16px 18px;border-radius:12px;background:linear-gradient(160deg,#6e2230,#4a121b);color:#f6e7d4;font:italic calc(17px*var(--fz))/1.55 Literata,serif}
@@ -4235,7 +4240,7 @@ function renderLE(){
   const box=$('leBox'),L=FJ['d/le.json'],b=S.cur.b;
   if(!L){box.innerHTML='<p class="note" style="margin:0">Carregando o estudo do livro…</p>';fj('d/le.json').then(renderLE).catch(()=>{box.hidden=true});return}
   const e=L[b],di=(FJ['d/datas.json']||[])[b],B=BOOKS[b],k=e.k;
-  const tabs=[['cap','Capítulo '+S.cur.c],['mm','Mapa mental'],['r','Visão geral do livro'],['e','Esboço'],['m','Temas'],['c','Cristo no livro'],['a','Aplicação']];
+  const tabs=[['cap','Capítulo '+S.cur.c],['mm','Mapa mental'],['r','Visão geral'],['e','Esboço'],['m','Temas'],['c','Cristo no livro'],['a','Aplicação']];
   let pane='';
   if(leTab==='cap')pane='<div id="expBox" class="ex"></div>';
   if(leTab==='r')pane=`<p class="le-p">${esc(e.x)}</p><p class="le-p"><b>Propósito:</b> ${esc(e.p)}</p>${di?`<p class="note" style="margin:0">Autor: ${esc(di.a)} · Escrito: ${esc(di.e)}</p>`:''}<div class="kvs">“${esc(k[3])}”<cite>Versículo-chave: ${esc(B.n+' '+k[0]+':'+k[1]+(k[2]>k[1]?'-'+k[2]:''))}</cite></div>`;
@@ -4245,10 +4250,12 @@ function renderLE(){
   if(leTab==='mm')pane=`<div class="mm-box"><canvas id="mmCv" class="mm-cv" width="1080" height="1350" role="img" aria-label="Mapa mental de ${esc(B.n)}"></canvas><div class="ctl mm-ctl"><button id="mmZoom">Ampliar</button><button id="mmShare" class="pri">Compartilhar</button><button id="mmSave">Salvar imagem</button></div><p class="note">Um resumo do livro em uma imagem: autor, data, tema, versículo-chave, esboço e Cristo no livro. Toque na imagem para ampliar.</p></div>`;
   if(leTab==='a')pane=`<ul class="apl">${e.a.map(t=>`<li class="le-p">${esc(t)}</li>`).join('')}</ul>`;
   box.innerHTML=`<div class="le-k">Estudo expositivo</div><h3>${esc(leTab==='cap'?B.n+' '+S.cur.c:B.n)}</h3><div class="le-t">${esc(e.t)}</div>
-  <div class="le-tabs" role="tablist">${tabs.map(([id,n])=>`<button role="tab" data-let="${id}" class="${leTab===id?'on':''}" aria-selected="${leTab===id}">${n}</button>`).join('')}</div><div class="le-pane">${pane}</div>`;
+  <div class="le-tabs" role="tablist" aria-label="Partes do estudo">${tabs.map(([id,n])=>`<button role="tab" data-let="${id}" class="${leTab===id?'on':''}" aria-selected="${leTab===id}">${LTI(id)}${n}</button>`).join('')}</div><div class="le-pane">${pane}</div>`;
   if(leTab==='cap')try{renderExpo()}catch(err){console.error(err)}
   if(leTab==='mm'){mmDesenhar($('mmCv'),b);$('mmCv').onclick=$('mmZoom').onclick=()=>mmAmpliar($('mmCv'),B.n);$('mmShare').onclick=()=>mmEnviar($('mmCv'),B.n,true);$('mmSave').onclick=()=>mmEnviar($('mmCv'),B.n,false)}
 }
+const LTP={cap:'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z',mm:'M12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM5 5.5a1.5 1.5 0 1 1 0 .01M19 5.5a1.5 1.5 0 1 1 0 .01M5 18.5a1.5 1.5 0 1 1 0 .01M19 18.5a1.5 1.5 0 1 1 0 .01M6.3 6.6 10 10.2M17.7 6.6 14 10.2M6.3 17.4 10 13.8M17.7 17.4 14 13.8',r:'M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',e:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',m:'M12 3l2.5 5.5 6 .6-4.5 4 1.3 5.9L12 16l-5.3 3 1.3-5.9-4.5-4 6-.6z',c:'M12 3v18M7 8h10',a:'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',er:'M9 6h11M9 12h11M9 18h11M4 5l1 1 2-2M4 11l1 1 2-2M4 17l1 1 2-2',ep:'M4 5h16v11H9l-5 4zM12 8.5c1.4 0 2 .8 2 1.6 0 1.3-2 1.3-2 2.6M12 14.5h.01',eq:'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM8 12l3 3 5-6'};
+function LTI(k){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${LTP[k]||''}"/></svg>`}
 /* ---------- Mapa mental de cada livro ---------- */
 const MMG={lei:'Pentateuco',hist:'Livros históricos',poe:'Livros poéticos',pma:'Profetas maiores',pme:'Profetas menores',prof:'Profetas',ev:'Evangelhos',at:'Atos',atos:'Atos',ep:'Epístolas',epp:'Epístolas de Paulo',epg:'Epístolas gerais',pau:'Cartas de Paulo',ger:'Cartas gerais',apo:'Profecia'};
 function mmTexto(ctx,t,x,y,w,fs,lh,maxL,font,cor,al){ctx.font=font(fs);let L=arteQuebra(ctx,String(t||''),w);if(L.length>maxL){L=L.slice(0,maxL);let u=L[maxL-1];while(u&&ctx.measureText(u+'…').width>w)u=u.replace(/\s*\S+$/,'');L[maxL-1]=u.replace(/[,;:.]$/,'')+'…'}
@@ -4988,7 +4995,7 @@ function renderEBD(){
     pane=Q.length?Q.map((q,i)=>{const a=EBD.ans[i];return `<div class="qz${a!=null?' done':''}" style="--i:${i}"><div class="qz-p">${i+1}. ${esc(q.p)}</div>${q.q?`<div class="qz-q">${esc(q.q)}</div>`:''}<div class="qz-op">${q.op.map(o=>`<button data-qz="${i}" data-op="${esc(o)}" class="${a!=null?(o===q.ok?'ok':o===a?'err':''):''}"${a!=null?' disabled':''}>${esc(o)}</button>`).join('')}</div>${a!=null?`<div class="qz-f">${a===q.ok?(EBD.kids?'🎉 Muito bem!':'✓ Certo!'):(EBD.kids?'Quase! A resposta é: ':'A resposta certa é: ')+(a===q.ok?'':esc(q.ok))}</div>`:''}</div>`}).join('')+
       (feitas===Q.length?`<div class="qz-res">${EBD.kids?(certas===Q.length?'⭐⭐⭐ ':certas?'⭐ ':'')+'':''}Você acertou <b>${certas} de ${Q.length}</b>${certas===Q.length?'. Parabéns!':'.'}</div>`:'')+`<button class="sm" id="qzNovo">Gerar outro quiz</button>`:'<p class="note">Não há texto suficiente neste capítulo para montar um quiz.</p>'}
   box.innerHTML=`<div class="le-k">Para EBD, células e família</div><h3 style="margin:0 0 10px">${esc(nm(b,c))}</h3>
-  <div class="ebd-top"><div class="le-tabs" style="margin:0;border:0"><button data-et="r" class="${EBD.tab==='r'?'on':''}">Roteiro da aula</button><button data-et="p" class="${EBD.tab==='p'?'on':''}">Perguntas para discussão</button><button data-et="q" class="${EBD.tab==='q'?'on':''}">Quiz</button></div>
+  <div class="ebd-top"><div class="le-tabs" style="margin:0;border:0"><button data-et="r" class="${EBD.tab==='r'?'on':''}">${LTI('er')}Roteiro da aula</button><button data-et="p" class="${EBD.tab==='p'?'on':''}">${LTI('ep')}Perguntas</button><button data-et="q" class="${EBD.tab==='q'?'on':''}">${LTI('eq')}Quiz</button></div>
   <label class="tg sm2"><input type="checkbox" id="ebdKids"${EBD.kids?' checked':''}><span>Modo criança</span></label></div>
   <div class="le-pane${EBD.kids?' kids':''}">${pane}</div>
   <div class="ctl" style="margin:14px 0 0"><button class="pdfb" data-pdf="ebd">${PDFIC}Folha da aula em PDF</button></div>`;
