@@ -1397,6 +1397,16 @@ button>svg,summary>svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-lin
 .gn-cam li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
 @media (max-width:520px){.gn-regua{grid-template-columns:repeat(4,1fr)}}
 </style>
+<style id="voltarCss">
+/* topo seguro no iPhone (ilha dinâmica / notch) em todas as telas cheias */
+.lp-hd{padding-top:calc(12px + env(safe-area-inset-top,0px))!important;position:sticky;top:0;z-index:6;background:var(--bg)}
+.ws-hd{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+@media(min-width:700px){.ws-hd{padding-top:14px}}
+.m2-bar{top:env(safe-area-inset-top,0px)}
+.ot-x,.lp-hd button,.ws-hd button,#telX,.dlg-x{min-width:44px;min-height:44px}
+.dlg{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px)}
+.tel-ui{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+</style>
 <style id="m2css">
 .m2-bar{display:flex;align-items:center;gap:8px;margin:0 0 14px;padding:8px 0;background:var(--bg);position:sticky;top:0;z-index:6}
 .m2-bib svg,#btnPdfImp svg,.m2-bar svg,.m2-f svg,.m2-lb svg,.m2-ev svg,.m2-tools svg,.m2-bh svg,.m2-tph svg,.m2-tb label svg,.m2-up svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -5485,6 +5495,30 @@ applyCfg();if(cfg().wake)wake(true);renderAll();show(location.hash.slice(1));sav
   }catch(e){}
 })();
 }
+
+/* ---------- Voltar: gesto do iPhone, botão voltar do Android e tecla Esc fecham a tela aberta ---------- */
+(()=>{const SEL='#arte,.lupa,#wsheet,#pulpito,#telao,#maisSheet,#m2Full,.ot,#dlg';
+  const FECHA={arte:'#arX',pulpito:'#pulX',telao:'#telX',wsheet:'#wsX',m2Full:'#m2FullOk'};
+  const aberto=el=>el.tagName==='DIALOG'?el.open:!el.hidden;
+  let pilha=[],voltando=false;
+  function fechar(el){if(!el||!aberto(el))return;if(el.tagName==='DIALOG'){closeDlg();return}
+    if(el.id==='maisSheet'){el.hidden=true;return}
+    const b=(FECHA[el.id]&&el.querySelector(FECHA[el.id]))||el.querySelector('.lp-hd>button:first-child,.ot-x,[aria-label="Fechar"],[aria-label="Voltar"]');
+    if(b)b.click();else el.hidden=true}
+  function sinc(){const vis=[...document.querySelectorAll(SEL)].filter(aberto);
+    vis.forEach(el=>{if(!pilha.includes(el)){pilha.push(el);try{history.pushState({fnpOv:pilha.length},'')}catch(e){}}});
+    const sairam=pilha.filter(el=>!vis.includes(el));
+    if(sairam.length){pilha=pilha.filter(el=>vis.includes(el));if(!voltando){sairam.forEach(()=>{if(history.state&&history.state.fnpOv){voltando=true;history.back()}})}}}
+  addEventListener('popstate',()=>{if(voltando){voltando=false;return}const el=pilha[pilha.length-1];if(el){pilha.pop();fechar(el)}});
+  const mo=new MutationObserver(()=>setTimeout(sinc,0));
+  const ligar=()=>document.querySelectorAll(SEL).forEach(el=>{if(!el.__ov){el.__ov=1;mo.observe(el,{attributes:true,attributeFilter:['hidden','open']})}});
+  ligar();new MutationObserver(ligar).observe(document.body,{childList:true});
+  addEventListener('keydown',e=>{if(e.key!=='Escape'||PUL)return;const el=pilha[pilha.length-1];if(el&&el.tagName!=='DIALOG'){e.preventDefault();fechar(el)}});
+  // deslizar da borda esquerda para a direita fecha a tela cheia (como no iPhone)
+  let x0=null,y0=null,alvo=null;
+  addEventListener('touchstart',e=>{const t=e.touches[0];if(t.clientX>28){x0=null;return}alvo=pilha[pilha.length-1];if(!alvo||alvo.id==='telao'){x0=null;return}x0=t.clientX;y0=t.clientY},{passive:true});
+  addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0];if(t.clientX-x0>80&&Math.abs(t.clientY-y0)<60&&alvo===pilha[pilha.length-1])fechar(alvo);x0=null},{passive:true});
+})();
 </script>
 <div class="arte" id="arte" hidden><div class="ar-box" role="dialog" aria-label="Versículo em imagem"><div class="lp-hd"><button id="arX" aria-label="Voltar">←</button><div><b>Versículo em imagem</b><small>Pré-visualização</small></div><span></span></div><div class="ar-body"><div class="ar-prev"><canvas id="arCv" width="1080" height="1920" aria-label="Pré-visualização da arte"></canvas></div><div class="ar-side"><div id="arCtl"></div><div class="ar-g"><small>Legenda (vai junto com a imagem)</small><textarea id="arLeg" rows="5"></textarea></div><div class="ar-act"><button class="pri" id="arShare">⤴ Compartilhar</button><button id="arSave">Salvar imagem</button><button id="arCopy">Copiar legenda</button></div><p class="status" id="arSt" aria-live="polite"></p></div></div></div></div>
 <div class="lupa" id="lupa" hidden><div class="lp-box" role="dialog" aria-label="Estudo do versículo"><div class="lp-hd"><button id="lpX" aria-label="Voltar">←</button><div><b id="lpTit"></b><small id="lpSub"></small></div><span></span></div><div class="lp-body" id="lpBody"></div></div></div>
