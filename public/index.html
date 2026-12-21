@@ -77,6 +77,7 @@ label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 .v sup{font:700 12px Inter,sans-serif;color:var(--gold);margin-right:3px}
 .v:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
 .v.sel{background:color-mix(in srgb,var(--gold) 28%,transparent)}
+.vb-dica{display:block;font-size:13px;opacity:.75;margin-top:2px}
 .note{font-size:13px;color:var(--muted);margin:10px 0}
 .orig{position:sticky;top:64px}
 .heb{font:400 30px/1.6 "Noto Serif Hebrew",serif;direction:rtl;text-align:right}
@@ -1799,7 +1800,7 @@ html[data-estilo=cata] .v sup{font-family:var(--cinzel);font-weight:700}
 </div></section>
 </main>
 <div class="vbar" id="vbar" hidden><div class="vbar-in">
-  <div class="vb-top"><div><div class="vb-ref" id="vbRef"></div><small class="vb-voz" id="vbVoz"></small></div><button id="vbX" class="vb-x" aria-label="Fechar">✕</button></div>
+  <div class="vb-top"><div><div class="vb-ref" id="vbRef"></div><small class="vb-dica" id="vbDica"></small><small class="vb-voz" id="vbVoz"></small></div><button id="vbX" class="vb-x" aria-label="Fechar">✕</button></div>
   <div class="vb-cols" id="vbCols" role="group" aria-label="Marcar com cor"></div>
   <div class="vb-act">
     <button id="vbOuvir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ouvir</span></button>
@@ -1959,7 +1960,9 @@ function dateHTML(b,c,short){
 }
 fj('d/datas.json').then(()=>renderAll()).catch(()=>{});
 /* ---------- Bíblia ---------- */
-let selV=1;
+let selV=1,SELS=new Set();
+const selList=()=>vbOpen&&SELS.size&&SELS.has(selV)?[...SELS].sort((a,b)=>a-b):[selV];
+const selRef=L=>{const g=[];L.forEach(v=>{const u=g[g.length-1];if(u&&v===u[1]+1)u[1]=v;else g.push([v,v])});return g.map(x=>x[0]===x[1]?x[0]:x[0]+'-'+x[1]).join(', ')};
 const key=()=>BOOKS[S.cur.b].a+' '+S.cur.c;
 $('selLivro').innerHTML=`<optgroup label="Antigo Testamento">${BOOKS.slice(0,39).map((b,i)=>`<option value="${i}">${b.n}</option>`).join('')}</optgroup><optgroup label="Novo Testamento">${BOOKS.slice(39).map((b,i)=>`<option value="${i+39}">${b.n}</option>`).join('')}</optgroup>`;
 $('selTrad').innerHTML=Object.entries(TR).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
@@ -1977,7 +1980,7 @@ function renderBiblia(){
   $('capTit').textContent=nm(b,c);$('capData').innerHTML=dateHTML(b,c);$('tradNote').textContent='Texto: '+TR[S.trad][1];
   const vs=verses();
   const EPm=epMap(b,c);
-  $('versos').innerHTML=vs?vs.map((t,i)=>{if(!t)return'';let h=WS.on?wrapW(t):esc(t),dc='';const eph=(EPm[i+1]||[]).map(e=>`<span class="ep">${esc(e[0])}${e[1]?`<span class="epr">${epRefs(e[1])}</span>`:''}</span>`).join('');if(i===0){const m=t.match(/^([«"“'(\s]*)(\p{L})/u);if(m){{const rest=t.slice(m[0].length);h=esc(m[1])+'<b class="cap">'+esc(m[2])+'</b>'+(WS.on?wrapW(rest,/^\p{L}/u.test(rest)?m[2]:''):esc(rest))}dc=' dc'}}const hn=(S.hl||{})[b+'-'+c+'-'+(i+1)];return eph+`<span class="v${dc}${hn?' hl'+hn:''}${i+1===selV?' sel':''}" data-v="${i+1}" tabindex="0"><sup>${i+1}</sup>${h}<button class="vm" tabindex="-1" aria-label="Exegese e referências do versículo">ⓘ</button></span> `}).join(''):'';
+  $('versos').innerHTML=vs?vs.map((t,i)=>{if(!t)return'';let h=WS.on?wrapW(t):esc(t),dc='';const eph=(EPm[i+1]||[]).map(e=>`<span class="ep">${esc(e[0])}${e[1]?`<span class="epr">${epRefs(e[1])}</span>`:''}</span>`).join('');if(i===0){const m=t.match(/^([«"“'(\s]*)(\p{L})/u);if(m){{const rest=t.slice(m[0].length);h=esc(m[1])+'<b class="cap">'+esc(m[2])+'</b>'+(WS.on?wrapW(rest,/^\p{L}/u.test(rest)?m[2]:''):esc(rest))}dc=' dc'}}const hn=(S.hl||{})[b+'-'+c+'-'+(i+1)];return eph+`<span class="v${dc}${hn?' hl'+hn:''}${selList().includes(i+1)?' sel':''}" data-v="${i+1}" tabindex="0"><sup>${i+1}</sup>${h}<button class="vm" tabindex="-1" aria-label="Exegese e referências do versículo">ⓘ</button></span> `}).join(''):'';
   $('btnLido').textContent=isRead(b,c)?'✓ Capítulo lido':'Marcar capítulo como lido';
   $('btnLido').className=isRead(b,c)?'':'pri';
   $('btnStrong').innerHTML=ic('letra')+(WS.on?' Toque na palavra: ligado':' Toque na palavra: desligado');$('btnStrong').classList.toggle('on',WS.on);$('wsDica').hidden=!WS.on;try{marcaLigadas()}catch(e){}
@@ -1994,7 +1997,10 @@ async function openChapter(b,c,v){
   catch(e){if(S.cur.b===b){st.className='status err';st.textContent='Não foi possível abrir o texto. Verifique a conexão e toque em Abrir.'}return}
   if(S.cur.b===b){st.textContent='';renderBiblia();renderEstudo();if(v){const el=document.querySelector('.v[data-v="'+v+'"]');el&&el.scrollIntoView({block:'center'})}loadPal()}
 }
-$('versos').addEventListener('click',e=>{const v=e.target.closest('.v');if(!v)return;selV=+v.dataset.v;vbOpen=true;renderBiblia();renderVbar();loadPal()});
+$('versos').addEventListener('click',e=>{const v=e.target.closest('.v');if(!v)return;const n=+v.dataset.v;
+  if(vbOpen&&!$('vbar').hidden){const L=selList();if(L.includes(n)){if(L.length===1){vbOpen=false;SELS.clear();renderBiblia();renderVbar();return}SELS=new Set(L);SELS.delete(n);selV=[...SELS].pop()}else{SELS=new Set(L);SELS.add(n);selV=n}}
+  else{SELS=new Set([n]);selV=n;vbOpen=true}
+  renderBiblia();renderVbar();loadPal()});
 $('versos').addEventListener('keydown',e=>{if(e.key==='Enter'){const v=e.target.closest('.v');if(v)v.click()}});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const[b,c,v]=g.dataset.go.split(':').map(Number);go('biblia');openChapter(b,c,v);scrollTo({top:$('biblia').offsetTop-60,behavior:'smooth'})});
 const strong=k=>String(k).replace(/[A-Za-z]$/,'');
@@ -4195,17 +4201,18 @@ let vbOpen=false;
 function renderVbar(){
   const bar=$('vbar');bar.hidden=!vbOpen||$('biblia').hidden;document.body.classList.toggle('vbar-on',!bar.hidden);if(bar.hidden)return;
   const{b,c}=S.cur,cur=(S.hl||{})[hlKey(b,c,selV)]||0;
-  $('vbRef').textContent=BOOKS[b].n+' '+c+':'+selV;{const vz=$('vbVoz'),t=AUDT[b];if(vz){vz.textContent=t===undefined?'':(t&&t[c]?'Narração gravada':'Ouvir usa a voz do celular; a narração deste capítulo ainda não foi gravada');if(t===undefined)auTempos(b).then(()=>{if(!$('vbar').hidden)renderVbar()})}}
+  const SL=selList();$('vbRef').textContent=BOOKS[b].n+' '+c+':'+selRef(SL)+(SL.length>1?'  ·  '+SL.length+' versículos':'');{const d=$('vbDica');if(d)d.textContent=SL.length>1?'Toque de novo num versículo para tirá-lo.':'Toque em outros versículos para juntar.'}{const vz=$('vbVoz'),t=AUDT[b];if(vz){vz.textContent=t===undefined?'':(t&&t[c]?'Narração gravada':'Ouvir usa a voz do celular; a narração deste capítulo ainda não foi gravada');if(t===undefined)auTempos(b).then(()=>{if(!$('vbar').hidden)renderVbar()})}}
   $('vbCols').innerHTML=HLC.map((n,i)=>i?`<button data-hl="${i}" class="${cur===i?'on':''}" style="background:var(--h${i})" aria-label="Marcar de ${n}"></button>`:'').join('')+`<button data-hl="0" class="er" aria-label="Tirar marcação">⌫</button>`;
 }
-$('vbCols').addEventListener('click',e=>{const t=e.target.closest('[data-hl]');if(!t)return;const n=+t.dataset.hl,{b,c}=S.cur,k=hlKey(b,c,selV);S.hl=S.hl||{};
-  if(n&&S.hl[k]!==n)S.hl[k]=n;else delete S.hl[k];save();renderBiblia();renderVbar()});
+$('vbCols').addEventListener('click',e=>{const t=e.target.closest('[data-hl]');if(!t)return;const n=+t.dataset.hl,{b,c}=S.cur,L=selList();S.hl=S.hl||{};
+  const tira=!n||L.every(v=>S.hl[hlKey(b,c,v)]===n);L.forEach(v=>{const k=hlKey(b,c,v);if(tira)delete S.hl[k];else S.hl[k]=n});save();renderBiblia();renderVbar()});
 const vtext=v=>{const vs=verses();return vs?String(vs[v-1]||''):''};
-$('vbCopy').onclick=async()=>{const{b,c}=S.cur,t='“'+vtext(selV)+'”\n— '+BOOKS[b].n+' '+c+':'+selV;try{await navigator.clipboard.writeText(t);$('vbCopy').textContent='Copiado ✓';setTimeout(()=>$('vbCopy').textContent='Copiar',1600)}catch(e){}};
-$('vbImg').onclick=()=>{const{b,c}=S.cur;abrirArte(b,c,selV)};$('vbTel').onclick=()=>{const{b,c}=S.cur;telaoBiblia(b,c,selV)};
-$('vbShare').onclick=()=>{const{b,c}=S.cur;compartilhar('“'+vtext(selV)+'”\n— '+BOOKS[b].n+' '+c+':'+selV,$('vbShare'))};
+const selTexto=()=>{const{b,c}=S.cur,L=selList();return '“'+L.map(v=>(L.length>1?v+' ':'')+vtext(v)).join(' ')+'”\n— '+BOOKS[b].n+' '+c+':'+selRef(L)};
+$('vbCopy').onclick=async()=>{const t=selTexto();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');ta.remove()}catch(_){}}if(!ok)return;try{const sp=$('vbCopy').querySelector('span');sp.textContent='Copiado ✓';setTimeout(()=>sp.textContent='Copiar',1600)}catch(e){}};
+$('vbImg').onclick=()=>{const{b,c}=S.cur,L=selList();abrirArte(b,c,L[0]);if(L.length>1&&L[L.length-1]-L[0]===L.length-1){ARTE.f=L[L.length-1];desenharArte()}};$('vbTel').onclick=()=>{const{b,c}=S.cur;telaoBiblia(b,c,selV)};
+$('vbShare').onclick=()=>compartilhar(selTexto(),$('vbShare'));
 $('vbOrig').onclick=()=>{$('origBox').scrollIntoView({behavior:'smooth',block:'start'})};
-$('vbX').onclick=()=>{vbOpen=false;renderVbar()};
+$('vbX').onclick=()=>{vbOpen=false;SELS.clear();renderBiblia();renderVbar()};
 function renderHL(){
   const H=S.hl||{},ks=Object.keys(H),f=renderHL.f||0;
   $('hlN').textContent=ks.length?'('+ks.length+')':'';
@@ -4720,7 +4727,7 @@ $('audProx').onclick=()=>{AUD.v++;AUD.pause=false;AUD.so=0;if(AUD.modo==='mp3'){
 $('audStop').onclick=pararAud;
 $('audRate').onchange=()=>{AUD.rate=+$('audRate').value;try{localStorage.setItem('fnp-rate',AUD.rate)}catch(e){}if(AUD.modo==='mp3')AEL.playbackRate=AUD.rate;else if(AUD.on&&!AUD.pause)falar()};
 $('btnOuvir').onclick=()=>ouvir();
-$('vbOuvir')&&($('vbOuvir').onclick=()=>{const v=selV;if(AUD.on)pararAud();ouvir(v)});
+$('vbOuvir')&&($('vbOuvir').onclick=()=>{const v=selList()[0];if(AUD.on)pararAud();ouvir(v)});
 /* baixar a narração de um livro para ouvir sem internet */
 async function baixarAudioLivro(b,btn){const st=$('capStatus');const n=BOOKS[b].c;let ok=0;
   try{const t=await auTempos(b);if(!t){st.className='status err';st.textContent='A narração de '+BOOKS[b].n+' ainda não está disponível.';return}
