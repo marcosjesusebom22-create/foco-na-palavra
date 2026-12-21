@@ -78,6 +78,10 @@ label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 .v:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
 .v.sel{background:color-mix(in srgb,var(--gold) 28%,transparent)}
 .vb-dica{display:block;font-size:13px;opacity:.75;margin-top:2px}
+.mm-box{margin-top:6px}.mm-cv{display:block;width:100%;max-width:560px;height:auto;margin:0 auto 12px;border-radius:10px;box-shadow:0 10px 30px -14px rgba(60,20,25,.5);cursor:zoom-in}
+.mm-ctl{justify-content:center}
+.mm-zoom{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px}.mm-zoom img{display:block;width:180%;max-width:none;height:auto}
+@media(min-width:900px){.mm-zoom img{width:100%;max-width:1080px;margin:0 auto}}
 .note{font-size:13px;color:var(--muted);margin:10px 0}
 .orig{position:sticky;top:64px}
 .heb{font:400 30px/1.6 "Noto Serif Hebrew",serif;direction:rtl;text-align:right}
@@ -4231,18 +4235,81 @@ function renderLE(){
   const box=$('leBox'),L=FJ['d/le.json'],b=S.cur.b;
   if(!L){box.innerHTML='<p class="note" style="margin:0">Carregando o estudo do livro…</p>';fj('d/le.json').then(renderLE).catch(()=>{box.hidden=true});return}
   const e=L[b],di=(FJ['d/datas.json']||[])[b],B=BOOKS[b],k=e.k;
-  const tabs=[['cap','Capítulo '+S.cur.c],['r','Visão geral do livro'],['e','Esboço'],['m','Temas'],['c','Cristo no livro'],['a','Aplicação']];
+  const tabs=[['cap','Capítulo '+S.cur.c],['mm','Mapa mental'],['r','Visão geral do livro'],['e','Esboço'],['m','Temas'],['c','Cristo no livro'],['a','Aplicação']];
   let pane='';
   if(leTab==='cap')pane='<div id="expBox" class="ex"></div>';
   if(leTab==='r')pane=`<p class="le-p">${esc(e.x)}</p><p class="le-p"><b>Propósito:</b> ${esc(e.p)}</p>${di?`<p class="note" style="margin:0">Autor: ${esc(di.a)} · Escrito: ${esc(di.e)}</p>`:''}<div class="kvs">“${esc(k[3])}”<cite>Versículo-chave: ${esc(B.n+' '+k[0]+':'+k[1]+(k[2]>k[1]?'-'+k[2]:''))}</cite></div>`;
   if(leTab==='e')pane=`<ol class="esb">${e.e.map(([t,r,c],i)=>`<li style="--i:${i}"><i>${i+1}</i><b>${esc(t)}</b><button class="chip" data-le="${c}">cap. ${esc(r)}</button></li>`).join('')}</ol>`;
   if(leTab==='m')pane=`<div class="tms">${e.m.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
   if(leTab==='c')pane=`<p class="le-p">${esc(e.c)}</p>`;
+  if(leTab==='mm')pane=`<div class="mm-box"><canvas id="mmCv" class="mm-cv" width="1080" height="1350" role="img" aria-label="Mapa mental de ${esc(B.n)}"></canvas><div class="ctl mm-ctl"><button id="mmZoom">Ampliar</button><button id="mmShare" class="pri">Compartilhar</button><button id="mmSave">Salvar imagem</button></div><p class="note">Um resumo do livro em uma imagem: autor, data, tema, versículo-chave, esboço e Cristo no livro. Toque na imagem para ampliar.</p></div>`;
   if(leTab==='a')pane=`<ul class="apl">${e.a.map(t=>`<li class="le-p">${esc(t)}</li>`).join('')}</ul>`;
   box.innerHTML=`<div class="le-k">Estudo expositivo</div><h3>${esc(leTab==='cap'?B.n+' '+S.cur.c:B.n)}</h3><div class="le-t">${esc(e.t)}</div>
   <div class="le-tabs" role="tablist">${tabs.map(([id,n])=>`<button role="tab" data-let="${id}" class="${leTab===id?'on':''}" aria-selected="${leTab===id}">${n}</button>`).join('')}</div><div class="le-pane">${pane}</div>`;
   if(leTab==='cap')try{renderExpo()}catch(err){console.error(err)}
+  if(leTab==='mm'){mmDesenhar($('mmCv'),b);$('mmCv').onclick=$('mmZoom').onclick=()=>mmAmpliar($('mmCv'),B.n);$('mmShare').onclick=()=>mmEnviar($('mmCv'),B.n,true);$('mmSave').onclick=()=>mmEnviar($('mmCv'),B.n,false)}
 }
+/* ---------- Mapa mental de cada livro ---------- */
+const MMG={lei:'Pentateuco',hist:'Livros históricos',poe:'Livros poéticos',pma:'Profetas maiores',pme:'Profetas menores',prof:'Profetas',ev:'Evangelhos',at:'Atos',atos:'Atos',ep:'Epístolas',epp:'Epístolas de Paulo',epg:'Epístolas gerais',pau:'Cartas de Paulo',ger:'Cartas gerais',apo:'Profecia'};
+function mmTexto(ctx,t,x,y,w,fs,lh,maxL,font,cor,al){ctx.font=font(fs);let L=arteQuebra(ctx,String(t||''),w);if(L.length>maxL){L=L.slice(0,maxL);let u=L[maxL-1];while(u&&ctx.measureText(u+'…').width>w)u=u.replace(/\s*\S+$/,'');L[maxL-1]=u.replace(/[,;:.]$/,'')+'…'}
+  ctx.fillStyle=cor;ctx.textAlign=al||'left';L.forEach((l,i)=>ctx.fillText(l,al==='center'?x+w/2:x,y+i*lh));ctx.textAlign='left';return y+L.length*lh}
+function mmIcone(ctx,k,x,y,s,cor){ctx.save();ctx.translate(x,y);ctx.scale(s/24,s/24);ctx.strokeStyle=cor;ctx.lineWidth=1.8;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+  const P={pena:'M20 3c-6 1-11 6-13 13l-2 5M7 16c4 0 8-2 10-6M9 12c3 0 6-1 8-4',chave:'M8 15a4 4 0 1 1 0-6 4 4 0 0 1 0 6zM11 12h10M17 12v3M20 12v2',cruz:'M12 3v18M7 8h10',rolo:'M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M6 4a2 2 0 0 0-2 2v2h4M9 9h7M9 13h7M9 17h4',tema:'M12 3l2.5 5.5 6 .6-4.5 4 1.3 5.9L12 16l-5.3 3 1.3-5.9-4.5-4 6-.6z',livro:'M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z',lamp:'M3 15c0-3 5-5 11-5h3c3 0 5 1 6 0-1 3-4 5-8 5H7c-3 0-4 0-4 0zM12 10V8.5h3V10M20.5 9.5c1-2.5.4-4.6-.9-6.2 0 2.2-1.7 2.6-1.1 5'};
+  ctx.stroke(new Path2D(P[k]||''));ctx.restore()}
+function mmTitulo(ctx,k,txt,x,y,w){ctx.font='800 25px Inter, system-ui, sans-serif';if('letterSpacing' in ctx)ctx.letterSpacing='2px';const tw=Math.min(w-44,ctx.measureText(txt.toUpperCase()).width);
+  ctx.fillStyle='rgba(227,189,98,.55)';ctx.beginPath();ctx.moveTo(x+38,y-18);ctx.lineTo(x+48+tw,y-22);ctx.lineTo(x+52+tw,y+6);ctx.lineTo(x+36,y+9);ctx.closePath();ctx.fill();
+  mmIcone(ctx,k,x,y-24,32,'#5c1a24');ctx.fillStyle='#5c1a24';ctx.fillText(txt.toUpperCase(),x+44,y);if('letterSpacing' in ctx)ctx.letterSpacing='0px';return y+40}
+function mmSeta(ctx,x1,y1,x2,y2,cv){ctx.save();ctx.strokeStyle='#3b2b1f';ctx.lineWidth=3;ctx.lineCap='round';const mx=(x1+x2)/2+cv,my=(y1+y2)/2-Math.abs(cv)*.4;ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(mx,my,x2,y2);ctx.stroke();
+  const a=Math.atan2(y2-my,x2-mx);ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-16*Math.cos(a-.45),y2-16*Math.sin(a-.45));ctx.moveTo(x2,y2);ctx.lineTo(x2-16*Math.cos(a+.45),y2-16*Math.sin(a+.45));ctx.stroke();ctx.restore()}
+async function mmDesenhar(cv,b){
+  const L=FJ['d/le.json']||await fj('d/le.json'),O=FJ['d/ordem.json']||await fj('d/ordem.json').catch(()=>null);if(!cv.isConnected)return;
+  const e=L[b],B=BOOKS[b],o=(O&&O.livros.find(x=>x.b===B.a))||{},di=(FJ['d/datas.json']||[])[b]||{};
+  try{await Promise.all(['700 80px Cinzel','italic 400 30px Literata','400 26px Inter','800 26px Inter'].map(f=>document.fonts.load(f)))}catch(_){}
+  const W=1080,H=1350,ctx=cv.getContext('2d'),LIT='Literata, Georgia, serif',INT='Inter, system-ui, sans-serif',INK='#2a1a12',VI='#5c1a24',OU='#9a6f14';
+  ctx.textBaseline='alphabetic';ctx.fillStyle='#f5ecd9';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(120,90,50,.11)';ctx.lineWidth=1;ctx.beginPath();for(let x=36;x<W;x+=36){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=36;y<H;y+=36){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
+  const vg=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(92,26,36,.16)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=VI;ctx.lineWidth=4;ctx.strokeRect(22,22,W-44,H-44);ctx.strokeStyle='#b8892a';ctx.lineWidth=1.5;ctx.strokeRect(32,32,W-64,H-64);
+  // cabeçalho
+  ctx.textAlign='center';ctx.fillStyle=OU;ctx.font='800 22px '+INT;if('letterSpacing' in ctx)ctx.letterSpacing='6px';ctx.fillText('MAPA MENTAL',W/2,84);if('letterSpacing' in ctx)ctx.letterSpacing='0px';
+  ctx.fillStyle='#6b5442';ctx.font='500 22px '+INT;ctx.fillText((b<39?'Antigo Testamento':'Novo Testamento')+(MMG[B.g]?' · '+MMG[B.g]:''),W/2,116);ctx.textAlign='left';
+  // centro: tema, nome, capítulos
+  const cx=W/2;let fs=120;ctx.font=`700 ${fs}px Cinzel, Georgia, serif`;while(ctx.measureText(B.n).width>560&&fs>54){fs-=4;ctx.font=`700 ${fs}px Cinzel, Georgia, serif`}
+  const ny=690,nw=ctx.measureText(B.n).width;ctx.fillStyle='rgba(227,189,98,.5)';ctx.fillRect(cx-nw/2-14,ny-fs*.32,nw+28,fs*.42);ctx.fillStyle=VI;ctx.textAlign='center';ctx.fillText(B.n,cx,ny);
+  ctx.fillStyle=OU;ctx.font='800 24px '+INT;if('letterSpacing' in ctx)ctx.letterSpacing='4px';ctx.fillText(B.c+(B.c>1?' CAPÍTULOS':' CAPÍTULO'),cx,ny+50);if('letterSpacing' in ctx)ctx.letterSpacing='0px';ctx.textAlign='left';
+  ctx.font='italic 500 27px '+LIT;let tl=arteQuebra(ctx,e.t,560);if(tl.length>3){tl=tl.slice(0,3);tl[2]=tl[2].replace(/\s*\S+$/,'')+'…'}
+  const th=tl.length*34+46,ty=ny-fs*.95-th;ctx.strokeStyle='#2e6f8e';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(cx,ty+th/2,330,th/2+26,-.03,0,Math.PI*2);ctx.stroke();ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(cx+4,ty+th/2+3,322,th/2+20,.02,0,Math.PI*2);ctx.stroke();
+  ctx.textAlign='center';ctx.fillStyle='#2e6f8e';ctx.font='800 20px '+INT;if('letterSpacing' in ctx)ctx.letterSpacing='3px';ctx.fillText('TEMA DO LIVRO',cx,ty+22);if('letterSpacing' in ctx)ctx.letterSpacing='0px';
+  ctx.fillStyle=INK;ctx.font='italic 500 27px '+LIT;tl.forEach((l,i)=>ctx.fillText(l,cx,ty+58+i*34));ctx.textAlign='left';
+  // quem, quando, onde
+  let y=mmTitulo(ctx,'pena','Quem, quando e onde',60,180,460);
+  const kv=(k,v)=>{if(!v)return;ctx.font='800 25px '+INT;ctx.fillStyle=VI;ctx.fillText(k,60,y);const kw=ctx.measureText(k+' ').width;ctx.font='400 25px '+INT;const ls=arteQuebra(ctx,v,430-kw);ctx.fillStyle=INK;ctx.fillText(ls[0],60+kw,y);y+=33;if(ls.length>1)y=mmTexto(ctx,ls.slice(1).join(' '),60,y,430,25,33,2,f=>`400 ${f}px ${INT}`,INK)};
+  kv('Autor:',o.a||di.a);kv('Escrito:',o.d||di.e);kv('Lugar:',o.o);const yL=y;
+  // versículo-chave
+  const k=e.k,ref=B.n+' '+k[0]+':'+k[1]+(k[2]>k[1]?'-'+k[2]:'');y=mmTitulo(ctx,'chave','Versículo-chave',580,180,440);
+  ctx.font='800 26px '+INT;ctx.fillStyle=VI;ctx.fillText(ref,580,y);y=mmTexto(ctx,'“'+k[3]+'”',580,y+38,440,26,35,6,f=>`italic 400 ${f}px ${LIT}`,INK);const yR=y;
+  // temas
+  y=mmTitulo(ctx,'tema','Temas principais',60,850,450);ctx.font='400 25px '+INT;
+  for(const t of e.m.slice(0,4)){if(y>1010)break;ctx.fillStyle=OU;ctx.fillText('•',62,y);y=mmTexto(ctx,t,86,y,410,25,32,2,f=>`500 ${f}px ${INT}`,INK)+6}
+  // Cristo no livro
+  y=Math.max(y+14,1050);y=mmTitulo(ctx,'cruz','Cristo no livro',60,y,450);mmTexto(ctx,e.c,60,y,440,24,32,Math.max(2,Math.floor((1262-y)/32)),f=>`400 ${f}px ${INT}`,INK);
+  // esboço
+  y=mmTitulo(ctx,'rolo','Esboço do livro',580,850,440);
+  const it=e.e;let fz=25;const alto=f=>{ctx.font=`500 ${f}px ${INT}`;return it.reduce((a,[t,r])=>a+arteQuebra(ctx,t+'  (cap. '+r+')',410).length*(f*1.3)+8,0)};while(alto(fz)>1265-y&&fz>18)fz--;
+  for(const [t,r] of it){ctx.font=`500 ${fz}px ${INT}`;const ls=arteQuebra(ctx,t,410),cap='cap. '+r;ctx.fillStyle=OU;ctx.fillText('•',582,y);
+    ls.forEach((l,i)=>{ctx.fillStyle=INK;ctx.fillText(l,606,y+i*fz*1.3)});let lx=606+ctx.measureText(ls[ls.length-1]).width+12,ly=y+(ls.length-1)*fz*1.3;ctx.font=`800 ${fz}px ${INT}`;const cw=ctx.measureText(cap).width;
+    if(lx+cw>1020){lx=606;ly+=fz*1.3}ctx.fillStyle=VI;ctx.fillText(cap,lx,ly);y=ly+fz*1.3+8}
+  // setas do centro
+  const eTop=ny-fs*.95-th-26;if(eTop-yL>70)mmSeta(ctx,cx-170,eTop+4,300,yL+12,-50);if(eTop-yR>70)mmSeta(ctx,cx+170,eTop+4,760,yR+8,50);mmSeta(ctx,cx-170,ny+40,330,820,-40);mmSeta(ctx,cx+170,ny+40,760,820,40);
+  // rodapé
+  mmIcone(ctx,'livro',60,1268,30,VI);ctx.fillStyle='#6b5442';ctx.font='600 22px '+INT;ctx.fillText('Foco na Palavra',100,1290);ctx.textAlign='right';ctx.fillText('foconapalavra.app.br',W-60,1290);ctx.textAlign='left';
+}
+function mmEnviar(cv,nome,share){cv.toBlob(async bl=>{if(!bl)return;const f=new File([bl],'Mapa mental - '+nome+'.png',{type:'image/png'});
+  if(share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Mapa mental de '+nome,text:'Mapa mental de '+nome+' · Foco na Palavra'});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},'image/png')}
+function mmAmpliar(cv,nome){let o=$('mmLupa');if(!o){o=document.createElement('div');o.id='mmLupa';o.className='lupa';o.hidden=true;document.body.appendChild(o)}
+  o.innerHTML=`<div class="lp-box" role="dialog" aria-label="Mapa mental ampliado"><div class="lp-hd"><button id="mmLx" aria-label="Voltar">←</button><div><b>${esc(nome)}</b><small>Mapa mental</small></div><span></span></div><div class="mm-zoom"><img alt="Mapa mental de ${esc(nome)}" src="${cv.toDataURL('image/png')}"></div></div>`;
+  o.hidden=false;document.body.classList.add('ws-on');$('mmLx').onclick=()=>{o.hidden=true;document.body.classList.remove('ws-on')}}
 $('leBox').addEventListener('click',e=>{const t=e.target.closest('[data-let]');if(t){leTab=t.dataset.let;renderLE();return}const c=e.target.closest('[data-le]');if(c){S.cur={b:S.cur.b,c:+c.dataset.le};save();renderAll();$('mhBox').scrollIntoView({behavior:'smooth',block:'start'})}});
 
 
