@@ -1,5 +1,5 @@
 /* Foco na Palavra - funcionamento sem internet */
-const V='fnp-app-v62',DADOS='fnp-dados',MAPA='fnp-mapa';
+const V='fnp-app-v63',DADOS='fnp-dados',MAPA='fnp-mapa',FOTOS='fnp-fotos';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','vendor/leaflet.js','vendor/jspdf.umd.min.js','d/vd.json','d/devo.json','d/ens.json','d/datas.json','d/ep.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 // dados que mudam com frequência: busca a versão nova quando há internet, e usa a cópia guardada quando não há
@@ -19,6 +19,7 @@ self.addEventListener('fetch',e=>{
     if(u.pathname.includes('/d/'))return e.respondWith(primeiroCache(req,DADOS));
     return e.respondWith(primeiroCache(req,V));
   }
-  if(/arcgisonline\.com|upload\.wikimedia\.org|gibs\.earthdata\.nasa\.gov|elevation-tiles-prod/.test(u.host+u.pathname))return e.respondWith(mapa(req));
+  if(u.host==='upload.wikimedia.org')return e.respondWith(primeiroCache(req,FOTOS));
+  if(/arcgisonline\.com|gibs\.earthdata\.nasa\.gov|elevation-tiles-prod/.test(u.host+u.pathname))return e.respondWith(mapa(req));
   if(/fonts\.(googleapis|gstatic)\.com|cdnjs\.cloudflare\.com/.test(u.host))return e.respondWith(primeiroCache(req,V));
 });
