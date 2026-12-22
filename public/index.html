@@ -91,6 +91,60 @@ label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 .ctl:has(>select.ch)>select:not(.ch){flex:1 1 110px;min-width:0}.ctl:has(>select.ch)>select.ch{flex:0 0 82px;min-width:0}
 @media(max-width:400px){html[data-estilo=cata] body .tabbar a,html[data-estilo=cata] body .tabbar button{font-size:10.5px;letter-spacing:0}.tabbar a,.tabbar button{font-size:11px}}
 .h-off{display:none!important}
+.pcw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start;margin:6px 0 10px}
+.pc-box{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e8d6ac}.pcsvg{display:block;width:100%;height:auto}
+.pc{cursor:pointer;outline:none}.pc>*:not(.pc-n){transition:filter .15s}.pc:hover>*:not(.pc-n),.pc:focus-visible>*:not(.pc-n){filter:brightness(1.08)}
+.pc-n circle{fill:#5c1a24;stroke:#fff;stroke-width:1.2}.pc-n text{font:800 7px Inter,sans-serif;fill:#fff;pointer-events:none}
+.pc.on .pc-n circle{fill:#e3bd62;stroke:#5c1a24}.pc.on .pc-n text{fill:#3b1018}.pc:focus-visible .pc-n circle{stroke:#e3bd62;stroke-width:2.2}
+.pc.on>*:not(.pc-n){filter:drop-shadow(0 0 3px #ffd36b) drop-shadow(0 0 1px #c38a12)}
+.pc-cr{margin:0 0 10px;padding:10px 12px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent);border-radius:0 10px 10px 0;line-height:1.55}
+.pc-nav{display:flex;gap:8px;margin-top:12px}.pc-nav button{min-height:40px}
+.pc-ls{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.pc-ls button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:5px 12px 5px 6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:600 13px Inter,sans-serif}
+.pc-ls span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#5c1a24;color:#fff;font-size:11px;font-weight:800}.pc-ls button.on{border-color:var(--gold)}.pc-ls button.on span{background:#e3bd62;color:#3b1018}
+@media (max-width:819px){.pcw{grid-template-columns:1fr}.pc-box{margin:0 -4px}}
+/* Viagens da Bíblia */
+.vg-modo{margin:0 0 14px}.vg-modo button{min-height:42px}
+.r3-wrap{position:relative;height:min(68vh,620px);min-height:360px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#96bede,#d2e6f2);touch-action:none;box-shadow:0 14px 34px -18px rgba(40,10,15,.6)}
+.r3-wrap canvas{display:block;width:100%;height:100%;cursor:grab}.r3-wrap canvas:active{cursor:grabbing}
+.r3-msg{position:absolute;inset:auto 16px 50% 16px;transform:translateY(50%);z-index:2;padding:12px 14px;border-radius:12px;background:rgba(28,14,16,.82);color:#f6ead2;text-align:center;font:600 14px Inter,sans-serif}.r3-msg.err{background:#5c1a24}
+.r3-opc{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:12px 0 4px}.r3-opc .chips{margin:0}.r3-l2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (max-width:899px){.r3-wrap{margin:0 -16px;border-radius:0;border-left:0;border-right:0;height:56vh}}
+.vg-esc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:2px 16px 6px}.vg-esc::-webkit-scrollbar{display:none}
+.vg-esc button{flex:none;display:flex;align-items:center;gap:9px;text-align:left;min-height:52px;padding:8px 14px 8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);max-width:250px}
+.vg-esc button i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 8%,transparent)}
+.vg-esc button b{display:block;font:650 14px/1.2 Inter,sans-serif}.vg-esc button small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.vg-esc button.on{border-color:var(--gold,#c9a14a);box-shadow:inset 0 0 0 1px var(--gold,#c9a14a);background:color-mix(in srgb,var(--gold,#c9a14a) 10%,var(--panel))}
+.vg-lay{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:18px;align-items:start}
+.vg-mapbox{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 34px -18px rgba(40,10,15,.6)}
+.vg-map,.vg-map.leaflet-container{height:min(66vh,600px);min-height:360px;background:var(--sea,#a9c6d6)}
+.vg-sat{filter:saturate(1.08) contrast(1.05)}
+.vg-hud{position:absolute;left:10px;top:10px;z-index:1000;max-width:calc(100% - 130px);padding:8px 12px;border-radius:12px;background:rgba(28,14,16,.78);color:#f6ead2;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+.vg-hud b{display:block;font:700 15px/1.2 Cinzel,Georgia,serif;letter-spacing:.02em}.vg-hud span{display:block;font:500 12.5px Inter,sans-serif;opacity:.85;margin-top:2px}
+.vg-base{position:absolute;right:10px;top:10px;z-index:1000;display:flex;border-radius:999px;overflow:hidden;background:rgba(28,14,16,.78)}
+.vg-base button{border:0;background:none;color:#e8dcc4;font:600 12.5px Inter,sans-serif;padding:8px 12px;min-height:36px}.vg-base button.on{background:#e3bd62;color:#2a1a12}
+.vg-ctl{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(28,14,16,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+.vg-ctl button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:#f1e3c4;display:grid;place-items:center;font:700 14px Inter,sans-serif;padding:0;min-height:0}
+.vg-ctl button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vg-ctl .vg-play{width:56px;height:56px;background:#e3bd62;color:#3b1018}.vg-ctl .vg-play svg{fill:currentColor;stroke:none;width:24px;height:24px}
+.vg-ctl button:disabled{opacity:.35}.vg-ctl button:focus-visible{outline:2px solid #e3bd62;outline-offset:2px}
+.vg-card h3{margin:4px 0 8px;font-size:24px}.vg-card p{line-height:1.6;margin:0 0 10px}
+.vg-k{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}.vg-k::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)}
+.vg-num{display:flex;gap:22px;margin:6px 0 16px}.vg-num span{font-size:13px;color:var(--muted)}.vg-num b{display:block;font:700 28px/1 Cinzel,Georgia,serif;color:var(--ink);margin-bottom:4px}
+.vg-go{display:inline-flex;align-items:center;gap:8px;min-height:46px}.vg-go svg{width:18px;height:18px;fill:currentColor}
+.vg-dist{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}.vg-dist b{color:var(--ink)}
+.vg-ls{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;max-height:420px;overflow:auto}
+.vg-ls button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;min-height:42px;padding:6px 10px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);font:500 14.5px Inter,sans-serif}
+.vg-ls button span{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 12px Inter,sans-serif;border:2px solid var(--c);color:var(--c)}
+.vg-ls button.ok span{background:var(--c);color:#fff}.vg-ls button.on{background:var(--panel);border-color:var(--line)}.vg-ls button.on span{background:var(--c);color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.vg-ls small{margin-left:auto;font-size:12px;color:var(--muted)}
+.vg-pin span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:800 12.5px Inter,sans-serif;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.vg-pin.on span{transform:scale(1.25);background:#e3bd62;color:#3b1018;border-color:#fff}
+.vg-dot span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#fff;border:4px solid var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 4px 12px rgba(0,0,0,.5)}
+.vg-alt{display:none}.vg-z .vg-alt{display:block}
+.vg-alt span{display:inline-block;white-space:nowrap;transform:translate(-50%,-50%);padding:3px 8px;border-radius:8px;font:600 11.5px Inter,sans-serif;color:#fff;background:rgba(30,20,15,.7)}
+.vg-alt .bx{background:rgba(20,60,110,.8)}.vg-alt b{font-weight:800}
+@media (max-width:899px){.vg-lay{grid-template-columns:1fr}.vg-mapbox{margin:0 -16px;border-radius:0;border-left:0;border-right:0}.vg-map,.vg-map.leaflet-container{height:50vh;min-height:330px}.vg-ls{max-height:none}}
+
 @media (max-width:899px){.esb-wrap.modo-lista .esb-ed{display:none}.esb-wrap.modo-ed .esb-side{display:none}
  .esb-wrap.modo-lista .esb-list{flex-direction:column;overflow:visible;scroll-snap-type:none}.esb-wrap.modo-lista .esb-list button{flex:none;width:100%}.esb-wrap.modo-lista .esb-busca{flex:none;width:100%}}
 .est-idx{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -1563,7 +1617,7 @@ html[data-estilo=cata] .v sup{font-family:var(--cinzel);font-weight:700}
 </div></header>
 
 <nav><div class="wrap">
-  <a href="#hoje" data-t="hoje">Hoje</a><a href="#biblia" data-t="biblia">Bíblia</a><a href="#estudo" data-t="estudo">Estudo</a><a href="#personagens" data-t="personagens">Personagens</a><a href="#mapas" data-t="mapas">Mapas</a><a href="#medidas" data-t="medidas">Medidas</a><a href="#arqueologia" data-t="arqueologia">Arqueologia</a><a href="#missoes" data-t="missoes">Missões</a><a href="#tempo" data-t="tempo">Linha do tempo</a><a href="#acervo" data-t="acervo">Acervo</a><a href="#familia" data-t="familia">Família</a><a href="#ebd" data-t="ebd">Escola Bíblica</a><a href="#mensagem" data-t="mensagem">Mensagem</a><a href="#ajustes" data-t="ajustes">Ajustes</a>
+  <a href="#hoje" data-t="hoje">Hoje</a><a href="#biblia" data-t="biblia">Bíblia</a><a href="#estudo" data-t="estudo">Estudo</a><a href="#personagens" data-t="personagens">Personagens</a><a href="#mapas" data-t="mapas">Mapas</a><a href="#viagens" data-t="viagens">Viagens</a><a href="#medidas" data-t="medidas">Medidas</a><a href="#arqueologia" data-t="arqueologia">Arqueologia</a><a href="#missoes" data-t="missoes">Missões</a><a href="#tempo" data-t="tempo">Linha do tempo</a><a href="#acervo" data-t="acervo">Acervo</a><a href="#familia" data-t="familia">Família</a><a href="#ebd" data-t="ebd">Escola Bíblica</a><a href="#mensagem" data-t="mensagem">Mensagem</a><a href="#ajustes" data-t="ajustes">Ajustes</a>
 </div></nav>
 <nav class="tabbar" id="tabbar" aria-label="Seções principais"></nav>
 <div class="mais" id="maisSheet" hidden><div class="mais-box" role="dialog" aria-label="Todas as seções"><div class="mais-hd"><div id="maisHd"><b>Todas as seções</b></div><button id="maisEd" class="sm">Personalizar barra</button><button id="maisX" aria-label="Fechar">✕</button></div><div class="mais-grid" id="maisGrid"></div></div></div>
@@ -1705,6 +1759,44 @@ html[data-estilo=cata] .v sup{font-family:var(--cinzel);font-weight:700}
   </div>
   <div id="mdHint"></div>
   <p class="note">Localização dos lugares: OpenBible.info (CC BY). Imagens de satélite: NASA Blue Marble (domínio público, via GIBS). Relevo calculado a partir dos Terrain Tiles (Mapzen/AWS; dados SRTM, GMTED e ETOPO1). Contornos de terra, rios e lagos: Natural Earth (domínio público). Mapa interativo: Leaflet. O significado e a história dos lugares principais foram escritos pelo Claude; o contexto de cada capítulo é gerado na hora e precisa de conta do Claude.</p>
+</div></section>
+
+<section id="viagens" class="band" hidden><div class="wrap">
+  <h2>Viagens da Bíblia</h2>
+  <p class="lead">As grandes viagens da Bíblia desenhadas passo a passo no mapa, com os versículos de cada parada, e a Terra Santa em 3D.</p>
+  <div class="seg vg-modo" role="tablist" aria-label="Modo"><button role="tab" data-vm="rotas" class="on" aria-selected="true">Viagens animadas</button><button role="tab" data-vm="3d" aria-selected="false">Israel em 3D</button></div>
+  <div id="vgRotas">
+  <div class="vg-esc" id="vgEsc" role="tablist" aria-label="Escolha a viagem"></div>
+  <div class="vg-lay">
+    <div class="vg-mapbox">
+      <div class="vg-map" id="vgMap"></div>
+      <div class="vg-hud" id="vgHud" aria-live="polite"></div>
+      <div class="vg-base" id="vgBase"><button data-vb="sat" class="on">Relevo</button><button data-vb="des">Desenho</button></div>
+      <div class="vg-ctl">
+        <button id="vgIni" aria-label="Recomeçar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button>
+        <button id="vgAnt" aria-label="Parada anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button id="vgPlay" class="vg-play" aria-label="Iniciar a viagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg></button>
+        <button id="vgProx" aria-label="Próxima parada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button id="vgVel" aria-label="Velocidade">1×</button>
+      </div>
+    </div>
+    <div class="vg-side">
+      <div class="card vg-card" id="vgCard"></div>
+      <ol class="vg-ls" id="vgLs"></ol>
+    </div>
+  </div>
+  <p class="note" id="vgNota"></p>
+  </div>
+  <div id="r3Box" hidden>
+    <div class="r3-wrap"><canvas id="r3Cv" aria-label="Relevo de Israel em 3D. Arraste para girar, use dois dedos para aproximar."></canvas>
+      <div class="r3-msg" id="r3Msg" hidden></div>
+      <div class="vg-ctl r3-ctl"><button data-r3="esq" aria-label="Girar para a esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg></button><button data-r3="mais" aria-label="Aproximar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button data-r3="menos" aria-label="Afastar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button data-r3="dir" aria-label="Girar para a direita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button></div>
+    </div>
+    <div class="r3-opc"><div class="chips" id="r3Vis"><button class="chip on" data-r3v="mar">Visto do mar</button><button class="chip" data-r3v="sul">Do sul</button><button class="chip" data-r3v="norte">Do norte</button><button class="chip" data-r3v="leste">Do leste</button><button class="chip" data-r3v="cima">De cima</button></div>
+      <div class="r3-l2"><button class="sm" data-r3="ex">Relevo 3×</button><label class="tg sm2"><input type="checkbox" id="r3Rt" checked><span>Mostrar a viagem escolhida</span></label></div></div>
+    <p class="note">Arraste para girar e inclinar; use dois dedos ou a roda do mouse para aproximar. As alturas são reais (dados SRTM), mas aparecem exageradas para o relevo ficar visível. Na primeira vez é preciso internet para baixar o relevo (cerca de 1 MB); depois ele fica guardado no aparelho. Relevo: Terrain Tiles (Mapzen/AWS).</p>
+  </div>
+  <p class="note">Rotas e paradas: organizadas para o Foco na Palavra a partir do texto bíblico. Localização dos lugares: OpenBible.info (CC BY). Imagens de relevo: NASA Blue Marble (domínio público, via GIBS). Contornos: Natural Earth (domínio público). As distâncias são aproximadas, em linha reta entre as paradas.</p>
 </div></section>
 
 <section id="medidas" class="band" hidden><div class="wrap">
@@ -1887,7 +1979,7 @@ html[data-estilo=cata] .v sup{font-family:var(--cinzel);font-weight:700}
 <script>
 {
 const $=id=>document.getElementById(id);
-const NIC={"genealogia": "<circle cx=\"12\" cy=\"4.5\" r=\"2.2\"/><circle cx=\"5.5\" cy=\"19.5\" r=\"2.2\"/><circle cx=\"12\" cy=\"19.5\" r=\"2.2\"/><circle cx=\"18.5\" cy=\"19.5\" r=\"2.2\"/><path d=\"M12 6.7v10.6M5.5 17.3V13h13v4.3\"/>","ebd": "<path d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z\"/><path d=\"M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z\"/><path d=\"M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5\"/><path d=\"M9 21h6\"/>", "missoes": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/>", "arqueologia": "<path d=\"M3 21h18\"/><path d=\"M5 21v-9h14v9\"/><path d=\"M4 12h16l-2-4H6z\"/><path d=\"M9 21v-5h6v5M12 4v4\"/>", "acervo": "<path d=\"M2 9 12 4l10 5-10 5z\"/><path d=\"M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6\"/>", "tempo": "<path d=\"M3 12h18\"/><circle cx=\"7\" cy=\"12\" r=\"2\"/><circle cx=\"14\" cy=\"12\" r=\"2\"/><path d=\"M7 10V5M14 14v5M19 9v6\"/>", "medidas": "<path d=\"M3 17 17 3l4 4L7 21z\"/><path d=\"m7 13 2 2M10 10l2 2M13 7l2 2\"/>", "ajustes": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "hoje": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", "biblia": "<path d=\"M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z\"/><path d=\"M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3\"/><path d=\"M12 6.5v7M9.5 9h5\"/>", "estudo": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/>", "personagens": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M15.8 14.2c2.9.3 5.2 2.7 5.2 5.8\"/>", "mapas": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>", "mensagem": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6\"/>", "livros": "<path d=\"M4 4h4v16H4zM10 4h4v16h-4z\"/><path d=\"m16 5.2 3.4-.9 3.1 15.4-3.4.9z\"/>", "familia": "<path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M12 17.5s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z\"/>", "mais": "<circle cx=\"5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\"/>"};document.querySelectorAll('nav a').forEach(a=>a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true">${NIC[a.dataset.t]||''}</svg>`));
+const NIC={"viagens":"<circle cx=\"5\" cy=\"18\" r=\"2\"/><circle cx=\"19\" cy=\"6\" r=\"2\"/><path d=\"M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6\"/>","genealogia": "<circle cx=\"12\" cy=\"4.5\" r=\"2.2\"/><circle cx=\"5.5\" cy=\"19.5\" r=\"2.2\"/><circle cx=\"12\" cy=\"19.5\" r=\"2.2\"/><circle cx=\"18.5\" cy=\"19.5\" r=\"2.2\"/><path d=\"M12 6.7v10.6M5.5 17.3V13h13v4.3\"/>","ebd": "<path d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z\"/><path d=\"M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z\"/><path d=\"M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5\"/><path d=\"M9 21h6\"/>", "missoes": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/>", "arqueologia": "<path d=\"M3 21h18\"/><path d=\"M5 21v-9h14v9\"/><path d=\"M4 12h16l-2-4H6z\"/><path d=\"M9 21v-5h6v5M12 4v4\"/>", "acervo": "<path d=\"M2 9 12 4l10 5-10 5z\"/><path d=\"M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6\"/>", "tempo": "<path d=\"M3 12h18\"/><circle cx=\"7\" cy=\"12\" r=\"2\"/><circle cx=\"14\" cy=\"12\" r=\"2\"/><path d=\"M7 10V5M14 14v5M19 9v6\"/>", "medidas": "<path d=\"M3 17 17 3l4 4L7 21z\"/><path d=\"m7 13 2 2M10 10l2 2M13 7l2 2\"/>", "ajustes": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "hoje": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", "biblia": "<path d=\"M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z\"/><path d=\"M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3\"/><path d=\"M12 6.5v7M9.5 9h5\"/>", "estudo": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/>", "personagens": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M15.8 14.2c2.9.3 5.2 2.7 5.2 5.8\"/>", "mapas": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>", "mensagem": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6\"/>", "livros": "<path d=\"M4 4h4v16H4zM10 4h4v16h-4z\"/><path d=\"m16 5.2 3.4-.9 3.1 15.4-3.4.9z\"/>", "familia": "<path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M12 17.5s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z\"/>", "mais": "<circle cx=\"5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\"/>"};document.querySelectorAll('nav a').forEach(a=>a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true">${NIC[a.dataset.t]||''}</svg>`));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const GR={lei:['Lei','#d9b56a'],hist:['Históricos','#c98f72'],poe:['Poéticos','#a9c7ab'],pma:['Profetas maiores','#93b0d6'],pme:['Profetas menores','#b2a6d9'],ev:['Evangelhos','#f0cf7e'],at:['Atos','#e6a06d'],pau:['Cartas de Paulo','#df8f9c'],ger:['Cartas gerais','#93c8c3'],apo:['Apocalipse','#efe7da']};
 const BOOKS='Gn|Gênesis|50|lei,Ex|Êxodo|40|lei,Lv|Levítico|27|lei,Nm|Números|36|lei,Dt|Deuteronômio|34|lei,Js|Josué|24|hist,Jz|Juízes|21|hist,Rt|Rute|4|hist,1Sm|1 Samuel|31|hist,2Sm|2 Samuel|24|hist,1Rs|1 Reis|22|hist,2Rs|2 Reis|25|hist,1Cr|1 Crônicas|29|hist,2Cr|2 Crônicas|36|hist,Ed|Esdras|10|hist,Ne|Neemias|13|hist,Et|Ester|10|hist,Jó|Jó|42|poe,Sl|Salmos|150|poe,Pv|Provérbios|31|poe,Ec|Eclesiastes|12|poe,Ct|Cantares|8|poe,Is|Isaías|66|pma,Jr|Jeremias|52|pma,Lm|Lamentações|5|pma,Ez|Ezequiel|48|pma,Dn|Daniel|12|pma,Os|Oseias|14|pme,Jl|Joel|3|pme,Am|Amós|9|pme,Ob|Obadias|1|pme,Jn|Jonas|4|pme,Mq|Miqueias|7|pme,Na|Naum|3|pme,Hc|Habacuque|3|pme,Sf|Sofonias|3|pme,Ag|Ageu|2|pme,Zc|Zacarias|14|pme,Ml|Malaquias|4|pme,Mt|Mateus|28|ev,Mc|Marcos|16|ev,Lc|Lucas|24|ev,Jo|João|21|ev,At|Atos|28|at,Rm|Romanos|16|pau,1Co|1 Coríntios|16|pau,2Co|2 Coríntios|13|pau,Gl|Gálatas|6|pau,Ef|Efésios|6|pau,Fp|Filipenses|4|pau,Cl|Colossenses|4|pau,1Ts|1 Tessalonicenses|5|pau,2Ts|2 Tessalonicenses|3|pau,1Tm|1 Timóteo|6|pau,2Tm|2 Timóteo|4|pau,Tt|Tito|3|pau,Fm|Filemom|1|pau,Hb|Hebreus|13|ger,Tg|Tiago|5|ger,1Pe|1 Pedro|5|ger,2Pe|2 Pedro|3|ger,1Jo|1 João|5|ger,2Jo|2 João|1|ger,3Jo|3 João|1|ger,Jd|Judas|1|ger,Ap|Apocalipse|22|apo'.split(',').map(s=>{const[a,n,c,g]=s.split('|');return{a,n,c:+c,g}});
@@ -4505,6 +4597,7 @@ function pdfConteudo(t){
   if(t==='medidas'){const k=tpSel||'tab',x=TPL[k],bl=[{p:x.txt}];
     if(k==='dan'){bl.push({h:'O sonho da estátua (Daniel 2)'});x.partes.forEach(q=>bl.push({h2:q[1]+': '+q[2]},{p:q[4]},{small:q[5]}));bl.push({h:'A estátua de ouro (Daniel 3)'})}else bl.push({h:'Medidas'});
     bl.push({li:x.m.map(([pp,v,r,_,mt])=>{const nm_=/\d/.test(v)&&mt!=='-';return pp+': '+v+(nm_&&!/estádios|côvados/.test(v)?' côvados':'')+(nm_?' ('+(mt||toM(v,x.cv))+')':'')+' - '+r})},{small:'1 côvado ≈ '+String(x.cv).replace('.',',')+' m. Conversões aproximadas.'});
+    if(PCS[k]){bl.push({h:'As partes e o que apontam em Cristo'});PCS[k].forEach((q,j)=>bl.push({h2:(j+1)+'. '+q[1]},{p:q[2]},{p:'Aponta para Cristo: '+q[3]},{small:q[4]}))}
     return[x.n,x.s,bl]}
   return null;
 }
@@ -4595,6 +4688,10 @@ const TPL={
   txt:'Quando o povo voltou da Babilônia, o templo foi reconstruído sob Zorobabel, com o incentivo de Ageu e Zacarias. O decreto de Ciro dá apenas a altura e a largura. Os mais velhos choraram ao ver que era bem mais simples que o de Salomão, mas Deus prometeu que a glória dessa casa seria maior (Ag 2:9). Séculos depois, Herodes o ampliou; foi esse o templo que Jesus conheceu.',
   m:[['Altura (decreto de Ciro)','60','Ed 6:3'],['Largura (decreto de Ciro)','60','Ed 6:3'],['Paredes','3 fileiras de pedras e 1 de madeira','Ed 6:4'],['Comprimento','não informado no texto','Ed 6:3']],
   cap:{14:[3,5,6],36:[1,2],37:[4]}},
+ her:{ic:'🏛️',n:'Templo de Herodes',s:'O templo que Jesus conheceu, ampliado por Herodes (a partir de 20/19 a.C.)',cv:.45,
+  txt:'Herodes, o Grande, reformou e ampliou o templo de Zorobabel para ganhar o favor dos judeus. Dobrou a área do monte com muros gigantescos, alguns ainda de pé, como o Muro Ocidental. Era neste templo que Jesus ensinava, e foi sobre ele que disse: “Não ficará pedra sobre pedra.” Os romanos o destruíram no ano 70 d.C. As medidas abaixo vêm do historiador Josefo, da Mishná e da arqueologia, e são aproximadas.',
+  m:[['Esplanada do Monte do Templo','≈ 480 × 300 m','Arqueologia','','-'],['Tempo de construção até a época de Jesus','46 anos','Jo 2:20','','-'],['Altura do santuário (Josefo)','100','Josefo, Antiguidades 15','','45 m'],['Pedras dos muros','algumas com mais de 10 m de comprimento','Mc 13:1','','-'],['Degraus até a Porta de Nicanor','15','Mishná','','-'],['Destruição','70 d.C.','Lc 21:5-6; Lc 19:43-44','','-']],
+  cap:{39:[4,21,24],40:[11,12,13],41:[1,2,19,21],42:[2,10],43:[3,21]}},
  eze:{ic:'📜',n:'Templo de Ezequiel',s:'O templo mostrado em visão ao profeta no exílio (573 a.C.)',cv:.52,
   txt:'Ezequiel viu um homem medindo um templo com uma cana de 6 côvados longos (o côvado comum mais um palmo, cerca de 52 cm). As medidas mostram ordem, santidade e simetria perfeitas. Do templo sai um rio que dá vida a tudo por onde passa (Ez 47). Os cristãos interpretam a visão de formas diferentes: como promessa para Israel, como figura da igreja ou como imagem da presença de Deus no novo mundo.',
   m:[['Muro exterior (área total)','500 × 500','Ez 42:15-20',[500,500]],['Cana de medir','6 côvados longos','Ez 40:5'],['Cada portão','50 × 25','Ez 40:15, 21'],['Pátio interior','100 × 100','Ez 40:47'],['Casa do templo (total)','100 × 100','Ez 41:13-14'],['Pórtico','20 × 11','Ez 40:49'],['Lugar Santo','40 × 20','Ez 41:2'],['Santo dos Santos','20 × 20','Ez 41:4'],['Altar (lareira)','12 × 12','Ez 43:16']],
@@ -4620,6 +4717,107 @@ const TPL={
   cap:{65:[21,22]}}
 };
 let tpSel=null,tpUn='c';
+/* ---------- Tabernáculo e templos: toque nas peças ---------- */
+const PCS={
+ tab:[['porta','Porta do átrio','A única entrada do pátio, sempre voltada para o leste. Era uma cortina de 20 côvados, de linho fino bordado em azul, púrpura e carmesim.','Jesus disse: “Eu sou a porta. Se alguém entrar por mim, será salvo.” Há um só caminho até Deus.','Ex 27:16; Jo 10:9'],
+  ['atrio','Átrio (pátio)','Pátio de 100 por 50 côvados (cerca de 45 por 23 metros), cercado por cortinas de linho branco de 5 côvados de altura, presas em 60 colunas.','O linho branco lembra a santidade de Deus. Quem estava fora via só a cerca; era preciso entrar pela porta.','Ex 27:9-18; Ap 19:8'],
+  ['altar','Altar do holocausto','Altar de madeira de acácia coberto de bronze, 5 × 5 côvados e 3 de altura, com um chifre em cada canto. O fogo não podia se apagar.','É o primeiro objeto depois da porta: ninguém chega a Deus sem sacrifício. Cristo se ofereceu “uma vez por todas”.','Ex 27:1-8; Lv 6:13; Hb 10:10-12'],
+  ['pia','Pia de bronze','Bacia feita com os espelhos de bronze das mulheres que serviam à porta. Os sacerdotes lavavam as mãos e os pés antes de servir.','Fala de purificação para o serviço: “Se eu não te lavar, não tens parte comigo.”','Ex 30:17-21; Ex 38:8; Jo 13:8'],
+  ['tenda','A tenda (o tabernáculo)','Tenda de 30 × 10 côvados, com tábuas de acácia cobertas de ouro e quatro coberturas: linho com querubins bordados, pelos de cabra, peles de carneiro tingidas de vermelho e peles finas por cima.','“O Verbo se fez carne e habitou entre nós”: em grego, armou sua tenda entre nós. Por fora, simples; por dentro, ouro.','Ex 26:1-14; Jo 1:14'],
+  ['candelabro','Candelabro de ouro','Feito de um talento (cerca de 34 kg) de ouro puro batido, com sete lâmpadas e enfeites de flores de amendoeira. Era a única luz do Lugar Santo, abastecido com azeite puro.','Jesus é a luz do mundo, e chama a igreja para brilhar com o azeite do Espírito.','Ex 25:31-40; Ex 27:20; Jo 8:12'],
+  ['mesa','Mesa dos pães da presença','Mesa de acácia coberta de ouro, com doze pães, um para cada tribo, trocados todo sábado. Os sacerdotes comiam os pães no lugar santo.','“Eu sou o pão da vida.” Cada tribo estava sempre diante de Deus.','Ex 25:23-30; Lv 24:5-9; Jo 6:35'],
+  ['incenso','Altar do incenso','Pequeno altar de ouro, 1 × 1 côvado e 2 de altura, diante do véu. O incenso queimava de manhã e à tarde, com brasas tiradas do altar de bronze.','Imagem da oração que sobe a Deus, e de Cristo, que vive sempre para interceder por nós.','Ex 30:1-10; Sl 141:2; Hb 7:25; Ap 8:3-4'],
+  ['veu','O véu','Cortina de linho azul, púrpura e carmesim, bordada com querubins, que separava o Lugar Santo do Santo dos Santos. Só o sumo sacerdote passava, uma vez por ano.','Quando Jesus morreu, o véu do templo se rasgou de alto a baixo. Agora há “novo e vivo caminho” até Deus.','Ex 26:31-33; Mt 27:51; Hb 10:19-20'],
+  ['arca','Arca da aliança','Caixa de acácia coberta de ouro, 2,5 × 1,5 × 1,5 côvados. Guardava as tábuas da Lei, um vaso de maná e a vara de Arão. A tampa de ouro, o propiciatório, tinha dois querubins.','No Dia da Expiação o sangue era aspergido sobre o propiciatório. Cristo é a nossa propiciação.','Ex 25:10-22; Lv 16:14-15; Hb 9:4-5; Rm 3:25']],
+ sal:[['altar','Altar de bronze','Enorme altar de 20 × 20 côvados e 10 de altura, no pátio diante do templo. Na dedicação, fogo desceu do céu e consumiu os sacrifícios.','O caminho até Deus continuava passando pelo sacrifício.','2Cr 4:1; 2Cr 7:1-3'],
+  ['mar','Mar de fundição','Grande bacia de bronze, 10 côvados de diâmetro e 5 de altura, apoiada em doze bois voltados para os quatro lados. Servia para os sacerdotes se lavarem. Havia ainda dez pias menores sobre bases com rodas.','A purificação continua necessária para quem serve a Deus.','1Rs 7:23-39; 2Cr 4:6'],
+  ['colunas','Colunas Jaquim e Boaz','Duas colunas de bronze de 18 côvados, com capitéis de 5 côvados enfeitados com lírios e romãs, na entrada do pórtico. Jaquim quer dizer “ele estabelece”; Boaz, “nele há força”.','Quem entrava passava entre dois lembretes: é Deus quem firma e é nele que está a força.','1Rs 7:15-22; Ap 3:12'],
+  ['portico','Pórtico','Entrada do templo, com 20 côvados de largura e 10 de profundidade. Ali Davi e Salomão organizaram os cantores e sacerdotes.','Lugar de passagem entre o povo e a casa de Deus.','1Rs 6:3; 2Cr 3:4'],
+  ['santo','Lugar Santo','Sala de 40 côvados de comprimento, 20 de largura e 30 de altura, com paredes de cedro cobertas de ouro e entalhes de querubins, palmeiras e flores. Tinha dez candelabros, dez mesas e o altar do incenso.','Era a sala do serviço diário dos sacerdotes, cheia de luz, pão e oração.','1Rs 6:15-22; 1Rs 7:48-50; 2Cr 4:7-8'],
+  ['debir','Santo dos Santos','Um cubo perfeito de 20 côvados, todo coberto de ouro. Na dedicação, a nuvem da glória encheu a casa, e os sacerdotes não conseguiam ficar de pé para ministrar.','A nova Jerusalém também é um cubo: lá não haverá templo, porque Deus mesmo habitará com seu povo.','1Rs 6:19-20; 1Rs 8:10-11; Ap 21:16, 22'],
+  ['querubins','Querubins de oliveira','Dois querubins de madeira de oliveira cobertos de ouro, de 10 côvados de altura. As asas abertas iam de parede a parede, por cima da arca.','Lembram a santidade de Deus, guardada e adorada pelos anjos.','1Rs 6:23-28'],
+  ['arca','A arca','Levada do tabernáculo para o templo. Nessa época tinha dentro só as duas tábuas da Lei.','Deus continuava o mesmo do deserto: fiel à sua aliança.','1Rs 8:6-9'],
+  ['camaras','Câmaras laterais','Três andares de salas em volta do templo, com 5, 6 e 7 côvados de largura, usadas para guardar utensílios e ofertas. As vigas não entravam nas paredes do templo.','A casa de Deus também tinha lugar para o trabalho organizado e as ofertas do povo.','1Rs 6:5-10; 1Cr 28:12']],
+ her:[['esplanada','Monte do Templo','Herodes, o Grande, dobrou a área do monte com muros enormes e aterros, formando uma esplanada de cerca de 480 × 300 metros. A obra começou em 20/19 a.C. e durou décadas.','“Em quarenta e seis anos foi edificado este templo”, disseram a Jesus. Ele falava do templo do seu corpo.','Jo 2:19-21; Mc 13:1-2'],
+  ['gentios','Pátio dos Gentios','O grande pátio aberto, onde qualquer pessoa podia entrar, inclusive estrangeiros. Ali funcionava o comércio de animais e a troca de moedas.','Jesus expulsou os cambistas: “Minha casa será chamada casa de oração para todos os povos.”','Mc 11:15-17; Jo 2:13-16'],
+  ['realstoa','Pórtico Real','Grande salão de colunas no lado sul da esplanada, com quatro fileiras de colunas. Era o lugar das reuniões e, provavelmente, de parte do comércio.','Um lugar bonito, mas que precisou ser purificado.','Mt 21:12-13'],
+  ['salomao','Pórtico de Salomão','Galeria coberta no lado leste. Jesus andava ali no inverno, e a igreja de Jerusalém se reunia nesse pórtico.','Os primeiros cristãos começaram a se reunir dentro do próprio templo.','Jo 10:22-23; At 3:11; At 5:12'],
+  ['soreg','Muro de separação','Murinho baixo que cercava a parte interna. Placas em grego e latim avisavam que o estrangeiro que passasse dali seria morto; uma dessas placas foi encontrada.','Paulo escreveu que Cristo derrubou “a parede de separação” entre judeus e gentios.','Ef 2:14; At 21:28-29'],
+  ['formosa','Porta Formosa','Provavelmente a porta de bronze que dava acesso ao Átrio das Mulheres, pelo lado leste.','Ali Pedro disse ao paralítico: “Não tenho prata nem ouro, mas o que tenho isso te dou.”','At 3:1-10'],
+  ['mulheres','Átrio das Mulheres','Pátio onde homens e mulheres de Israel podiam entrar. Tinha os cofres de ofertas, o gazofilácio.','Ali Jesus viu a viúva pobre dar tudo o que tinha. Ali também estava Ana, a profetisa.','Mc 12:41-44; Lc 2:36-38'],
+  ['nicanor','Porta de Nicanor e degraus','Porta grande no alto de quinze degraus semicirculares, onde os levitas cantavam. Dava acesso ao pátio de Israel e dos sacerdotes.','Provavelmente o lugar onde Maria e José apresentaram o menino Jesus.','Lc 2:22-24; Sl 120-134'],
+  ['altar','Altar e pátio dos sacerdotes','Altar de pedras não lavradas, onde os sacrifícios eram oferecidos todos os dias.','Os sacrifícios continuaram até o ano 70, mas o sacrifício definitivo já tinha sido feito na cruz.','Hb 10:11-14'],
+  ['santuario','Santuário','O edifício principal, de cerca de 100 côvados de altura, coberto de mármore branco e ouro. Dentro estavam o Lugar Santo e o Santo dos Santos, separados por um véu.','Zacarias ofereceu incenso ali quando o anjo anunciou João Batista. O véu se rasgou na morte de Jesus.','Lc 1:8-11; Mt 27:51'],
+  ['antonia','Fortaleza Antônia','Fortaleza romana no canto noroeste, de onde os soldados vigiavam o templo.','Paulo foi levado preso para a fortaleza e falou ao povo do alto da escada.','At 21:31-40'],
+  ['pinaculo','Pináculo do templo','Provavelmente o canto sudeste da esplanada, sobre o vale do Cedrom, a mais de 40 metros de altura.','Ali o diabo tentou Jesus a se jogar. Jesus respondeu: “Não tentarás o Senhor teu Deus.”','Mt 4:5-7']]};
+let PCSEL={};
+function pcSVG(k){const sel=PCSEL[k]||PCS[k][0][0],on=id=>id===sel?' on':'',num={};PCS[k].forEach((p,i)=>num[p[0]]=i+1);
+  const g=(id,body,bx,by)=>`<g class="pc${on(id)}" data-pc="${id}" tabindex="0" role="button" aria-label="${esc(PCS[k][num[id]-1][1])}">${body}<g class="pc-n" transform="translate(${bx} ${by})"><circle r="6.2"/><text y="2.3" text-anchor="middle">${num[id]}</text></g></g>`;
+  const LIN='#fbf7ec',GO='#d9a93a',GOD='#9c7420',BR='#b07a3c',BRD='#6e4a22',AZ='#2f5d9e',PU='#6b3d7a',ES='#b3262e';
+  const faixa=(x,y,w,h,vert)=>{let r='';for(let i=0;i<(vert?h:w);i+=3){const c=[AZ,PU,ES][(i/3)%3];r+=vert?`<rect x="${x}" y="${y+i}" width="${w}" height="3" fill="${c}"/>`:`<rect x="${x+i}" y="${y}" width="3" height="${h}" fill="${c}"/>`}return r};
+  if(k==='tab'){let posts='';for(let x=20;x<=320;x+=15){posts+=`<circle cx="${x}" cy="20" r="1.6" fill="${BR}"/><circle cx="${x}" cy="170" r="1.6" fill="${BR}"/>`}for(let y=35;y<170;y+=15){posts+=`<circle cx="20" cy="${y}" r="1.6" fill="${BR}"/><circle cx="320" cy="${y}" r="1.6" fill="${BR}"/>`}
+   let menor='';[-12,-8,-4,0,4,8,12].forEach((dx,i)=>{menor+=`<circle cx="${195+dx}" cy="${70}" r="1.6" fill="#ffd36b"/>`});
+   return `<svg viewBox="0 0 340 196" class="pcsvg" role="group" aria-label="Tabernáculo: toque nas peças">
+   <defs><radialGradient id="pcFogo"><stop offset="0" stop-color="#ffd36b"/><stop offset=".6" stop-color="#e2572b"/><stop offset="1" stop-color="#e2572b" stop-opacity="0"/></radialGradient><filter id="pcSom" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="1.2" dy="1.6" stdDeviation="1.2" flood-color="#3a2410" flood-opacity=".35"/></filter></defs>
+   <rect x="0" y="0" width="340" height="196" rx="10" fill="#e8d6ac"/>
+   ${g('atrio',`<rect x="20" y="20" width="300" height="150" fill="#efe1bd" stroke="${LIN}" stroke-width="3.5"/>${posts}`,300,32)}
+   ${g('porta',`<rect x="15.5" y="65" width="9" height="60" fill="${LIN}"/>${faixa(16.5,65,7,60,true)}`,8,58)}
+   ${g('altar',`<g filter="url(#pcSom)"><rect x="58" y="83" width="24" height="24" fill="${BR}" stroke="${BRD}"/><rect x="62" y="87" width="16" height="16" fill="#5a3a1c"/><circle cx="70" cy="95" r="9" fill="url(#pcFogo)"/>${[[58,83],[82,83],[58,107],[82,107]].map(([x,y])=>`<path d="M${x-2.5} ${y-2.5}h5v5h-5z" fill="${BRD}"/>`).join('')}</g>`,70,74)}
+   ${g('pia',`<g filter="url(#pcSom)"><circle cx="122" cy="95" r="10" fill="${BR}" stroke="${BRD}"/><ellipse cx="122" cy="95" rx="7" ry="6.5" fill="#8fc3dc"/><path d="M118 93q4-3 8 0" stroke="#fff" stroke-width=".8" fill="none" opacity=".8"/></g>`,122,79)}
+   ${g('tenda',`<g filter="url(#pcSom)"><rect x="152" y="52" width="166" height="86" rx="4" fill="#4a3b33"/><rect x="156" y="56" width="158" height="78" rx="2" fill="#8e3b2f"/><rect x="160" y="60" width="150" height="70" fill="#f6e7b8" stroke="${GOD}" stroke-width="1.2"/></g>${faixa(158,60,4,70,true)}`,248,48)}
+   ${g('candelabro',`<g><path d="M195 82v-12M183 70q0 7 12 7q12 0 12-7M187 70q0 4.5 8 4.5q8 0 8-4.5M191 70q0 2 4 2q4 0 4-2" stroke="${GO}" stroke-width="1.6" fill="none"/><path d="M190 82h10" stroke="${GOD}" stroke-width="2"/>${menor}</g>`,180,82)}
+   ${g('mesa',`<g filter="url(#pcSom)"><rect x="184" y="106" width="24" height="14" rx="1" fill="${GO}" stroke="${GOD}"/>${[0,1,2,3,4,5].map(i=>`<ellipse cx="${190}" cy="${108.5+i*1.9}" rx="3.6" ry="1.1" fill="#e9cf98" stroke="#a7834a" stroke-width=".3"/><ellipse cx="${202}" cy="${108.5+i*1.9}" rx="3.6" ry="1.1" fill="#e9cf98" stroke="#a7834a" stroke-width=".3"/>`).join('')}</g>`,180,124)}
+   ${g('incenso',`<g filter="url(#pcSom)"><rect x="239" y="89" width="12" height="12" fill="${GO}" stroke="${GOD}"/><circle cx="245" cy="95" r="2.4" fill="#e2572b"/></g><path d="M245 89c-3-4 3-6 0-10s3-6 1-9" stroke="#9a8f9e" stroke-width="1" fill="none" opacity=".75"/>`,232,82)}
+   ${g('veu',`<rect x="258" y="60" width="5" height="70" fill="${PU}"/>${faixa(258,60,5,70,true)}<path d="M259 76l3 3-3 3M259 106l3 3-3 3" stroke="#e8d08a" stroke-width=".6" fill="none"/>`,261,138)}
+   ${g('arca',`<g filter="url(#pcSom)"><rect x="276" y="89" width="22" height="13" rx="1" fill="${GO}" stroke="${GOD}"/><path d="M276 89c-4-9 4-13 11-6M298 89c4-9-4-13-11-6" fill="#e9c35a" stroke="${GOD}" stroke-width=".7"/><path d="M276 95.5h22" stroke="${GOD}" stroke-width=".5"/></g>`,287,111)}
+   <text x="22" y="186" font-size="7" fill="#6b5442" font-family="Inter,sans-serif" font-weight="700">◀ LESTE (entrada)</text><text x="318" y="186" text-anchor="end" font-size="7" fill="#6b5442" font-family="Inter,sans-serif" font-weight="700">OESTE ▶</text>
+   <text x="210" y="146" text-anchor="middle" font-size="6" fill="#6b5442" font-family="Inter,sans-serif">Lugar Santo</text><text x="287" y="146" text-anchor="middle" font-size="6" fill="#6b5442" font-family="Inter,sans-serif">Santo dos Santos</text>
+   </svg>`}
+  if(k==='sal'){const W=2.6,y0=170,cam=[0,1,2].map(i=>`<rect x="148" y="${y0-13*(i+1)}" width="${302-148}" height="13" fill="#e4d3ae" stroke="#b99a62" stroke-width=".5"/>${Array.from({length:10},(_,j)=>`<rect x="${154+j*15}" y="${y0-13*(i+1)+4}" width="5" height="5" fill="#6d5430" opacity=".55"/>`).join('')}`).join('');
+   const bois=Array.from({length:5},(_,i)=>`<path d="M${70+i*5.5} 170v-6h4v6" fill="#8a5a2b"/>`).join('');
+   return `<svg viewBox="0 0 340 200" class="pcsvg" role="group" aria-label="Templo de Salomão em corte: toque nas partes">
+   <defs><linearGradient id="pcCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ea"/><stop offset="1" stop-color="#f3e9d2"/></linearGradient><linearGradient id="pcOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0cf6e"/><stop offset="1" stop-color="#b98a2a"/></linearGradient></defs>
+   <rect width="340" height="200" rx="10" fill="url(#pcCeu)"/><path d="M0 170h340v30H0z" fill="#cdb48a"/><path d="M0 170h340" stroke="#8d7550"/>
+   ${g('altar',`<path d="M14 170v-24h48v24z" fill="#a8743a" stroke="#6e4a22"/><path d="M14 146h48" stroke="#6e4a22" stroke-width="1.5"/><path d="M20 146c4-10 10-2 14-12 3 8 9 4 12 12" fill="#e7682f" opacity=".85"/><path d="M62 170l8-8" stroke="#6e4a22"/>`,38,136)}
+   ${g('mar',`<path d="M68 157h30l-3 7H71z" fill="#b07a3c" stroke="#6e4a22"/><path d="M66 156h34" stroke="#6e4a22" stroke-width="1.6"/>${bois}`,83,147)}
+   ${g('colunas',`<rect x="104" y="116" width="5" height="54" fill="#b88a4a"/><rect x="112" y="116" width="5" height="54" fill="#a27538"/><path d="M102 116q4.5-9 9 0M110 116q4.5-9 9 0" fill="#d1a254" stroke="#6e4a22" stroke-width=".5"/><circle cx="106.5" cy="111" r="1.2" fill="#b3262e"/><circle cx="114.5" cy="111" r="1.2" fill="#b3262e"/>`,110,100)}
+   ${g('portico',`<rect x="120" y="70" width="${10*W}" height="100" fill="#efe3c6" stroke="#9c7d4a"/><rect x="127" y="128" width="12" height="42" fill="#7a5a30"/>`,133,80)}
+   ${g('camaras',cam,226,166)}
+   ${g('santo',`<rect x="146" y="92" width="${40*W}" height="78" fill="#efe3c6" stroke="#9c7d4a"/><rect x="149" y="96" width="${40*W-6}" height="33" fill="url(#pcOuro)" opacity=".9"/>${Array.from({length:6},(_,j)=>`<rect x="${153+j*17}" y="96" width="4" height="9" fill="#5b4320" opacity=".7"/>`).join('')}${Array.from({length:5},(_,j)=>`<path d="M${158+j*18} 127v-12m-4 4q4 3 8 0" stroke="#7a4f0f" stroke-width="1.1" fill="none"/>`).join('')}`,198,88)}
+   ${g('debir',`<rect x="250" y="92" width="${20*W}" height="78" fill="#efe3c6" stroke="#9c7d4a"/><rect x="250" y="${170-20*W}" width="${20*W}" height="${20*W}" fill="url(#pcOuro)" stroke="#9c7420"/>`,276,100)}
+   ${g('querubins',`<path d="M252 125c8-8 16-6 24 0 8-6 16-8 24 0" fill="none" stroke="#fff3c8" stroke-width="2.2"/><path d="M262 150v-18M290 150v-18" stroke="#fff3c8" stroke-width="2.5"/><circle cx="262" cy="130" r="2.4" fill="#fff3c8"/><circle cx="290" cy="130" r="2.4" fill="#fff3c8"/>`,262,140)}
+   ${g('arca',`<rect x="270" y="160" width="12" height="7" fill="#fff0b8" stroke="#9c7420" stroke-width=".6"/>`,288,160)}
+   <path d="M148 92h154" stroke="#9c7d4a"/><text x="10" y="192" font-size="7" fill="#5a4630" font-family="Inter,sans-serif" font-weight="700">◀ LESTE</text><text x="330" y="192" text-anchor="end" font-size="7" fill="#5a4630" font-family="Inter,sans-serif">Corte lateral, ilustração</text>
+   </svg>`}
+  if(k==='her'){return `<svg viewBox="0 0 340 236" class="pcsvg" role="group" aria-label="Monte do Templo no tempo de Jesus: toque nas partes">
+   <rect width="340" height="236" rx="10" fill="#d9c9a3"/><path d="M0 0h340v236H0z" fill="url(#pcVale)" opacity="0"/>
+   <path d="M330 30v190" stroke="#b3a27c" stroke-width="10" opacity=".5"/><text x="334" y="130" font-size="6" fill="#6b5a3c" font-family="Inter,sans-serif" transform="rotate(90 334 130)" text-anchor="middle">vale do Cedrom</text>
+   ${g('esplanada',`<path d="M40 34L314 30L318 214L36 218Z" fill="#efe4c8" stroke="#8c7550" stroke-width="3"/>`,52,48)}
+   ${g('gentios',`<path d="M48 56h258v128H48z" fill="none"/><text x="78" y="168" font-size="7" fill="#7c6a4c" font-family="Inter,sans-serif" font-weight="600">Pátio dos Gentios</text>`,70,160)}
+   ${g('realstoa',`<rect x="44" y="194" width="270" height="18" fill="#d8c69a" stroke="#8c7550" stroke-width=".8"/>${Array.from({length:22},(_,i)=>`<circle cx="${52+i*12}" cy="199" r="1.2" fill="#8c7550"/><circle cx="${52+i*12}" cy="207" r="1.2" fill="#8c7550"/>`).join('')}`,180,203)}
+   ${g('salomao',`<rect x="300" y="40" width="12" height="150" fill="#d8c69a" stroke="#8c7550" stroke-width=".8"/>${Array.from({length:12},(_,i)=>`<circle cx="306" cy="${48+i*12}" r="1.2" fill="#8c7550"/>`).join('')}`,306,118)}
+   ${g('soreg',`<rect x="104" y="60" width="164" height="112" fill="none" stroke="#7d5a3a" stroke-width="1.2" stroke-dasharray="3 2.5"/>`,104,176)}
+   ${g('mulheres',`<rect x="206" y="82" width="46" height="46" fill="#e9d9b0" stroke="#8c7550"/><rect x="208" y="84" width="6" height="6" fill="#cdb98c"/><rect x="244" y="84" width="6" height="6" fill="#cdb98c"/><rect x="208" y="120" width="6" height="6" fill="#cdb98c"/><rect x="244" y="120" width="6" height="6" fill="#cdb98c"/>`,229,98)}
+   ${g('formosa',`<rect x="250" y="99" width="6" height="12" fill="#b07a3c"/>`,262,94)}
+   ${g('nicanor',`<path d="M206 98a8 8 0 0 0 0 12" fill="none" stroke="#8c7550" stroke-width="2"/><rect x="200" y="100" width="6" height="8" fill="#b07a3c"/>`,198,92)}
+   ${g('altar',`<rect x="118" y="76" width="82" height="56" fill="#e2d3ab" stroke="#8c7550"/><rect x="176" y="96" width="14" height="14" fill="#a9a093" stroke="#6b6358"/><path d="M190 103h8" stroke="#6b6358" stroke-width="3"/><circle cx="183" cy="103" r="3" fill="#e7682f" opacity=".85"/>`,183,90)}
+   ${g('santuario',`<rect x="128" y="88" width="36" height="30" fill="#fbf6ea" stroke="#9c7420" stroke-width="1"/><rect x="160" y="82" width="8" height="42" fill="#fbf6ea" stroke="#9c7420"/><rect x="128" y="92" width="10" height="22" fill="url(#pcOuro2)"/><path d="M138 92v22" stroke="#6b3d7a" stroke-width="1.4"/>`,146,80)}
+   ${g('antonia',`<rect x="18" y="8" width="54" height="30" fill="#b9a57d" stroke="#6b5a3c"/><rect x="16" y="6" width="8" height="8" fill="#a8946c"/><rect x="66" y="6" width="8" height="8" fill="#a8946c"/><rect x="16" y="32" width="8" height="8" fill="#a8946c"/><rect x="66" y="32" width="8" height="8" fill="#a8946c"/>`,45,23)}
+   ${g('pinaculo',`<path d="M318 214l-8-8h8z" fill="#8c7550"/>`,322,204)}
+   <defs><linearGradient id="pcOuro2"><stop offset="0" stop-color="#f0cf6e"/><stop offset="1" stop-color="#b98a2a"/></linearGradient></defs>
+   <text x="14" y="230" font-size="6.5" fill="#5a4630" font-family="Inter,sans-serif" font-weight="700">▲ NORTE ao alto · LESTE à direita</text><text x="326" y="230" text-anchor="end" font-size="6.5" fill="#5a4630" font-family="Inter,sans-serif">Ilustração, fora de escala</text>
+   </svg>`}
+  return ''}
+function pcBloco(k){if(!PCS[k])return'';const sel=PCSEL[k]||PCS[k][0][0],i=PCS[k].findIndex(p=>p[0]===sel),p=PCS[k][i];
+  return `<h3 class="mh3">Toque nas partes</h3><p class="note" style="margin-top:-4px">Desenho para estudo. Toque num número ou numa peça para ver o que era, para que servia e o que aponta em Cristo.</p>
+  <div class="pcw"><div class="pc-box">${pcSVG(k)}</div><div class="pc-det"><div class="le-k" style="margin:0">${i+1} de ${PCS[k].length}</div><h3 style="margin:4px 0 8px">${esc(p[1])}</h3><p class="le-p">${esc(p[2])}</p><p class="pc-cr"><b>Aponta para Cristo:</b> ${esc(p[3])}</p><div class="chips" style="margin:0">${refBtns(p[4])}</div>
+  <div class="pc-nav"><button type="button" class="sm" data-pcmv="-1" ${i?'':'disabled'}>‹ Anterior</button><button type="button" class="sm" data-pcmv="1" ${i<PCS[k].length-1?'':'disabled'}>Próxima ›</button></div></div></div>
+  <div class="pc-ls">${PCS[k].map((q,j)=>`<button type="button" class="${q[0]===sel?'on':''}" data-pc="${q[0]}"><span>${j+1}</span>${esc(q[1])}</button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#tpBox'))return;
+  const pc=t.closest('[data-pc]');if(pc){PCSEL[tpSel]=pc.dataset.pc;renderTpl();const d=document.querySelector('#tpBox .pc-det');if(d&&innerWidth<820&&pc.closest('.pc-ls'))d.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+  const mv=t.closest('[data-pcmv]');if(mv){const L=PCS[tpSel],i=L.findIndex(p=>p[0]===(PCSEL[tpSel]||L[0][0]));const j=Math.max(0,Math.min(L.length-1,i+ +mv.dataset.pcmv));PCSEL[tpSel]=L[j][0];renderTpl();return}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest&&e.target.closest('#tpBox g[data-pc]');if(!g)return;e.preventDefault();PCSEL[tpSel]=g.dataset.pc;renderTpl();const n=document.querySelector(`#tpBox g[data-pc="${g.dataset.pc}"]`);if(n)n.focus()});
+
 function tplDoCap(){const{b,c}=S.cur;for(const[k,t]of Object.entries(TPL))if((t.cap[b]||[]).includes(c))return k;return null}
 const toM=(s,cv)=>{const pure=/^[\d,\s×]+$/.test(s),r=s.replace(/ côvados?( longos)?/g,'').replace(/(\d+(?:,\d+)?)/g,x=>{const n=parseFloat(x.replace(',','.'))*cv;return (n>=10?Math.round(n):n.toFixed(1).replace('.',','))+(pure?'':' m')});return pure?r+' m':r};
 function tplSVG(k){
@@ -4684,7 +4882,7 @@ function tplSVG(k){
    ${L(0,555,'Esquema simplificado · Oeste ← → Leste','start',17,'var(--muted)')}</svg>`;
 }
 let estSel='cab';
-const MDK=['tab','sal','zor','eze','dan','noe','nj'];
+const MDK=['tab','sal','zor','her','eze','dan','noe','nj'];
 function renderTpl(){
   const box=$('tpBox');if(!box)return;const kc=tplDoCap(),ck=S.cur.b+'-'+S.cur.c;if(!tpSel||(kc&&renderTpl.last!==ck))tpSel=kc||tpSel||'tab';renderTpl.last=ck;
   const t=TPL[tpSel],refs=s=>{let lb=-1;return s.split(';').map(x=>x.trim()).map(r=>{const m=r.match(/^(?:(\S+) )?(\d+):(\d+)/);let bi=-1;if(m){bi=m[1]?BOOKS.findIndex(B=>B.a===m[1]):lb;lb=bi}return m&&bi>=0?`<button class="chip" data-go="${bi}:${m[2]}:${m[3]}">${esc(r)}</button>`:esc(r)}).join(' ')};
@@ -4698,9 +4896,9 @@ function renderTpl(){
     <div class="estlist">${t.partes.map(q=>`<button data-part="${q[0]}" class="${q[0]===estSel?'on':''}"><i style="background:${q[3]}"></i>${esc(q[1])}</button>`).join('')}</div></div></div>
     <h3 class="mh3">A estátua de ouro (Daniel 3)</h3>`}
   box.innerHTML=`<div class="le-pane"><h3 style="margin:0 0 4px">${esc(t.n)}</h3><p class="note" style="margin:0 0 10px">${esc(t.s)}${kc===tpSel?' · <b>no capítulo que você está lendo</b>':''}</p><p class="le-p">${esc(t.txt)}</p>
-  ${extra}
+  ${PCS[tpSel]?pcBloco(tpSel):''}${extra}
   <div class="seg sm" style="margin:6px 0 10px"><button data-un="c" class="${tpUn==='c'?'on':''}">Côvados</button><button data-un="m" class="${tpUn==='m'?'on':''}">Metros</button></div>
-  ${tpSel==='dan'?'':`<div class="tp-svg">${tplSVG(tpSel)}</div>`}
+  ${tpSel==='dan'||tpSel==='her'?'':`${PCS[tpSel]?'<h3 class="mh3">Planta com as medidas</h3>':''}<div class="tp-svg">${tplSVG(tpSel)}</div>`}
   <table class="tp-t"><thead><tr><th>Parte</th><th>Medida (${tpUn==='m'?'metros':'côvados'})</th><th>Texto</th></tr></thead><tbody>${t.m.map(([p,v,r,_,mt])=>`<tr><td>${esc(p)}</td><td><b>${esc(val(v,mt))}</b></td><td>${refs(r)}</td></tr>`).join('')}</tbody></table>
   <p class="note">1 côvado ≈ ${String(t.cv).replace('.',',')} m${tpSel==='eze'?' (côvado longo: o comum mais um palmo, Ez 40:5)':' (do cotovelo à ponta dos dedos)'}${tpSel==='nj'?'; 1 estádio ≈ 185 m':''}. As conversões são aproximadas. ${tpSel==='tab'?'A divisão interna da tenda segue a tradição judaica.':''}${tpSel==='eze'?'Algumas traduções trazem “canas” em vez de côvados em Ez 42:16-20.':''}${tpSel==='dan'?'A identificação dos reinos depois de Babilônia segue a interpretação cristã tradicional; o texto nomeia Babilônia (2:38), a Média e a Pérsia (8:20) e a Grécia (8:21).':''}</p></div>`;
   const h=$('mdHint');if(h)h.innerHTML=kc?`<button class="mdlink" data-gomed="${kc}"><span class="mic">${icE(TPL[kc].ic||'📐')}</span><span><b>${esc(nm(S.cur.b,S.cur.c))} traz medidas: ${esc(TPL[kc].n)}</b><small>Ver plantas, medidas em côvados e metros e o significado na aba Medidas</small></span><span aria-hidden="true">→</span></button>`:'';
@@ -5159,6 +5357,7 @@ async function baixarTudo(){
     const L=await fj('d/arquivos.json'),c=await caches.open('fnp-dados');let i=0,bytes=0;const fila=L.slice();
     await Promise.all([0,1,2,3].map(async()=>{while(fila.length){const f=fila.shift();if(!(await c.match(f))){const r=await fetch(f,{cache:'no-cache'});if(r.ok){bytes+=+(r.headers.get('content-length')||0);await c.put(f,r)}}i++;st.textContent='Baixando… '+i+' de '+L.length}}));
     for(const v of ['vendor/leaflet.js','vendor/jspdf.umd.min.js','vendor/pdf.min.js','vendor/pdf.worker.min.js','vendor/mammoth.browser.min.js']){try{if(!(await c.match(v))){const r=await fetch(v);if(r.ok)await c.put(v,r)}}catch(e){}}
+    try{st.textContent='Baixando o relevo 3D…';const mc=await caches.open('fnp-fotos');for(let x=R3.tx[0];x<=R3.tx[1];x++)for(let y=R3.ty[0];y<=R3.ty[1];y++){const u=`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${R3.z}/${x}/${y}.png`;try{if(!(await mc.match(u))){const r=await fetch(u,{mode:'cors'});if(r.ok)await mc.put(u,r)}}catch(e){}}}catch(e){}
     try{st.textContent='Baixando as fotos da Arqueologia…';const A=await fj('d/arq.json');ARQ.off=false;await arqBuscar(A);const fc=await caches.open('fnp-fotos');const us=A.map(x=>ARQ.img[x.id]&&ARQ.img[x.id].src).filter(Boolean);const tot=us.length;let k=0;
       await Promise.all([0,1,2].map(async()=>{while(us.length){const u=us.shift();try{if(!(await fc.match(u))){const r=await fetch(u,{mode:'no-cors'});await fc.put(u,r)}}catch(e){}k++;st.textContent='Baixando as fotos da Arqueologia… '+k+' de '+tot}}))}catch(e){}
     await renderOff();$('offSt').className='status';$('offSt').textContent='Pronto! Agora o app funciona mesmo sem internet.';return;
@@ -5522,6 +5721,161 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{const c=e.target.closest('[data-igv]');if(!c||!IGM)return;const r=IGM.rotas[+c.dataset.igv];if(c.checked)r.addTo(IGM.m);else r.remove()});
 
+/* ---------- Viagens da Bíblia (rotas animadas) ---------- */
+const VG={i:0,k:-1,play:false,vel:1,m:null,base:'sat',tok:0,L:null};
+const vgRed=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function vgKm(a,b){const r=Math.PI/180,dLa=(b[0]-a[0])*r,dLo=(b[1]-a[1])*r,x=Math.sin(dLa/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLo/2)**2;return 2*6371*Math.asin(Math.sqrt(x))}
+function vgCurva(a,b,sg){const n=48,dx=b[0]-a[0],dy=b[1]-a[1],c=[(a[0]+b[0])/2-dy*.13*sg,(a[1]+b[1])/2+dx*.13*sg],P=[];for(let t=0;t<=n;t++){const u=t/n,v=1-u;P.push([v*v*a[0]+2*v*u*c[0]+u*u*b[0],v*v*a[1]+2*v*u*c[1]+u*u*b[1]])}return P}
+function vgDados(v){if(v._p)return v._p;const S=v.s,legs=[null],km=[0],ac=[0];for(let j=1;j<S.length;j++){const a=S[j-1].ll,b=S[j].ll;legs.push(vgCurva(a,b,j%2?1:-1));km.push(vgKm(a,b));ac.push(ac[j-1]+km[j])}return v._p={legs,km,ac}}
+const vgFmt=n=>Math.round(n).toLocaleString('pt-BR');
+async function renderViagens(){
+  const box=$('vgCard');
+  try{await Promise.all([fj('d/viagens.json'),fj('d/geo.json')]);}catch(e){box.innerHTML='<p class="note">Não foi possível carregar as viagens agora.</p>';return}
+  const D=FJ['d/viagens.json'];
+  $('vgEsc').innerHTML=D.v.map((v,i)=>`<button role="tab" aria-selected="${i===VG.i}" class="${i===VG.i?'on':''}" data-vgi="${i}"><i style="background:${v.cor}"></i><span><b>${esc(v.n)}</b><small>${esc(v.d)}</small></span></button>`).join('');
+  try{await msLeafLoad();await fj('d/paises.json')}catch(e){$('vgMap').innerHTML='<p class="note" style="padding:16px">Não foi possível carregar o mapa agora. Toque em Mais › Ajustes › “Baixar tudo para usar sem internet” quando estiver conectado.</p>';vgCartao();vgLista();return}
+  if(!VG.m)vgMapa();setTimeout(()=>VG.m.invalidateSize(),60);
+  if(!VG.L||VG.L.i!==VG.i)vgEscolher(VG.i,true);else{vgCartao();vgLista()}
+}
+function vgMapa(){
+  const D=FJ['d/viagens.json'],G=FJ['d/geo.json'],el=$('vgMap');
+  const m=L.map(el,{zoomSnap:.25,minZoom:3,maxZoom:10,zoomControl:false,attributionControl:true}).setView([31.5,35],5);m.attributionControl.setPrefix(false);
+  m.createPane('vgBase').style.zIndex=150;
+  L.geoJSON(FJ['d/paises.json'],{pane:'vgBase',style:{weight:.6,color:cssCor('--coast'),fillColor:cssCor('--landc'),fillOpacity:1},interactive:false}).addTo(m);
+  try{L.polygon(rings(G.base.lakes),{pane:'vgBase',className:'llake',interactive:false}).addTo(m);L.polyline(rings(G.base.rivers),{pane:'vgBase',className:'lriver',interactive:false}).addTo(m)}catch(e){}
+  VG.sat=L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',{maxZoom:10,maxNativeZoom:8,attribution:'Relevo: NASA Blue Marble (GIBS)',className:'vg-sat'});
+  try{VG.base=localStorage.getItem('fnp-vgbase')||'sat'}catch(e){}
+  if(VG.base==='sat')VG.sat.addTo(m);
+  const alt=L.layerGroup().addTo(m);
+  D.alt.forEach(([n,la,lo,h])=>L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'vg-alt',html:`<span class="${h.startsWith('−')?'bx':'al'}">${h.startsWith('−')?'▼':'▲'} <b>${esc(n)}</b> ${esc(h)}</span>`,iconSize:null})}).addTo(alt));
+  const zc=()=>el.classList.toggle('vg-z',m.getZoom()>=7);m.on('zoomend',zc);zc();
+  VG.fundo=L.layerGroup().addTo(m);VG.feito=L.layerGroup().addTo(m);VG.pins=L.layerGroup().addTo(m);VG.m=m;
+  document.querySelectorAll('#vgBase [data-vb]').forEach(b=>b.classList.toggle('on',b.dataset.vb===VG.base));
+}
+function vgEscolher(i,semZoom){vgPausa();VG.i=i;VG.k=-1;VG.tok++;const D=FJ['d/viagens.json'],v=D.v[i],P=vgDados(v);VG.L={i};
+  document.querySelectorAll('#vgEsc [data-vgi]').forEach(b=>{const on=+b.dataset.vgi===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  if(VG.m){VG.fundo.clearLayers();VG.feito.clearLayers();VG.pins.clearLayers();
+    for(let j=1;j<v.s.length;j++)L.polyline(P.legs[j],{color:v.cor,weight:3,opacity:.32,dashArray:v.s[j].m?'2 7':null,interactive:false}).addTo(VG.fundo);
+    v.s.forEach((st,j)=>L.circleMarker(st.ll,{radius:4,weight:1.5,color:'#fff',fillColor:v.cor,fillOpacity:.55}).bindTooltip(st.n,{direction:'top'}).on('click',()=>{vgPausa();vgMostra(j,true)}).addTo(VG.fundo));
+    VG.m.fitBounds(L.latLngBounds(v.s.map(x=>x.ll)),{padding:[36,36],maxZoom:8,animate:!semZoom})}
+  $('vgNota').textContent=v.i;vgCartao();vgLista();vgHud()}
+function vgDesenhaAte(k){const v=FJ['d/viagens.json'].v[VG.i],P=vgDados(v);VG.feito.clearLayers();VG.pins.clearLayers();
+  for(let j=1;j<=k;j++)L.polyline(P.legs[j],{color:v.cor,weight:5,opacity:.95,dashArray:v.s[j].m?'1 9':null,lineCap:'round',className:'vg-linha',interactive:false}).addTo(VG.feito);
+  for(let j=0;j<=k;j++)L.marker(v.s[j].ll,{keyboard:false,icon:L.divIcon({className:'vg-pin'+(j===k?' on':''),html:`<span style="--c:${v.cor}">${j+1}</span>`,iconSize:[28,28],iconAnchor:[14,14]})}).bindTooltip(v.s[j].n,{direction:'top',offset:[0,-12]}).on('click',()=>{vgPausa();vgMostra(j,true)}).addTo(VG.pins)}
+function vgMostra(k,zoom){const v=FJ['d/viagens.json'].v[VG.i];VG.k=k;vgDesenhaAte(k);if(zoom&&k>=0)VG.m.flyTo(v.s[k].ll,Math.max(VG.m.getZoom(),6.5),{duration:vgRed()?0:.8});vgCartao();vgLista();vgHud()}
+function vgHud(){const v=FJ['d/viagens.json'].v[VG.i],k=VG.k,P=vgDados(v);$('vgHud').innerHTML=k<0?`<b>${esc(v.n)}</b><span>${v.s.length} paradas · ${vgFmt(P.ac[v.s.length-1])} km</span>`:`<b>${k+1}. ${esc(v.s[k].n)}</b><span>${vgFmt(P.ac[k])} km percorridos</span>`;
+  const pl=$('vgPlay');pl.innerHTML=VG.play?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>';pl.setAttribute('aria-label',VG.play?'Pausar':(k<0?'Iniciar a viagem':'Continuar'));
+  $('vgAnt').disabled=k<=0&&!VG.play;$('vgProx').disabled=k>=v.s.length-1}
+function vgCartao(){const D=FJ['d/viagens.json'];if(!D)return;const v=D.v[VG.i],k=VG.k,P=vgDados(v),N=v.s.length;
+  if(k<0){$('vgCard').innerHTML=`<div class="vg-k" style="--c:${v.cor}">${esc(v.d)} · ${esc(v.r)}</div><h3>${esc(v.n)}</h3><p>${esc(v.i)}</p><div class="vg-num"><span><b>${N}</b>paradas</span><span><b>${vgFmt(P.ac[N-1])}</b>km no total</span></div><button class="pri vg-go" id="vgGo">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>'} Começar a viagem</button>`;return}
+  const st=v.s[k],mar=st.m,km=P.km[k],dias=!mar&&k&&v.id!=='exodo'&&v.id!=='exilio'?Math.max(1,Math.round(km/25)):0;
+  $('vgCard').innerHTML=`<div class="vg-k" style="--c:${v.cor}">Parada ${k+1} de ${N}${st.q?' · '+esc(st.q):''}</div><h3>${esc(st.n)}</h3><p>${esc(st.t)}</p><div class="chips ac-refs">${refBtns(st.r)}</div>
+   <div class="vg-dist">${k?`<span>${mar?'⛵ Por mar':'🚶 Trecho'}: <b>${vgFmt(km)} km</b></span>`:''}<span>Total: <b>${vgFmt(P.ac[k])} km</b></span>${dias?`<span>Cerca de <b>${dias} ${dias>1?'dias':'dia'}</b> a pé</span>`:''}</div>
+   ${k===N-1?`<p class="note" style="margin:12px 0 0">Fim da viagem. Escolha outra viagem acima ou toque em ⏮ para ver de novo.</p>`:''}`}
+function vgLista(){const D=FJ['d/viagens.json'];if(!D)return;const v=D.v[VG.i];$('vgLs').innerHTML=v.s.map((st,j)=>`<li><button class="${j===VG.k?'on':j<VG.k?'ok':''}" data-vgk="${j}" style="--c:${v.cor}"><span>${j+1}</span><b>${esc(st.n)}</b>${st.m?'<small>por mar</small>':''}</button></li>`).join('');
+  const on=$('vgLs').querySelector('.on');if(on&&VG.play)on.scrollIntoView({block:'nearest'})}
+function vgPausa(){if(!VG.play)return;VG.play=false;VG.tok++;try{vgHud()}catch(e){}}
+async function vgAnima(k){const tok=++VG.tok,v=FJ['d/viagens.json'].v[VG.i],P=vgDados(v),pts=P.legs[k];
+  vgDesenhaAte(k-1);VG.k=k-1;vgHud();
+  const b=L.latLngBounds([pts[0],pts[pts.length-1]]);if(!VG.m.getBounds().pad(-.12).contains(b)||VG.m.getZoom()<5){VG.m.flyToBounds(b,{padding:[70,70],maxZoom:8,duration:vgRed()?0:.9});await new Promise(r=>setTimeout(r,vgRed()?0:950))}
+  if(tok!==VG.tok)return;
+  if(!vgRed()){const ln=L.polyline([pts[0]],{color:v.cor,weight:5,opacity:.95,dashArray:v.s[k].m?'1 9':null,lineCap:'round',interactive:false}).addTo(VG.feito),
+     dot=L.marker(pts[0],{interactive:false,keyboard:false,icon:L.divIcon({className:'vg-dot',html:`<span style="--c:${v.cor}">${v.s[k].m?'⛵':''}</span>`,iconSize:[22,22],iconAnchor:[11,11]})}).addTo(VG.feito);
+    const dur=Math.min(4200,Math.max(1300,P.km[k]*5))/VG.vel,t0=performance.now();
+    await new Promise(res=>{const f=now=>{if(tok!==VG.tok)return res();const u=Math.min(1,(now-t0)/dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,n=Math.max(1,Math.round(e*(pts.length-1)));ln.setLatLngs(pts.slice(0,n+1));dot.setLatLng(pts[n]);if(u<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)})}
+  if(tok!==VG.tok)return;vgMostra(k);
+  if(VG.play){if(k>=v.s.length-1){VG.play=false;vgHud();return}const espera=Math.min(6500,2200+v.s[k].t.length*18)/VG.vel;await new Promise(r=>setTimeout(r,espera));if(tok===VG.tok&&VG.play)vgAnima(k+1)}}
+function vgPlay(){const v=FJ['d/viagens.json'].v[VG.i];if(VG.play){vgPausa();return}VG.play=true;
+  if(VG.k>=v.s.length-1)VG.k=-1;
+  if(VG.k<0){vgMostra(0,true);vgHud();const tok=VG.tok;setTimeout(()=>{if(VG.play&&tok===VG.tok)vgAnima(1)},Math.min(5000,1800+v.s[0].t.length*15)/VG.vel)}else vgAnima(VG.k+1)}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#viagens'))return;
+  const c=t.closest('[data-vgi]');if(c){vgEscolher(+c.dataset.vgi);$('vgMap').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+  const k=t.closest('[data-vgk]');if(k){vgPausa();vgMostra(+k.dataset.vgk,true);return}
+  const b=t.closest('[data-vb]');if(b&&VG.m){VG.base=b.dataset.vb;if(VG.base==='sat')VG.sat.addTo(VG.m);else VG.sat.remove();document.querySelectorAll('#vgBase [data-vb]').forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('fnp-vgbase',VG.base)}catch(e){}return}
+  if(t.closest('#vgPlay')||t.closest('#vgGo')){vgPlay();return}
+  if(t.closest('#vgIni')){vgPausa();VG.k=-1;vgEscolher(VG.i);return}
+  if(t.closest('#vgAnt')){vgPausa();if(VG.k>0)vgMostra(VG.k-1,true);return}
+  if(t.closest('#vgProx')){const v=FJ['d/viagens.json'].v[VG.i];vgPausa();if(VG.k<v.s.length-1){if(VG.k<0)vgMostra(0,true);else{VG.play=false;vgAnima(VG.k+1)}}return}
+  if(t.closest('#vgVel')){VG.vel=VG.vel===1?2:1;$('vgVel').textContent=VG.vel+'×';return}
+});
+
+/* ---------- Israel em 3D (relevo real, desenho em voxel) ---------- */
+const R3={z:8,tx:[152,154],ty:[102,106],cut:[9,155,555,1136],mpp:521,ex:3,ph:.55,d:260,alt:120,hz:0,t:[270,560],st:'',ok:false,busy:false,pend:false};
+const R3L=[['Jerusalém',31.778,35.235,'754 m',1],['Mar Morto',31.5,35.5,'−430 m',2],['Mar da Galileia',32.82,35.59,'−212 m',2],['Monte Hermom',33.416,35.857,'2.814 m',1],['Belém',31.705,35.2,'',0],['Jericó',31.87,35.444,'−250 m',0],['Nazaré',32.7,35.3,'',0],['Cafarnaum',32.88,35.575,'',0],['Monte Carmelo',32.73,35.05,'546 m',1],['Monte Tabor',32.687,35.39,'575 m',0],['Monte Nebo',31.767,35.726,'817 m',0],['Hebrom',31.53,35.095,'930 m',0],['Berseba',31.24,34.84,'',0],['Samaria',32.28,35.197,'',0],['Jope',32.05,34.75,'',0],['Gaza',31.5,34.46,'',0],['Damasco',33.51,36.29,'',0],['Rio Jordão',32.25,35.56,'',3],['Mar Mediterrâneo',32.4,34.35,'',3],['Deserto da Judeia',31.55,35.33,'',3],['Neguebe',30.8,34.85,'',3]];
+function r3px(lat,lon){const n=2**R3.z,X=(lon+180)/360*n*256,Y=(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n*256;return[X-R3.tx[0]*256-R3.cut[0],Y-R3.ty[0]*256-R3.cut[1]]}
+async function r3Carrega(){if(R3.ok||R3.busy)return;R3.busy=true;const[x0,x1]=R3.tx,[y0,y1]=R3.ty,TW=(x1-x0+1)*256,TH=(y1-y0+1)*256,cv=document.createElement('canvas');cv.width=TW;cv.height=TH;const cx=cv.getContext('2d',{willReadFrequently:true});
+  const L=[];for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)L.push([x,y]);let n=0;
+  const um=([x,y])=>new Promise((res,rej)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{cx.drawImage(im,(x-x0)*256,(y-y0)*256);n++;r3Msg(`Baixando o relevo… ${n} de ${L.length}`);res()};im.onerror=rej;im.src=`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${R3.z}/${x}/${y}.png`});
+  try{r3Msg('Baixando o relevo…');for(let i=0;i<L.length;i+=4)await Promise.all(L.slice(i,i+4).map(um))}catch(e){R3.busy=false;r3Msg('Não foi possível baixar o relevo agora. É preciso internet na primeira vez; depois ele fica guardado no aparelho.',true);return}
+  const[c0,r0,c1,r1]=R3.cut,W=c1-c0,H=r1-r0,d=cx.getImageData(c0,r0,W,H).data,hm=new Float32Array(W*H);
+  for(let i=0;i<W*H;i++){const j=i*4;hm[i]=d[j]*256+d[j+1]+d[j+2]/256-32768}
+  R3.W=W;R3.H=H;R3.hm=hm;R3.agua=new Uint8Array(W*H);
+  const box=(la0,la1,lo0,lo1)=>{const[a,b]=r3px(la1,lo0),[c,e]=r3px(la0,lo1);return[a,b,c,e]},DS=box(31.05,31.8,35.33,35.62),GL=box(32.68,32.92,35.5,35.67);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,h=hm[i];const lon=(x+c0+R3.tx[0]*256)/(2**R3.z*256)*360-180;
+    const inn=(b)=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3];
+    if((inn(DS)&&h<-395)||(inn(GL)&&h<-206)||(h<=0&&(lon<35.2||y>H*.82&&lon>34.8&&h<-5)))R3.agua[i]=1}
+  r3Cores();R3.ok=true;R3.busy=false;r3Msg('');R3.t=r3px(31.9,35.25);r3Vista('mar')}
+function r3Cores(){const W=R3.W,H=R3.H,hm=R3.hm,ag=R3.agua,c=new Uint32Array(W*H),k=R3.ex/R3.mpp;
+  const P=[[-450,[176,160,104]],[-100,[190,170,110]],[0,[164,172,108]],[200,[150,165,98]],[500,[196,180,122]],[800,[186,152,96]],[1200,[160,124,82]],[2000,[140,112,86]],[2600,[236,232,224]]];
+  const cor=h=>{for(let i=1;i<P.length;i++)if(h<=P[i][0]){const[a,ca]=P[i-1],[b,cb]=P[i],u=Math.max(0,Math.min(1,(h-a)/(b-a)));return ca.map((v,j)=>v+(cb[j]-v)*u)}return P[P.length-1][1]};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;let r,g,b;
+    if(ag[i]){const dd=Math.min(1,Math.max(0,-hm[i]/1500));r=70-40*dd;g=130-50*dd;b=170-30*dd}else{[r,g,b]=cor(hm[i])}
+    const hx=(hm[y*W+Math.min(W-1,x+1)]-hm[y*W+Math.max(0,x-1)])*k*.5,hy=(hm[Math.min(H-1,y+1)*W+x]-hm[Math.max(0,y-1)*W+x])*k*.5;
+    const s=ag[i]?1:Math.max(.45,Math.min(1.35,1+(-hx*.8-hy*.6)*3.2));r=Math.min(255,r*s);g=Math.min(255,g*s);b=Math.min(255,b*s);
+    c[i]=(255<<24)|(b<<16)|(g<<8)|r}
+  R3.cor=c}
+function r3Msg(t,erro){const m=$('r3Msg');if(!m)return;m.textContent=t;m.hidden=!t;m.classList.toggle('err',!!erro)}
+function r3Vista(v){const V={mar:[-Math.PI*.5,250,230,-40],sul:[.12,430,260,-50],norte:[Math.PI-.1,360,260,-50],leste:[Math.PI*.5,250,230,-40],cima:[.05,470,620,-20]};const[a,d,al,hz]=V[v]||V.mar;R3.ph=a;R3.d=d;R3.alt=al;R3.hz=hz;R3.t=r3px(31.9,35.3);r3Pede();document.querySelectorAll('#r3Vis [data-r3v]').forEach(b=>b.classList.toggle('on',b.dataset.r3v===v))}
+function r3Pede(){if(R3.pend)return;R3.pend=true;requestAnimationFrame(()=>{R3.pend=false;r3Desenha()})}
+function r3Desenha(){const cv=$('r3Cv');if(!cv||!R3.ok)return;const box=cv.parentElement,sw=Math.max(200,Math.round(box.clientWidth)),sh=Math.max(200,Math.round(box.clientHeight));
+  if(cv.width!==sw||cv.height!==sh){cv.width=sw;cv.height=sh;R3.img=null}
+  const cx=cv.getContext('2d');if(!R3.img){R3.img=cx.createImageData(sw,sh);R3.buf=new Uint32Array(R3.img.data.buffer)}
+  const buf=R3.buf,W=R3.W,H=R3.H,hm=R3.hm,col=R3.cor,k=R3.ex/R3.mpp,sin=Math.sin(R3.ph),cos=Math.cos(R3.ph);
+  const px=R3.t[0]+R3.d*sin,py=R3.t[1]+R3.d*cos,hc=(()=>{const xi=px|0,yi=py|0;return xi>=0&&yi>=0&&xi<W&&yi<H?Math.max(0,hm[yi*W+xi]*k):0})(),cam=hc+R3.alt,hor=sh*.24+R3.hz,esc=sw*.62;
+  for(let y=0;y<sh;y++){const u=y/sh,r=(150+60*u)|0,g=(190+40*u)|0,b=(222+20*u)|0,c=(255<<24)|(b<<16)|(g<<8)|r;buf.fill(c,y*sw,(y+1)*sw)}
+  const yb=new Int32Array(sw).fill(sh),far=Math.max(R3.d*2.6,900);
+  const LB=R3L.map(l=>{const[x,y]=r3px(l[1],l[2]),rx=x-px,ry=y-py,z=-(rx*sin+ry*cos),u=rx*cos-ry*sin,xi=x|0,yi=y|0,h=xi>=0&&yi>=0&&xi<W&&yi<H?Math.max(hm[yi*W+xi],l[4]===2?hm[yi*W+xi]:0)*k:0;return{l,z,sx:Math.round((u/z+1)*sw/2),sy:(cam-h)/z*esc+hor,vis:false}}).filter(o=>o.z>2&&o.sx>=0&&o.sx<sw).sort((a,b)=>a.z-b.z);
+  const RT=r3Rota(px,py,sin,cos,k,cam,hor,esc,sw);let li=0,ri=0;
+  for(let z=1,dz=.6;z<far;z+=dz,dz*=1.012){
+    while(li<LB.length&&LB[li].z<=z){const o=LB[li];o.vis=o.sy<=yb[o.sx]+3;li++}
+    while(ri<RT.length&&RT[ri].z<=z){const o=RT[ri];o.vis=o.sx>=0&&o.sx<sw&&o.sy<=yb[o.sx]+3;ri++}
+    let lx=-cos*z-sin*z+px,ly=sin*z-cos*z+py;const rx2=cos*z-sin*z+px,ry2=-sin*z-cos*z+py,dx=(rx2-lx)/sw,dy=(ry2-ly)/sw,nev=Math.min(1,z/far);
+    const fr=Math.min(.75,nev*nev*.9),fc=[200,222,238];
+    for(let i=0;i<sw;i++,lx+=dx,ly+=dy){const xi=lx|0,yi=ly|0;if(xi<0||yi<0||xi>=W||yi>=H)continue;const id=yi*W+xi,h=Math.max(hm[id],R3.agua[id]?Math.min(hm[id],0):hm[id])*k,hs=((cam-(R3.agua[id]&&hm[id]>-380?0:h))/z*esc+hor)|0;
+      if(hs<yb[i]){let c=col[id];if(fr>0){const r=c&255,g=(c>>8)&255,b=(c>>16)&255;c=(255<<24)|((b+(fc[2]-b)*fr)<<16)|((g+(fc[1]-g)*fr)<<8)|(r+(fc[0]-r)*fr)}const top=Math.max(0,hs);for(let y=top;y<yb[i];y++)buf[y*sw+i]=c;yb[i]=top}}}
+  cx.putImageData(R3.img,0,0);
+  if(RT.length){const v=FJ['d/viagens.json'].v[VG.i];cx.lineWidth=3.5;cx.lineCap='round';cx.strokeStyle=v.cor;cx.shadowColor='rgba(0,0,0,.5)';cx.shadowBlur=3;cx.beginPath();let on=false;
+    RT.slice().sort((a,b)=>a.o-b.o).forEach(o=>{if(o.vis&&o.z>2){if(!on||o.br)cx.moveTo(o.sx,o.sy);else cx.lineTo(o.sx,o.sy);on=true}else on=false});cx.stroke();cx.shadowBlur=0}
+  cx.textAlign='center';cx.textBaseline='bottom';
+  const ocup=[],livre=(x0,y0,x1,y1)=>!ocup.some(r=>x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1]);
+  const vis=LB.filter(o=>o.vis&&(o.l[4]===1||o.l[4]===2||(o.l[4]===0&&o.z<R3.d*1.25)||(o.l[4]===3&&o.z<R3.d*1.6))).sort((a,b)=>((a.l[4]===1||a.l[4]===2)?0:1)-((b.l[4]===1||b.l[4]===2)?0:1)||a.z-b.z).filter(o=>{const fs=12,tx=o.l[0]+(o.l[3]?' · '+o.l[3]:''),w=tx.length*fs*.56+12,x0=o.sx-w/2,y1=o.sy-4,y0=y1-fs-8;if(!livre(x0-2,y0-2,x0+w+2,y1+2))return false;ocup.push([x0,y0,x0+w,y1]);return true});
+  vis.sort((a,b)=>b.z-a.z).forEach(o=>{const[n,,,h,t]=o.l,y=o.sy-4,fs=12;
+    if(t===3){cx.font=`italic 600 ${fs}px Literata,Georgia,serif`;cx.fillStyle='rgba(255,255,255,.92)';cx.strokeStyle='rgba(30,20,10,.55)';cx.lineWidth=3;cx.strokeText(n,o.sx,y);cx.fillText(n,o.sx,y);return}
+    cx.fillStyle=t===2?'#1f5e96':'#5c1a24';cx.beginPath();cx.moveTo(o.sx,o.sy);cx.lineTo(o.sx,y);cx.strokeStyle=cx.fillStyle;cx.lineWidth=1.5;cx.stroke();
+    cx.font=`700 ${fs}px Inter,system-ui,sans-serif`;const tx=n+(h?' · '+h:''),w=cx.measureText(tx).width+12;
+    cx.fillStyle=t===2?'rgba(20,70,120,.88)':t===1?'rgba(92,26,36,.9)':'rgba(40,28,22,.8)';cx.beginPath();cx.roundRect?cx.roundRect(o.sx-w/2,y-fs-8,w,fs+8,6):cx.rect(o.sx-w/2,y-fs-8,w,fs+8);cx.fill();cx.fillStyle='#fff';cx.fillText(tx,o.sx,y-3)})}
+function r3Rota(px,py,sin,cos,k,cam,hor,esc,sw){if(!$('r3Rt')||!$('r3Rt').checked)return[];const D=FJ['d/viagens.json'];if(!D)return[];const v=D.v[VG.i],P=vgDados(v),out=[];let o=0;
+  for(let j=1;j<v.s.length;j++){P.legs[j].forEach((ll,q)=>{const[x,y]=r3px(ll[0],ll[1]),xi=x|0,yi=y|0;if(xi<0||yi<0||xi>=R3.W||yi>=R3.H){o++;return}const rx=x-px,ry=y-py,z=-(rx*sin+ry*cos),u=rx*cos-ry*sin,h=Math.max(0,R3.hm[yi*R3.W+xi])*k;out.push({o:o++,z,sx:Math.round((u/z+1)*sw/2),sy:(cam-h)/z*esc+hor-2,br:q===0})})}
+  return out.filter(p=>p.z>2).sort((a,b)=>a.z-b.z)}
+function r3Abrir(){r3Carrega().then(()=>{if(R3.ok)r3Pede()});if(R3.ok)r3Pede()}
+(function(){let ps=new Map(),d0=0,last=null;const cvq=()=>$('r3Cv');
+  document.addEventListener('pointerdown',e=>{const cv=cvq();if(!cv||e.target!==cv)return;cv.setPointerCapture(e.pointerId);ps.set(e.pointerId,[e.clientX,e.clientY]);if(ps.size===2){const[a,b]=[...ps.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1])}last=[e.clientX,e.clientY]});
+  document.addEventListener('pointermove',e=>{if(!ps.has(e.pointerId))return;const pv=ps.get(e.pointerId);ps.set(e.pointerId,[e.clientX,e.clientY]);
+    if(ps.size===2){const[a,b]=[...ps.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d0){R3.d=Math.max(40,Math.min(700,R3.d*d0/d));d0=d;r3Pede()}return}
+    const dx=e.clientX-pv[0],dy=e.clientY-pv[1];R3.ph-=dx*.008;R3.hz=Math.max(-160,Math.min(220,R3.hz+dy*.8));R3.alt=Math.max(30,Math.min(500,R3.alt+dy*.6));r3Pede()});
+  const fim=e=>{ps.delete(e.pointerId);if(ps.size<2)d0=0};document.addEventListener('pointerup',fim);document.addEventListener('pointercancel',fim);
+  document.addEventListener('wheel',e=>{const cv=cvq();if(!cv||e.target!==cv)return;e.preventDefault();R3.d=Math.max(40,Math.min(700,R3.d*(e.deltaY>0?1.1:.9)));r3Pede()},{passive:false});
+  addEventListener('resize',()=>{if(R3.ok&&!$('viagens').hidden)r3Pede()});
+})();
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  const m=t.closest('[data-vm]');if(m){const tres=m.dataset.vm==='3d';document.querySelectorAll('[data-vm]').forEach(b=>{b.classList.toggle('on',b===m);b.setAttribute('aria-selected',b===m)});$('vgRotas').hidden=tres;$('r3Box').hidden=!tres;if(tres){vgPausa();r3Abrir()}else if(VG.m)setTimeout(()=>VG.m.invalidateSize(),50);return}
+  const v=t.closest('[data-r3v]');if(v){r3Vista(v.dataset.r3v);return}
+  const b=t.closest('[data-r3]');if(!b)return;const a=b.dataset.r3;
+  if(a==='esq'){R3.ph+=.35}else if(a==='dir'){R3.ph-=.35}else if(a==='mais'){R3.d=Math.max(40,R3.d*.8)}else if(a==='menos'){R3.d=Math.min(700,R3.d*1.25)}
+  else if(a==='ex'){R3.ex=R3.ex===3?5:R3.ex===5?1.5:3;b.textContent='Relevo '+String(R3.ex).replace('.',',')+'×';if(R3.ok)r3Cores()}
+  r3Pede()});
+document.addEventListener('change',e=>{if(e.target.id==='r3Rt')r3Pede()});
+
 /* ---------- Caminho da cruz (linha do tempo) ---------- */
 function renderCruz(){
   const box=$('tlCruz');const D=FJ['d/cruz.json'],A=FJ['d/arq.json'];
@@ -5575,11 +5929,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-medalt]');
   p.orig=base;p.alt=ai;p.ll=[a[1],a[2]];p.n=base+' ('+a[0].replace(' · ponto do mapa','')+')';medDesenhar()});
 
 /* ---------- Navegação ---------- */
-const TABS=['hoje','biblia','estudo','personagens','genealogia','mapas','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'];
+const TABS=['hoje','biblia','estudo','personagens','genealogia','mapas','viagens','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'];
 
 /* barra inferior (celular) e menu "Mais" */
 const TAB_PAD=['hoje','biblia','estudo','mensagem'];let TAB_MAIN=TAB_PAD.slice(),TAB_EDIT=false,TAB_CUR='hoje';
-try{const t=JSON.parse(localStorage.getItem('fnp-tabbar')||'null');if(Array.isArray(t)&&t.length&&t.length<=4)TAB_MAIN=t.filter(x=>['hoje','biblia','estudo','personagens','genealogia','mapas','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'].includes(x))}catch(e){}
+try{const t=JSON.parse(localStorage.getItem('fnp-tabbar')||'null');if(Array.isArray(t)&&t.length&&t.length<=4)TAB_MAIN=t.filter(x=>['hoje','biblia','estudo','personagens','genealogia','mapas','viagens','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'].includes(x))}catch(e){}
 if(!TAB_MAIN.length)TAB_MAIN=TAB_PAD.slice();
 function salvarTabbar(){try{localStorage.setItem('fnp-tabbar',JSON.stringify(TAB_MAIN))}catch(e){}}
 const TAB_CURTO={personagens:'Pessoas',genealogia:'Pessoas',arqueologia:'Achados',medidas:'Medidas',missoes:'Missões',tempo:'Linha',ebd:'EBD',mensagem:'Mensagem',familia:'Família',acervo:'Acervo'};
@@ -5605,7 +5959,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('maisSheet').hid
 try{const t0=location.hash.slice(1);renderTabbar(TABS.includes(t0)?t0:'hoje')}catch(e){}
 
 function go(t){if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);show(t)}
-function show(t){if(!TABS.includes(t))t='hoje';try{renderTabbar(t==='genealogia'?'personagens':t)}catch(e){}TABS.forEach(x=>{const el=$(x);el.hidden=x!==t;el.classList.remove('enter');if(x===t){void el.offsetWidth;el.classList.add('enter')}});renderVbar();if(t==='ajustes')renderAjustes();if(t==='familia')renderFamilia();if(t==='ebd')renderEbd();if(t==='genealogia')renderGen();if(t==='medidas')renderTpl();if(t==='arqueologia')renderArq();if(t==='missoes'){renderMissoes();const rf=$('msRefs');if(rf&&!rf.innerHTML)rf.innerHTML=refBtns('Mt 24:14; Mt 28:19-20; Rm 10:14-15; Ap 7:9; Hb 13:3')}if(t==='tempo')renderTempoVis();if(t==='acervo')renderAcervo();if(t==='ajustes')renderOff();renderAud();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='mapas')renderGeo()}
+function show(t){if(!TABS.includes(t))t='hoje';try{renderTabbar(t==='genealogia'?'personagens':t)}catch(e){}TABS.forEach(x=>{const el=$(x);el.hidden=x!==t;el.classList.remove('enter');if(x===t){void el.offsetWidth;el.classList.add('enter')}});renderVbar();if(t==='ajustes')renderAjustes();if(t==='familia')renderFamilia();if(t==='ebd')renderEbd();if(t==='genealogia')renderGen();if(t==='medidas')renderTpl();if(t==='arqueologia')renderArq();if(t==='missoes'){renderMissoes();const rf=$('msRefs');if(rf&&!rf.innerHTML)rf.innerHTML=refBtns('Mt 24:14; Mt 28:19-20; Rm 10:14-15; Ap 7:9; Hb 13:3')}if(t==='tempo')renderTempoVis();if(t==='acervo')renderAcervo();if(t==='ajustes')renderOff();renderAud();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='mapas')renderGeo();if(t==='viagens')renderViagens();else vgPausa()}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 /* se um arquivo não carregar, oferece tentar de novo (sem perder o que já foi feito) */
 const RETRY_RX=/^Não foi possível carregar/;
