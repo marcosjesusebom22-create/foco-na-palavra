@@ -6385,7 +6385,7 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-tb="mais"]
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('maisSheet').hidden)$('maisSheet').hidden=true});
 try{const t0=location.hash.slice(1);renderTabbar(TABS.includes(t0)?t0:'hoje')}catch(e){}
 
-function go(t){if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);show(t)}
+function go(t){if(location.hash!=='#'+t)history.replaceState(history.state,'','#'+t);show(t)}
 function show(t){if(!TABS.includes(t))t='hoje';try{renderTabbar(t==='genealogia'?'personagens':t)}catch(e){}TABS.forEach(x=>{const el=$(x);el.hidden=x!==t;el.classList.remove('enter');if(x===t){void el.offsetWidth;el.classList.add('enter')}});renderVbar();if(t==='ajustes')renderAjustes();if(t==='familia')renderFamilia();if(t==='ebd')renderEbd();if(t==='genealogia')renderGen();if(t==='medidas')renderTpl();if(t==='arqueologia')renderArq();if(t==='missoes'){renderMissoes();const rf=$('msRefs');if(rf&&!rf.innerHTML)rf.innerHTML=refBtns('Mt 24:14; Mt 28:19-20; Rm 10:14-15; Ap 7:9; Hb 13:3')}if(t==='tempo')renderTempoVis();if(t==='acervo')renderAcervo();if(t==='ajustes')renderOff();renderAud();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='mapas')renderGeo();if(t==='viagens')renderViagens();else{vgPausa();try{g3Para()}catch(e){}}}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 /* se um arquivo não carregar, oferece tentar de novo (sem perder o que já foi feito) */
@@ -6435,16 +6435,19 @@ if(!S.boas&&!readCount())setTimeout(()=>{if(!document.querySelector('#dlg[open]'
 (()=>{const SEL='#arte,.lupa,#wsheet,#pulpito,#telao,#maisSheet,#m2Full,.ot,#dlg';
   const FECHA={arte:'#arX',pulpito:'#pulX',telao:'#telX',wsheet:'#wsX',m2Full:'#m2FullOk'};
   const aberto=el=>el.tagName==='DIALOG'?el.open:!el.hidden;
-  let pilha=[],voltando=false;
+  let pilha=[],voltando=false,seq=(history.state&&history.state.fnpI)||0;
+  try{if(history.state&&history.state.fnpOv)history.replaceState({fnpI:seq},'')}catch(e){}
   function fechar(el){if(!el||!aberto(el))return;if(el.tagName==='DIALOG'){closeDlg();return}
     if(el.id==='maisSheet'){el.hidden=true;return}
     const b=(FECHA[el.id]&&el.querySelector(FECHA[el.id]))||el.querySelector('.lp-hd>button:first-child,.ot-x,[aria-label="Fechar"],[aria-label="Voltar"]');
     if(b)b.click();else el.hidden=true}
   function sinc(){const vis=[...document.querySelectorAll(SEL)].filter(aberto);
-    vis.forEach(el=>{if(!pilha.includes(el)){pilha.push(el);try{history.pushState({fnpOv:pilha.length},'')}catch(e){}}});
+    vis.forEach(el=>{if(!pilha.includes(el)){pilha.push(el);try{history.pushState({fnpOv:pilha.length,fnpI:++seq},'')}catch(e){}}});
     const sairam=pilha.filter(el=>!vis.includes(el));
     if(sairam.length){pilha=pilha.filter(el=>vis.includes(el));if(!voltando){sairam.forEach(()=>{if(history.state&&history.state.fnpOv){voltando=true;history.back()}})}}}
-  addEventListener('popstate',()=>{if(voltando){voltando=false;return}const el=pilha[pilha.length-1];if(el){pilha.pop();fechar(el)}});
+  addEventListener('popstate',e=>{const st=e.state||{},i=st.fnpI||0,ant=seq;seq=i;if(voltando){voltando=false;return}const el=pilha[pilha.length-1];if(el){pilha.pop();fechar(el);return}
+    /* entrada antiga de uma tela que já foi fechada: pula para não mostrar páginas velhas ao deslizar para voltar */
+    if(st.fnpOv){voltando=false;try{i<ant?history.back():history.forward()}catch(_){}}});
   const mo=new MutationObserver(()=>setTimeout(sinc,0));
   const ligar=()=>document.querySelectorAll(SEL).forEach(el=>{if(!el.__ov){el.__ov=1;mo.observe(el,{attributes:true,attributeFilter:['hidden','open']})}});
   ligar();new MutationObserver(ligar).observe(document.body,{childList:true});
