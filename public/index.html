@@ -3508,7 +3508,7 @@ function ebdRevista(box,r){ebdSt();const notas=k=>Object.keys(S.ebdN).filter(x=>
   <div class="ebd-ls">${(r.l||[]).map((L,k)=>{const d=ebdData(r,k),n=notas(k);return `<button type="button" class="ebd-lc" data-el="${k}"><span class="ebd-ln">${ebdW(r)} ${k+1}</span><span class="ebd-ld">${ebdAp(r)?(r.tri?'Lição '+(k+1):''):esc(L.d?ebdDataTxt(parse(L.d)):ebdDataTxt(d))}</span><b>${esc(L.t)}</b>${L.vp?`<span class="ebd-lr">${esc(L.vp)}</span>`:''}<span class="ebd-lx">${esc(L.lb||'')}${n?` · ✎ ${n} anotaç${n>1?'ões':'ão'}`:''}</span></button>`}).join('')||'<p class="note">Nenhuma lição cadastrada ainda.</p>'}
   ${r.mine&&(r.l||[]).length<13?`<button type="button" class="ebd-lc ebd-nova" id="ebdNovaL"><span class="ebd-mais">＋</span><b>Adicionar lição ${(r.l||[]).length+1}</b></button>`:''}</div>`}
 function ebdSec(s,h,corpo,cls){return `<section class="ebd-s${cls?' '+cls:''}" data-es="${s}">${h}${corpo}${ebdNotaBloco(s)}</section>`}
-const EBD_PPT={jv264:'Jovens',jz264:'Juvenis',jr264:'Juniores'};
+const EBD_PPT={jv264:'Jovens 4T26',jz264:'Juvenis 4T26',jr264:'Juniores 4T26',ad264:'Adultos 4T26',ad271:'Adultos 1T27',jv271:'Jovens 1T27',jr271:'Juniores 1T27'};
 function ebdLicaoTela(box,r){const k=EBQ.l,L=ebdLicao(r,k);if(!L){EBQ.v='rev';return renderEbd()}
   const pr=EBQ.r+':'+k;if(EBQ.prep!==pr){box.innerHTML='<div class="ebd-load"><i></i><p>Preparando Escola Bíblica…</p></div>';
     ebdPreparar(r,k).then(()=>{EBQ.prep=pr;if(EBQ.v==='lic'&&EBQ.r===r.id&&EBQ.l===k)renderEbd()}).catch(()=>{box.innerHTML='<p class="status err">Não foi possível carregar esta lição. Verifique a conexão na primeira abertura.</p>'});return}
