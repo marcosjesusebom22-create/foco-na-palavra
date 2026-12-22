@@ -5297,11 +5297,13 @@ function m3AndarPasso(){const W=M3.walk;if(!W)return;if($('medidas').hidden){m3A
   if(W.pula){if(now-(W.pulT||0)<330){m3Voo(true);W.pula=false}W.pulT=now}
   if((K[' ']||W.pula)&&W.chao!==false){W.vy=8.5;W.chao=false}W.pula=false;
   const solo=m3Pisa(g,W.x,W.z,W.y).y;
-  if(W.chao===false||W.y>solo+1.4){W.chao=false;W.vy-=26*dt;W.y+=W.vy*dt;if(W.y<=solo&&W.vy<=0){W.y=solo;W.vy=0;W.chao=true}}else{W.chao=true;W.y+=(solo-W.y)*Math.min(1,dt*(solo<W.y?12:16))}}
+  if(W.chao===false||W.y>solo+1.4){W.chao=false;W.vy-=26*dt;W.y+=W.vy*dt;if(W.y<=solo&&W.vy<=0){W.y=solo;W.vy=0;W.chao=true}}else{W.chao=true;W.y+=(solo-W.y)*Math.min(1,dt*(solo<W.y?14:24))}}
   if(!mov)W.ph*=.85;
-  const sm=(v,t)=>v.map((q,i)=>q+(t[i]-q)*Math.min(1,dt*12));if(W.p1){const ey=W.y+3.6;M3.tgt=[W.x+fx,ey,W.z+fz];M3.D=1}else{M3.tgt=W.cam0?sm(M3.tgt,[W.x,W.y+2.35,W.z]):[W.x,W.y+2.35,W.z];W.cam0=1;/* a câmera chega mais perto se uma parede ficar entre ela e o boneco */let D=W.D;const cp=Math.cos(M3.pitch),sx=Math.sin(M3.yaw)*cp,sz=Math.cos(M3.yaw)*cp,sy=Math.sin(M3.pitch);
-    for(let t=1.2;t<W.D;t+=.35){const px=W.x+sx*t,pz=W.z+sz*t,py=W.y+2.35+sy*t,c=g.cel(px,pz);if(c<0)continue;let bate=false;for(let k=0;k<4;k++){const lo=g.WL[c*8+k*2],hi=g.WL[c*8+k*2+1];if(lo===lo&&py>lo-.3&&py<hi+.3){bate=true;break}}if(bate){D=Math.max(1.6,t-.5);break}}
-    W.Dc=W.Dc==null?D:W.Dc+(D-W.Dc)*Math.min(1,dt*(D<W.Dc?20:4));M3.D=W.Dc}
+  const sm=(v,t)=>v.map((q,i)=>q+(t[i]-q)*Math.min(1,dt*12));if(W.p1){const ey=W.y+3.6;M3.tgt=[W.x+fx,ey,W.z+fz];M3.D=1}else{M3.tgt=W.cam0?sm(M3.tgt,[W.x,W.y+2.35,W.z]):[W.x,W.y+2.35,W.z];W.cam0=1;/* câmera: se uma parede tapar o boneco, primeiro sobe (olha mais de cima); só se não der, chega mais perto. Nunca entra no boneco */
+    const bate=pp=>{const cp=Math.cos(pp),sx=Math.sin(M3.yaw)*cp,sz=Math.cos(M3.yaw)*cp,sy=Math.sin(pp);for(let t=1.2;t<W.D;t+=.35){const px=W.x+sx*t,pz=W.z+sz*t,py=W.y+2.35+sy*t,c=g.cel(px,pz);if(c<0)continue;for(let k=0;k<4;k++){const lo=g.WL[c*8+k*2],hi=g.WL[c*8+k*2+1];if(lo===lo&&py>lo-.3&&py<hi+.3)return t}}return 0};
+    let pAlvo=M3.pitch,D=W.D;if(bate(pAlvo)){let ok=false;for(const pp of[M3.pitch+.3,M3.pitch+.6,M3.pitch+.9,1.25]){const q=Math.min(1.3,pp);if(!bate(q)){pAlvo=q;ok=true;break}}if(!ok){pAlvo=1.25;const t=bate(1.25);if(t)D=Math.max(2.8,t-.5)}}
+    W.pe=W.pe==null?pAlvo:W.pe+(pAlvo-W.pe)*Math.min(1,dt*(pAlvo>W.pe?6:2.5));
+    W.Dc=W.Dc==null?D:W.Dc+(D-W.Dc)*Math.min(1,dt*(D<W.Dc?12:3));M3.D=W.Dc}
   m3AvBuf(m3Boneco(W.x,W.y,W.z,a,W.ph,mov&&W.chao!==false&&!W.voa,M3.G&&M3.G.chao,W.dest&&[W.dest[0],m3Pisa(g,W.dest[0],W.dest[1],W.y).y,W.dest[1],now]));m3Desenha();
   if(now-W.pt>300){W.pt=now;m3Perto()}requestAnimationFrame(m3AndarPasso)}
 /* o que está perto do boneco: nome e um toque para saber mais */
@@ -5320,7 +5322,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const tecla=(e,v)=>{if(!M3.walk||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','w','a','s','d',' ','Shift','c'].includes(k)){if(k==='f'){}M3.walk.k[k]=v;e.preventDefault()}};
   document.addEventListener('keydown',e=>tecla(e,true));document.addEventListener('keyup',e=>tecla(e,false))})();
 function m3Pede(){if(M3.pend)return;M3.pend=true;requestAnimationFrame(()=>{M3.pend=false;m3Desenha()})}
-function m3Mats(w,h){const cp=Math.cos(M3.pitch),e=[M3.tgt[0]+M3.D*cp*Math.sin(M3.yaw),M3.tgt[1]+M3.D*Math.sin(M3.pitch),M3.tgt[2]+M3.D*cp*Math.cos(M3.yaw)];return{e,MV:M4.mul(M4.per((M3.walk&&M3.walk.p1?60:40)*Math.PI/180,w/h,M3.walk?.08:M3.D*.02,M3.walk?Math.max(300,(M3.s||100)*3):M3.D*8),M4.look(e,M3.tgt,[0,1,0]))}}
+function m3Pit(){return M3.walk&&!M3.walk.p1&&M3.walk.pe!=null?M3.walk.pe:M3.pitch}
+function m3Mats(w,h){const pt=m3Pit(),cp=Math.cos(pt),e=[M3.tgt[0]+M3.D*cp*Math.sin(M3.yaw),M3.tgt[1]+M3.D*Math.sin(pt),M3.tgt[2]+M3.D*cp*Math.cos(M3.yaw)];return{e,MV:M4.mul(M4.per((M3.walk&&M3.walk.p1?60:40)*Math.PI/180,w/h,M3.walk?.08:M3.D*.02,M3.walk?Math.max(300,(M3.s||100)*3):M3.D*8),M4.look(e,M3.tgt,[0,1,0]))}}
 function m3Desenha(pick){const gl=M3.gl;if(!gl||!M3.k)return null;const cv=gl.canvas,dpr=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(!w||!h)return null;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
   const{e,MV}=m3Mats(w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.useProgram(M3.pr);
   m3Attr(M3.pr,'p',M3.b.p,3);m3Attr(M3.pr,'n',M3.b.n,3);m3Attr(M3.pr,'c',M3.b.c,3);m3Attr(M3.pr,'id',M3.b.i,1);m3Attr(M3.pr,'mt',M3.b.m,1);
@@ -5422,7 +5425,7 @@ function m3Ficha(id){const c=$('m3Card');if(!c||M3.tour)return;if(!id){c.hidden=
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-m3f]');if(b)m3Ficha(null)});
 document.addEventListener('pointerdown',e=>{if(!M3.walk)return;const id=e.target.id;if(id==='m3Pula'){e.preventDefault();M3.walk.pula=true}else if(id==='m3Sobe'||id==='m3Desce'){e.preventDefault();e.target.setPointerCapture(e.pointerId);M3.walk[id==='m3Sobe'?'sobe':'desce']=true}});
 for(const ev of['pointerup','pointercancel','lostpointercapture'])document.addEventListener(ev,e=>{if(!M3.walk)return;if(e.target.id==='m3Sobe')M3.walk.sobe=false;if(e.target.id==='m3Desce')M3.walk.desce=false});
-function m3Raio(x,y){/* ponto do chão (na altura do boneco) sob o toque */const cv=$('m3Cv'),w=cv.clientWidth,h=cv.clientHeight,cp=Math.cos(M3.pitch),e=[M3.tgt[0]+M3.D*cp*Math.sin(M3.yaw),M3.tgt[1]+M3.D*Math.sin(M3.pitch),M3.tgt[2]+M3.D*cp*Math.cos(M3.yaw)];
+function m3Raio(x,y){/* ponto do chão (na altura do boneco) sob o toque */const cv=$('m3Cv'),w=cv.clientWidth,h=cv.clientHeight,pt=m3Pit(),cp=Math.cos(pt),e=[M3.tgt[0]+M3.D*cp*Math.sin(M3.yaw),M3.tgt[1]+M3.D*Math.sin(pt),M3.tgt[2]+M3.D*cp*Math.cos(M3.yaw)];
   const nz=v=>{const l=Math.hypot(...v)||1;return v.map(q=>q/l)},f=nz([M3.tgt[0]-e[0],M3.tgt[1]-e[1],M3.tgt[2]-e[2]]),r=nz([f[1]*0-f[2]*1,f[2]*0-f[0]*0,f[0]*1-f[1]*0]),u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]],th=Math.tan((M3.walk&&M3.walk.p1?60:40)*Math.PI/360),nx=x/w*2-1,ny=1-y/h*2;
   const d=[0,1,2].map(i=>f[i]+r[i]*nx*th*w/h+u[i]*ny*th);const yy=M3.walk.y+.05;if(d[1]>-1e-3)return null;const t=(yy-e[1])/d[1];if(t<0||t>500)return null;return[e[0]+d[0]*t,e[2]+d[2]*t]}
 function m3Toque(x,y){const id0=m3Desenha([x,y]);if(M3.walk){const chaoId=!id0||/_$/.test(id0)||/^(patio|atrio|externo|interno|gentios|esplanada|mulheres|soreg|escadaria|fund|cidade)$/.test(id0)||!m3Info(id0).t;if(chaoId){const q=m3Raio(x,y);if(q){M3.walk.dest=q;M3.walk.pres=0}return}}const id=id0;if(!id||/_$/.test(id)){M3.sel=null;$('m3Tag').hidden=true;m3Ficha(null);m3Pede();return}M3.sel=id;m3Ficha(id);const n=m3Nome(id);const t=$('m3Tag');t.textContent=n;t.hidden=!n;
