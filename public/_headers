@@ -1,2 +1,4 @@
 /loja/*
   Access-Control-Allow-Origin: *
+/ebd/*
+  Access-Control-Allow-Origin: *
