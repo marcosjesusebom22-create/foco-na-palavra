@@ -2059,7 +2059,13 @@ function renderShelf(){
   $('pct').parentElement.classList.toggle('zero',!n);if(!n)$('pct').textContent='Comece hoje';
 }
 $('legend').innerHTML=Object.values(GR).map(([n,c])=>`<span style="--c:${c}">${n}</span>`).join('');
-document.querySelector('header').addEventListener('click',e=>{const s=e.target.closest('.spine');if(!s)return;const b=+s.dataset.b,a=S.read[BOOKS[b].a]||[];let c=1;while(c<BOOKS[b].c&&a.includes(c))c++;go('biblia');openChapter(b,c)});
+(()=>{let p0=null;const hd=document.querySelector('header');
+  hd.addEventListener('pointerdown',e=>{p0=e.target.closest('.spine')?{x:e.clientX,y:e.clientY,t:Date.now(),sl:(e.target.closest('.shelf')||{}).scrollLeft,sy:scrollY}:null},{passive:true});
+  hd.addEventListener('click',e=>{const s=e.target.closest('.spine');if(!s)return;
+    /* ignora o toque que na verdade foi rolagem da estante ou da página */
+    if(p0){const sh=s.closest('.shelf'),mov=Math.hypot(e.clientX-p0.x,e.clientY-p0.y);if(mov>10||Date.now()-p0.t>700||(sh&&Math.abs(sh.scrollLeft-p0.sl)>6)||Math.abs(scrollY-p0.sy)>6){p0=null;return}}p0=null;
+    const b=+s.dataset.b,a=S.read[BOOKS[b].a]||[];let c=1;while(c<BOOKS[b].c&&a.includes(c))c++;
+    if(location.hash==='#biblia'&&!$('biblia').hidden){openChapter(b,c)}else{Promise.resolve(openChapter(b,c)).finally(()=>go('biblia'))}});})();
 
 function renderHoje(){
   const d=dayNum();$('inicio').value=S.start;$('plano').value=S.plano;$('planoX').textContent=PLANOS[S.plano].x;
