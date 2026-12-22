@@ -4890,15 +4890,42 @@ function m3Geo(k,dentro){const P=[],N=[],C=[],I=[],Mt=[],ids=[],FX={ch:[],fu:[],
   const colunata=(a,b,n,y,h,r,col,id,m)=>{for(let i=0;i<n;i++){const t=n>1?i/(n-1):0;coluna(a[0]+(b[0]-a[0])*t,y,a[1]+(b[1]-a[1])*t,h,r,col,id,m)}};
   const ameias=(x0,z0,x1,z1,y,h,w,col,id)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.floor(L/(w*2)));for(let i=0;i<n;i++){const t=(i+.25)/n,t2=(i+.75)/n;const ax=x0+(x1-x0)*t,az=z0+(z1-z0)*t,bx=x0+(x1-x0)*t2,bz=z0+(z1-z0)*t2,ex=Math.abs(x1-x0)>Math.abs(z1-z0)?0:w*.5,ez=ex?0:w*.5;box(Math.min(ax,bx)-ex,y,Math.min(az,bz)-ez,Math.max(ax,bx)+ex,y+h,Math.max(az,bz)+ez,col,id,MT.pedra)}};
   const listras=(x,z0,z1,y0,y1,id,eixoX)=>{const cs=[M3C.azul,M3C.purp,M3C.carm,M3C.linho],n=12,w=(z1-z0)/n;for(let i=0;i<n;i++)eixoX?box(z0+i*w,y0,x-.15,z0+(i+1)*w,y1,x+.15,cs[i%4],id,MT.tecido):box(x-.15,y0,z0+i*w,x+.15,y1,z0+(i+1)*w,cs[i%4],id,MT.tecido)};
-  const menora=(x,z,id,s=1,y=0)=>{torno(x,z,[[.55*s,0],[.5*s,.12*s],[.18*s,.3*s],[.1*s,.5*s],[.08*s,2.6*s],[.16*s,2.75*s],[.12*s,2.9*s],[0,2.9*s]],M3C.ouro,id,MT.metal,12,y);
-    for(const d of[.5,1,1.5])for(const sg of[-1,1]){const pts=[];for(let i=0;i<=6;i++){const a=i/6*Math.PI/2;pts.push([x,y+s*(1.15+(1-Math.cos(a))*.05+Math.sin(a)*0+ (1-Math.cos(a))*0)+s*(1.15-1.15)+s*((i/6)*(2.75-1.15)*0),z])}
-      tubo([x,y+s*(2.75-d*1.05),z],[x,y+s*(2.75-d*1.05)-0*s,z+sg*d*s*.5],.06*s,M3C.ouro,id,MT.metal,6);tubo([x,y+s*(2.75-d*1.05),z+sg*d*s*.5],[x,y+s*2.75,z+sg*d*s],.06*s,M3C.ouro,id,MT.metal,6);torno(x,z+sg*d*s,[[.05*s,0],[.14*s,.1*s],[.12*s,.18*s],[0,.18*s]],M3C.ouro,id,MT.metal,8,y+s*2.75);esf(x,y+s*3.02,z+sg*d*s,.06*s,[1,.85,.45],id,MT.luz,.12*s);FX.ch.push([x,y+s*3.05,z+sg*d*s,s])}
-    esf(x,y+s*3.02,z,.06*s,[1,.85,.45],id,MT.luz,.12*s);FX.ch.push([x,y+s*3.05,z,s])};
+  /* candelabro (Êx 25:31-36): pé com três apoios, haste com quatro cálices, seis braços curvos com cálices em flor de amêndoa */
+  const menora=(x,z,id,s=1,y=0)=>{const O=M3C.ouro,H=2.75*s;
+    torno(x,z,[[.42*s,0],[.4*s,.08*s],[.24*s,.18*s],[.12*s,.36*s],[0,.36*s]],O,id,MT.metal,14,y);
+    for(let i=0;i<3;i++){const a=i/3*Math.PI*2+.5;tubo([x,y+.16*s,z],[x+Math.cos(a)*.5*s,y+.02*s,z+Math.sin(a)*.5*s],.05*s,O,id,MT.metal,6,.07*s)}
+    cyl(x,y+.36*s,z,.075*s,H-.36*s,O,id,MT.metal,10,.065*s);
+    const copo=(cx,cy,cz,k)=>{k=k||1;esf(cx,cy,cz,.085*s*k,O,id,MT.metal,.065*s*k);torno(cx,cz,[[.03*s*k,0],[.1*s*k,.12*s*k],[.125*s*k,.17*s*k],[.095*s*k,.18*s*k]],O,id,MT.metal,8,cy+.05*s*k)};
+    for(const h of[.32,.84,1.36,1.9])copo(x,y+H-h*s,z,1.1);
+    for(const d of[.5,1,1.5]){const h0=H-d*1.05*s;esf(x,y+h0,z,.11*s,O,id,MT.metal,.09*s);
+      for(const sg of[-1,1]){const R=d*s,V=d*1.05*s,pt=a=>[x,y+h0+V*(1-Math.cos(a)),z+sg*R*Math.sin(a)];let ant=pt(0);
+        for(let i=1;i<=10;i++){const q=pt(i/10*Math.PI/2);tubo(ant,q,.055*s,O,id,MT.metal,6);ant=q}
+        for(const f of[.38,.62,.82]){const q=pt(f*Math.PI/2);esf(q[0],q[1],q[2],.075*s,O,id,MT.metal,.075*s)}
+        copo(x,y+H-.22*s,z+sg*R,.9);torno(x,z+sg*R,[[.05*s,0],[.14*s,.1*s],[.12*s,.18*s],[0,.18*s]],O,id,MT.metal,8,y+H);esf(x,y+s*3.02,z+sg*R,.06*s,[1,.85,.45],id,MT.luz,.12*s);FX.ch.push([x,y+s*3.05,z+sg*R,s])}}
+    torno(x,z,[[.05*s,0],[.14*s,.1*s],[.12*s,.18*s],[0,.18*s]],O,id,MT.metal,8,y+H);esf(x,y+s*3.02,z,.06*s,[1,.85,.45],id,MT.luz,.12*s);FX.ch.push([x,y+s*3.05,z,s])};
+  /* asa: borda da frente (ombro, cotovelo, ponta) e penas penduradas */
+  const asa=(S,E,T,down,r,col,id,n)=>{n=n||7;tubo(S,E,r,col,id,MT.metal,7,r*.8);tubo(E,T,r*.8,col,id,MT.metal,7,r*.35);
+    const sub=(a,b)=>a.map((v,j)=>v-b[j]),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nz=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
+    const ed=t=>t<.5?S.map((v,j)=>v+(E[j]-v)*t*2):E.map((v,j)=>v+(T[j]-v)*(t-.5)*2),tr=t=>{const P=ed(t),f=(1-t*.7)*(1+.12*Math.sin(t*n*Math.PI*2));return P.map((v,j)=>v+down[j]*f)};
+    const c2=col.map(v=>v*.82);
+    for(let k=0;k<n*2;k++){const t0=k/(n*2),t1=(k+1)/(n*2),P0=ed(t0),P1=ed(t1),Q0=tr(t0),Q1=tr(t1),M0=P0.map((v,j)=>(v+Q0[j])/2),M1=P1.map((v,j)=>(v+Q1[j])/2),nr=nz(cr(sub(P1,P0),sub(Q0,P0))),ni=nr.map(v=>-v);
+      for(const[a,b,c,d,cc]of[[P0,P1,M1,M0,col],[M0,M1,Q1,Q0,c2]]){tri(a,b,c,nr,cc,id,MT.metal);tri(a,c,d,nr,cc,id,MT.metal);tri(a,c,b,ni,cc,id,MT.metal);tri(a,d,c,ni,cc,id,MT.metal)}}
+    for(let k=1;k<n;k++){const t=k/n;tubo(ed(t),tr(t).map((v,j)=>v*.85+ed(t)[j]*.15),r*.3,col.map(v=>v*.9),id,MT.metal,4,r*.1)}};
+  /* argola: anel no plano perpendicular ao eixo ('x' ou 'z') */
+  const argola=(cx,cy,cz,eixo,R,r,col,id)=>{let ant=null;for(let i=0;i<=10;i++){const a=i/10*Math.PI*2,q=eixo==='x'?[cx,cy+Math.cos(a)*R,cz+Math.sin(a)*R]:[cx+Math.sin(a)*R,cy+Math.cos(a)*R,cz];if(ant)tubo(ant,q,r,col,id,MT.metal,5);ant=q}};
   const querubim=(x,y,z,s,col,id,dir)=>{torno(x,z,[[.35*s,0],[.3*s,1.2*s],[.2*s,1.6*s],[0,1.6*s]],col,id,MT.metal,10,y);esf(x,y+1.85*s,z,.25*s,col,id,MT.metal);
     for(const sg of[-1,1]){const r=[x+dir*.2*s,y+1.5*s,z+sg*.25*s];tubo(r,[x+dir*.9*s,y+2.3*s,z+sg*1.1*s],.12*s,col,id,MT.metal,6,.05*s);box(Math.min(r[0],x+dir*1*s),y+1.7*s,Math.min(z+sg*.2*s,z+sg*1.2*s),Math.max(r[0],x+dir*1*s),y+2.2*s,Math.max(z+sg*.2*s,z+sg*1.2*s),col,id,MT.metal)}};
-  const arca=(x,z,id,s=1,y=0)=>{box(x-1.25*s,y+.25*s,z-.75*s,x+1.25*s,y+1.65*s,z+.75*s,M3C.ouro,id,MT.metal);box(x-1.3*s,y+1.55*s,z-.8*s,x+1.3*s,y+1.65*s,z+.8*s,M3C.ourod,id,MT.metal);box(x-1.27*s,y+1.65*s,z-.77*s,x+1.27*s,y+1.78*s,z+.77*s,M3C.ouro,id,MT.metal);
-    for(const sg of[-1,1])tubo([x+sg*.95*s,y+.5*s,z-2.6*s],[x+sg*.95*s,y+.5*s,z+2.6*s],.07*s,M3C.ouro,id,MT.metal,6);
-    for(const sg of[-1,1]){const cx=x+sg*.85*s;torno(cx,z,[[.2*s,0],[.16*s,.55*s],[0,.62*s]],M3C.ouro,id,MT.metal,8,y+1.78*s);esf(cx,y+2.48*s,z,.13*s,M3C.ouro,id,MT.metal);box(Math.min(cx,x)-.0*s,y+2.25*s,z-.7*s,Math.max(cx,x),y+2.35*s,z+.7*s,M3C.ourod,id,MT.metal)}};
+  /* arca (Êx 25:10-22): caixa com bordadura, pés, argolas, varas ao comprido e dois querubins de asas abertas sobre o propiciatório */
+  const arca=(x,z,id,s=1,y=0)=>{const O=M3C.ouro,Od=M3C.ourod;
+    for(const a of[-1,1])for(const b of[-1,1])box(x+a*1.12*s-.1*s,y,z+b*.62*s-.1*s,x+a*1.12*s+.1*s,y+.25*s,z+b*.62*s+.1*s,Od,id,MT.metal);
+    box(x-1.25*s,y+.25*s,z-.75*s,x+1.25*s,y+1.5*s,z+.75*s,O,id,MT.metal);box(x-1.27*s,y+.82*s,z-.77*s,x+1.27*s,y+.9*s,z+.77*s,Od,id,MT.metal);
+    box(x-1.3*s,y+1.42*s,z-.8*s,x+1.3*s,y+1.6*s,z+.8*s,Od,id,MT.metal);box(x-1.25*s,y+1.6*s,z-.75*s,x+1.25*s,y+1.7*s,z+.75*s,O,id,MT.metal);
+    for(const a of[-1,1])for(const b of[-1,1])argola(x+a*.9*s,y+.45*s,z+b*.86*s,'z',.1*s,.025*s,Od,id);
+    for(const b of[-1,1])tubo([x-2.7*s,y+.45*s,z+b*.86*s],[x+2.7*s,y+.45*s,z+b*.86*s],.06*s,O,id,MT.metal,7);
+    for(const sg of[-1,1]){const cx=x+sg*.9*s,dir=-sg,yb=y+1.7*s;
+      torno(cx,z,[[.24*s,0],[.26*s,.12*s],[.2*s,.34*s],[.16*s,.5*s],[.19*s,.62*s],[.12*s,.72*s],[0,.74*s]],O,id,MT.metal,12,yb);
+      esf(cx+dir*.03*s,yb+.86*s,z,.12*s,O,id,MT.metal,.14*s);esf(cx+dir*.14*s,yb+.84*s,z,.04*s,Od,id,MT.metal);
+      for(const w of[-1,1])asa([cx,yb+.62*s,z+w*.14*s],[cx+dir*.1*s,yb+1.02*s,z+w*.42*s],[x+sg*.06*s,yb+1.12*s,z+w*.2*s],[sg*.05*s,-.42*s,w*.1*s],.045*s,O,id,6)}};
   const pessoa=(x,z,cor,id)=>{const c=cor||[.36,.3,.48];torno(x,z,[[.42,0],[.46,.8],[.38,2.2],[.42,2.6],[.2,2.9],[.0,2.95]],c,id||'pessoa',MT.tecido,10);esf(x,3.25,z,.32,M3C.pele,id||'pessoa',0,.36);tubo([x,2.6,z-.42],[x+.15,1.5,z-.5],.12,c,id||'pessoa',MT.tecido,6);tubo([x,2.6,z+.42],[x+.15,1.5,z+.5],.12,c,id||'pessoa',MT.tecido,6)};
   let B=[0,0,0,0,0,0],chao=M3C.areia,esc=1;
   if(k==='tab'){chao=[.84,.75,.56];const pr=M3C.prata;
@@ -4912,8 +4939,8 @@ function m3Geo(k,dentro){const P=[],N=[],C=[],I=[],Mt=[],ids=[],FX={ch:[],fu:[],
     box(-36.5,0,-1.2,-32.5,1.5,1.2,M3C.pedrad,'altar',MT.pedra);esf(-30,3.1,0,1.4,[1,.55,.2],'altar',MT.luz,.55);FX.fu.push([-30,3.6,0,1.2]);
     tubo([-31.5,1.4,-3.2],[-31.5,1.4,3.2],.08,M3C.bronze,'altar',MT.metal,6);tubo([-28.5,1.4,-3.2],[-28.5,1.4,3.2],.08,M3C.bronze,'altar',MT.metal,6);
     torno(-17,0,[[1.2,0],[1.0,.2],[.35,.4],[.3,1.0],[.6,1.15],[1.5,1.45],[1.7,1.8],[1.6,1.82],[0,1.82]],M3C.bronze,'pia',MT.metal,22);cyl(-17,1.7,0,1.55,.06,M3C.agua,'pia',MT.agua,22);
-    const T0=5,T1=35;for(let x=T0;x<T1;x+=1.5){box(x+.04,0,-5,x+1.46,10,-4.6,M3C.ouro,'tenda',MT.metal);box(x+.04,0,4.6,x+1.46,10,5,M3C.ouro,'tenda',MT.metal)}
-    for(let z=-4.6;z<4.6;z+=1.53)box(34.6,0,z+.04,35,10,z+1.49,M3C.ouro,'tenda',MT.metal);
+    const T0=5,T1=35;for(let x=T0;x<T1;x+=1.5){box(x+.04,.4,-5,x+1.46,10,-4.6,M3C.ouro,'tenda',MT.metal);box(x+.04,.4,4.6,x+1.46,10,5,M3C.ouro,'tenda',MT.metal);for(const z0 of[-5.07,4.53])for(const dx of[.06,.76])box(x+dx,0,z0,x+dx+.68,.42,z0+.54,pr,'tenda',MT.metal)}
+    for(let z=-4.6;z<4.6;z+=1.53){box(34.6,.4,z+.04,35,10,z+1.49,M3C.ouro,'tenda',MT.metal);for(const dz of[.06,.76])box(34.53,0,z+dz,35.07,.42,z+dz+.68,pr,'tenda',MT.metal)}
     for(const y of[2,5,8])for(const z of[-5.15,5.15])tubo([T0,y,z],[T1,y,z],.12,M3C.ourod,'tenda',MT.metal,6);
     for(let z=-4.5;z<=4.5;z+=2.25)coluna(5,0,z,10,.22,M3C.ouro,'tenda',MT.metal);listras(4.9,-4.6,4.6,0,9.6,'tenda');
     if(!teto){box(4.5,10,-5.6,35.5,10.4,5.6,M3C.tacha,'tenda',MT.tecido);box(4.4,10.25,-5.7,35.6,10.55,5.7,M3C.carn,'tenda',MT.tecido);
@@ -4921,22 +4948,43 @@ function m3Geo(k,dentro){const P=[],N=[],C=[],I=[],Mt=[],ids=[],FX={ch:[],fu:[],
       for(const z of[-1,1])for(let x=6;x<35;x+=4){tubo([x,1.2,z*5.9],[x+(z>0?0:0),0,z*8],.03,[.85,.8,.7],'tenda',0,4);box(x-.15,0,z*8-.15,x+.15,.3,z*8+.15,M3C.bronze,'tenda',MT.metal)}}
     listras(25,-4.6,4.6,0,10,'veu');for(let z=-4;z<=4;z+=2.67)coluna(25.3,0,z,10,.18,M3C.ouro,'veu',MT.metal);
     arca(30,0,'arca');menora(13,-3.3,'candelabro',1);
-    box(12,0,2.4,14,1.4,3.6,M3C.ouro,'mesa',MT.metal);box(11.9,1.4,2.3,14.1,1.52,3.7,M3C.ourod,'mesa',MT.metal);for(let i=0;i<6;i++){box(12.15,1.52+i*.13,2.55,12.95,1.64+i*.13,3.45,[.9,.8,.58],'mesa',MT.tecido);box(13.05,1.52+i*.13,2.55,13.85,1.64+i*.13,3.45,[.9,.8,.58],'mesa',MT.tecido)}
-    box(21.5,0,-.5,22.5,2,.5,M3C.ouro,'incenso',MT.metal);for(const a of[-1,1])for(const b of[-1,1])torno(22+a*.42,b*.42,[[.1,0],[0,.25]],M3C.ouro,'incenso',MT.metal,6,2);torno(22,0,[[.2,0],[.15,.2],[0,.2]],[1,.5,.2],'incenso',MT.luz,8,2);FX.fu.push([22,2.3,0,.35]);FX.nv.push([30,22,0,9]);
+    {const O=M3C.ouro,Od=M3C.ourod,a0=12,a1=14,b0=2.5,b1=3.5;box(a0,1.36,b0,a1,1.48,b1,O,'mesa',MT.metal);
+      for(const[q0,q1,r0,r1]of[[a0,a1,b0,b0+.05],[a0,a1,b1-.05,b1],[a0,a0+.05,b0,b1],[a1-.05,a1,b0,b1]])box(q0,1.48,r0,q1,1.58,r1,Od,'mesa',MT.metal);
+      for(const a of[a0+.1,a1-.1])for(const b of[b0+.1,b1-.1]){tubo([a,0,b],[a,1.36,b],.065,O,'mesa',MT.metal,8,.05);esf(a,.7,b,.09,O,'mesa',MT.metal,.06);esf(a,1.3,b,.08,O,'mesa',MT.metal,.05)}
+      for(const[q0,q1,r0,r1]of[[a0+.1,a1-.1,b0+.07,b0+.12],[a0+.1,a1-.1,b1-.12,b1-.07],[a0+.07,a0+.12,b0+.1,b1-.1],[a1-.12,a1-.07,b0+.1,b1-.1]])box(q0,1.02,r0,q1,1.17,r1,Od,'mesa',MT.metal);
+      for(const a of[a0+.1,a1-.1])for(const b of[b0-.06,b1+.06])argola(a,1.0,b,'x',.08,.02,Od,'mesa');for(const b of[b0-.06,b1+.06])tubo([a0-.7,1.0,b],[a1+.7,1.0,b],.045,O,'mesa',MT.metal,6);
+      for(let i=0;i<6;i++)for(const c of[12.5,13.5])torno(c,3,[[.34,0],[.42,.04],[.42,.09],[.3,.13],[0,.14]],[.93,.72,.42],'mesa',0,12,1.48+i*.135);
+      for(const c of[12.5,13.5])torno(c,3,[[.06,0],[.12,.08],[.1,.12],[0,.12]],O,'mesa',MT.metal,8,1.48+6*.135)}
+    box(21.5,0,-.5,22.5,2,.5,M3C.ouro,'incenso',MT.metal);box(21.46,1.72,-.54,22.54,1.84,.54,M3C.ourod,'incenso',MT.metal);for(const[q0,q1,r0,r1]of[[21.5,22.5,-.5,-.45],[21.5,22.5,.45,.5],[21.5,21.55,-.5,.5],[22.45,22.5,-.5,.5]])box(q0,2,r0,q1,2.08,r1,M3C.ourod,'incenso',MT.metal);for(const b of[-1,1]){for(const a of[21.7,22.3])argola(a,1.55,b*.56,'x',.07,.018,M3C.ourod,'incenso');tubo([20.9,1.55,b*.56],[23.1,1.55,b*.56],.04,M3C.ouro,'incenso',MT.metal,6)}for(const a of[-1,1])for(const b of[-1,1])torno(22+a*.42,b*.42,[[.1,0],[0,.25]],M3C.ouro,'incenso',MT.metal,6,2);torno(22,0,[[.2,0],[.15,.2],[0,.2]],[1,.5,.2],'incenso',MT.luz,8,2);FX.fu.push([22,2.3,0,.35]);FX.nv.push([30,22,0,9]);
     if(M3.pessoa){pessoa(-24,-6,M3C.branco,'pessoa');pessoa(-20,3,M3C.branco,'pessoa');pessoa(-40,14,[.55,.4,.3],'pessoa')}
     B=[-50,0,-25,50,10.6,25]}
   else if(k==='sal'){const y=2;box(-62,0,-34,72,y,34,M3C.pedrad,'patio_',MT.pedra);escada(-70,-62,-10,10,0,6,y,'+x',M3C.pedra,'patio_');
     box(-50,y,-10,-30,y+10,10,M3C.bronze,'altar',MT.metal);box(-49,y+10,-9,-31,y+10.4,9,[.4,.28,.16],'altar',MT.metal);for(const a of[-1,1])for(const b of[-1,1])torno(-40+a*9.2,b*9.2,[[.9,0],[.6,1.2],[0,1.8]],M3C.bronze,'altar',MT.metal,8,y+10);
     for(let i=0;i<10;i++)box(-30+i*1.2,y,-3,-28.8+i*1.2,y+10-i*1,3,M3C.pedra,'altar',MT.pedra);esf(-40,y+10.4,0,6,[1,.55,.2],'altar',MT.luz,1.4);FX.fu.push([-40,y+12,0,3.5]);FX.nv.push([50,y+40,0,16]);
-    for(let i=0;i<12;i++){const a=i/12*Math.PI*2,bx=-25+Math.cos(a)*3.2,bz=17+Math.sin(a)*3.2;box(bx-.5,y,bz-.5,bx+.5,y+2.2,bz+.5,M3C.bronze,'mar',MT.metal);esf(bx+Math.cos(a)*.8,y+2.2,bz+Math.sin(a)*.8,.55,M3C.bronze,'mar',MT.metal)}
+    {/* doze bois, três para cada lado (1Rs 7:25) */const Bz=M3C.bronze,boi=(cx,cz,dx,dz)=>{const p=(f,u,l)=>[cx+dx*f-dz*l,y+u,cz+dz*f+dx*l];
+      tubo(p(-.85,1.28,0),p(.7,1.32,0),.5,Bz,'mar',MT.metal,10,.56);esf(...p(-.85,1.28,0),.5,Bz,'mar',MT.metal,.5);esf(...p(.72,1.32,0),.56,Bz,'mar',MT.metal,.56);
+      for(const f of[-.72,.58])for(const l of[-.27,.27])tubo(p(f,1.05,l),p(f,0,l),.14,Bz,'mar',MT.metal,6,.09);
+      tubo(p(.95,1.45,0),p(1.35,1.58,0),.32,Bz,'mar',MT.metal,8,.25);esf(...p(1.5,1.5,0),.27,Bz,'mar',MT.metal,.3);tubo(p(1.62,1.42,0),p(1.86,1.2,0),.18,Bz,'mar',MT.metal,8,.14);
+      for(const l of[-1,1]){tubo(p(1.45,1.74,l*.14),p(1.42,1.9,l*.42),.06,Bz,'mar',MT.metal,5,.045);tubo(p(1.42,1.9,l*.42),p(1.5,2.08,l*.5),.045,Bz,'mar',MT.metal,5,.02);esf(...p(1.48,1.62,l*.22),.09,Bz,'mar',MT.metal,.05)}
+      tubo(p(-1.32,1.45,0),p(-1.45,.55,0),.045,Bz,'mar',MT.metal,4)};
+    for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]])for(const l of[-1.3,0,1.3])boi(-25+dx*2.55-dz*l,17+dz*2.55+dx*l,dx,dz)}
     torno(-25,17,[[3.2,0],[4.2,1],[4.9,3],[5,4.6],[5.4,5],[5.3,5.1],[0,5.1]],M3C.bronze,'mar',MT.metal,28,y+2.4);cyl(-25,y+7.1,17,4.85,.05,M3C.agua,'mar',MT.agua,28);
     for(let i=0;i<5;i++)for(const s of[-1,1]){const px=-2+i*12,pz=s*26;box(px-2,y+1,pz-2,px+2,y+3,pz+2,M3C.bronze,'mar',MT.metal);for(const a of[-1,1])for(const b of[-1,1])tubo([px+a*2,y+.7,pz+b*2.2],[px+a*2,y+.7,pz+b*2.6],.7,M3C.bronze,'mar',MT.metal,10);torno(px,pz,[[1,0],[1.8,1.2],[1.9,1.6],[0,1.6]],M3C.bronze,'mar',MT.metal,14,y+3)}
-    for(const z of[-6,6]){torno(-13,z,[[2.4,0],[2.4,.8],[1.9,1],[1.9,18],[2.4,18.6],[2.6,20.5],[2.2,23],[1.2,23.6],[0,23.6]],M3C.bronze,'colunas',MT.metal,18,y);for(let i=0;i<24;i++){const a=i/24*Math.PI*2;esf(-13+Math.cos(a)*2.55,y+19.2,z+Math.sin(a)*2.55,.32,[.62,.18,.2],'colunas',MT.metal);esf(-13+Math.cos(a)*2.45,y+21.5,z+Math.sin(a)*2.45,.3,[.62,.18,.2],'colunas',MT.metal)}}
+    for(const z of[-6,6]){torno(-13,z,[[2.4,0],[2.4,.8],[1.9,1],[1.9,18],[2.4,18.6],[2.6,20.5],[2.2,23],[1.2,23.6],[0,23.6]],M3C.bronze,'colunas',MT.metal,18,y);for(let i=0;i<36;i++){const a=i/36*Math.PI*2;esf(-13+Math.cos(a)*2.58,y+18.95,z+Math.sin(a)*2.58,.26,[.62,.18,.2],'colunas',MT.metal,.3);esf(-13+Math.cos(a)*2.5,y+21.75,z+Math.sin(a)*2.5,.25,[.62,.18,.2],'colunas',MT.metal,.29)}
+      for(let i=0;i<16;i++)for(const g of[-1,1]){let ant=null;for(let t=0;t<=4;t++){const a=i/16*Math.PI*2+g*t/4*Math.PI/4,rr=2.47+.12*Math.sin(t/4*Math.PI),q=[-13+Math.cos(a)*rr,y+19.3+t/4*2.1,z+Math.sin(a)*rr];if(ant)tubo(ant,q,.06,[.55,.37,.2],'colunas',MT.metal,4);ant=q}}
+      for(let i=0;i<14;i++){const a=i/14*Math.PI*2,c=Math.cos(a),sn=Math.sin(a);tubo([-13+c*.9,y+22.9,z+sn*.9],[-13+c*1.95,y+24.5,z+sn*1.95],.42,[.74,.52,.3],'colunas',MT.metal,6,.06)}}
     escada(-11,-10,-6,6,y,4,1.6,'+x',M3C.pedra,'portico');box(-10,y,-10,0,y+30,10,M3C.pedra,'portico',MT.pedra);box(-10.05,y,-4,-9.9,y+14,4,[.28,.2,.12],'portico',MT.madeira);box(-10.5,y+30,-10.5,.5,y+31.5,10.5,M3C.pedrad,'portico',MT.pedra);ameias(-10.5,-10.5,-10.5,10.5,y+31.5,1.2,1.2,M3C.pedrad,'portico');
     for(const s of[-1,1]){box(0,y,s>0?9.5:-10,40,y+30,s>0?10:-9.5,M3C.pedra,'santo',MT.pedra);for(let i=0;i<8;i++)box(3+i*4.8,y+23,s>0?9.95:-10.05,4.5+i*4.8,y+27,s>0?10.05:-9.95,[.25,.18,.12],'santo',0)}
-    box(.5,y,-9.4,40,y+.3,9.4,M3C.ouro,'santo',MT.metal);for(let i=0;i<5;i++){menora(6+i*6,-7,'santo',1.3,y);menora(6+i*6,7,'santo',1.3,y);box(6+i*6-1,y,-4,6+i*6+1,y+1.5,-2.8,M3C.ouro,'santo',MT.metal);box(6+i*6-1,y,2.8,6+i*6+1,y+1.5,4,M3C.ouro,'santo',MT.metal)}box(37,y,-.6,38.2,y+2,.6,M3C.ouro,'santo',MT.metal);
-    box(40,y,-10,60,y+20,10,M3C.ouro,'debir',MT.metal,true);box(39.9,y,-3,40.1,y+12,3,[.6,.42,.2],'debir',MT.madeira);box(60,y,-10,60.5,y+30,10,M3C.pedra,'debir',MT.pedra);if(!teto)box(40,y+20,-10,60,y+30,10,M3C.pedra,'debir',MT.pedra,true);
-    for(const z of[-5,5]){torno(50,z,[[1.1,0],[.9,7],[.5,8.6],[0,8.6]],M3C.ouro,'querubins',MT.metal,12,y);esf(50,y+9.4,z,.9,M3C.ouro,'querubins',MT.metal);const zz=z>0?1:-1;box(48.8,y+7.4,z-zz*4.9-(zz<0?0:0),51.2,y+8,z+zz*4.9,M3C.ouro,'querubins',MT.metal)}arca(50,0,'arca',1.2,y);
+    box(.5,y,-9.4,40,y+.3,9.4,M3C.ouro,'santo',MT.metal);
+    for(const s of[-1,1]){box(.3,y+.3,s>0?9.3:-9.5,40,y+21,s>0?9.5:-9.3,M3C.ourod,'santo',MT.metal);const zf=s*9.22;
+      for(let i=0;i<9;i++){const px=2.6+i*4.8;tubo([px,y+.3,zf],[px,y+5.6,zf],.2,M3C.ouro,'santo',MT.metal,6,.13);for(let f=0;f<7;f++){const a=(f/6-.5)*2.6;tubo([px,y+5.6,zf],[px+Math.sin(a)*1.6,y+5.6+Math.cos(a)*1.1-.4,zf],.12,M3C.ouro,'santo',MT.metal,4,.03)}
+        if(i<8)esf(px+2.4,y+3,zf,.35,M3C.ouro,'santo',MT.metal,.35)}}
+    for(const l of[-1,1])for(let r=0;r<3;r++)box(-10.13,y+.8+r*4.4,l>0?.35:-3.65,-10.03,y+4.6+r*4.4,l>0?3.65:-.35,M3C.ouro,'portico',MT.metal);for(let i=0;i<5;i++){menora(6+i*6,-7,'santo',1.3,y);menora(6+i*6,7,'santo',1.3,y);box(6+i*6-1,y,-4,6+i*6+1,y+1.5,-2.8,M3C.ouro,'santo',MT.metal);box(6+i*6-1,y,2.8,6+i*6+1,y+1.5,4,M3C.ouro,'santo',MT.metal)}box(37,y,-.6,38.2,y+2,.6,M3C.ouro,'santo',MT.metal);
+    box(40,y,-10,60,y+20,10,M3C.ouro,'debir',MT.metal,true);box(40.1,y,-9.9,59.9,y+.3,9.9,M3C.ouro,'debir',MT.metal);box(39.9,y,-3,40.1,y+12,3,[.6,.42,.2],'debir',MT.madeira);box(60,y,-10,60.5,y+30,10,M3C.pedra,'debir',MT.pedra);if(!teto)box(40,y+20,-10,60,y+30,10,M3C.pedra,'debir',MT.pedra,true);
+    for(const z of[-5,5]){const O=M3C.ouro;for(const l of[-.45,.45])box(48.4,y,z+l-.28,49.6,y+.35,z+l+.28,O,'querubins',MT.metal);
+      torno(50,z,[[1.05,0],[1.15,.5],[.95,3.5],[.8,5.6],[.92,6.6],[1.05,7.3],[.55,7.9],[.32,8.2],[0,8.25]],O,'querubins',MT.metal,16,y);
+      esf(50,y+8.9,z,.62,O,'querubins',MT.metal,.72);esf(49.42,y+8.85,z,.16,M3C.ourod,'querubins',MT.metal,.2);
+      for(const w of[-1,1]){const tip=w*(z>0?1:-1)>0?z+w*4.85:z+w*4.85;asa([50.1,y+7.1,z+w*.7],[50.5,y+8.6,z+w*2.4],[50.2,y+8.9,tip],[.25,-3.0,0],.22,O,'querubins',9)}}arca(50,0,'arca',1.2,y);
     for(const s of[-1,1]){for(let f=0;f<3;f++){const w=5+f;box(0,y+f*5,s>0?10:-10-w,60,y+(f+1)*5,s>0?10+w:-10,f%2?M3C.pedrad:M3C.pedra,'camaras',MT.pedra);for(let i=0;i<10;i++)box(2.5+i*6,y+f*5+1.8,s>0?10+w-.05:-10-w-.05,4+i*6,y+f*5+3.6,s>0?10+w+.05:-10-w+.05,[.24,.17,.11],'camaras',0)}}for(let f=0;f<3;f++)box(60,y+f*5,-17,66,y+(f+1)*5,17,f%2?M3C.pedrad:M3C.pedra,'camaras',MT.pedra);
     if(!teto){box(-.2,y+30,-10.4,60.4,y+31.2,10.4,M3C.cedro,'santo',MT.madeira);ameias(-.2,-10.4,60.4,-10.4,y+31.2,1.2,1.2,M3C.pedrad,'santo');ameias(-.2,10.4,60.4,10.4,y+31.2,1.2,1.2,M3C.pedrad,'santo');for(const s of[-1,1])box(0,y+15,s>0?10:-17.2,66,y+16,s>0?17.2:-10,M3C.telha,'camaras',MT.telha);box(60,y+15,-17.2,66.2,y+16,17.2,M3C.telha,'camaras',MT.telha)}
     if(M3.pessoa){pessoa(-22,-6,M3C.branco);pessoa(-18,4,M3C.branco);pessoa(-55,20,[.55,.4,.3])}
@@ -5027,7 +5075,8 @@ uniform vec3 L;uniform float sel;uniform float pick;uniform float t;uniform vec3
     if(vM>5.5&&vM<6.5){gl_FragColor=vec4(c*mix(1.45,1.9,noite),1.0);return;}
     if(vM>1.5&&vM<2.5){vec2 b=uv*vec2(.5,1.0);float r=floor(b.y);b.x+=mod(r,2.0)*.5;vec2 f=fract(b);float e=min(min(f.x,1.0-f.x)*2.0,min(f.y,1.0-f.y));c*=mix(.70,1.0,smoothstep(.0,.07,e));c*=.92+.16*hs(floor(b));vec2 g=floor(uv*6.0);N=normalize(N+vec3(hs(g)-.5,0.0,hs(g+3.1)-.5)*.22);}
     else if(vM>6.5){vec2 q=uv*vec2(2.2,1.6);float r=floor(q.y);q.x+=mod(r,2.0)*.5;vec2 f=fract(q);float a=1.0-pow(abs(f.x-.5)*2.0,2.0);c*=mix(.62,1.05,a)*mix(.8,1.0,f.y);}
-    else if(vM>2.5&&vM<3.5){float yy=uv.y*2.5;float f=fract(yy);c*=mix(.72,1.0,smoothstep(0.0,.09,min(f,1.0-f)));c*=.9+.1*sin(uv.x*5.0+hs(vec2(floor(yy)))*6.0);}
+    else if(vM>2.5&&vM<3.5){float yy=uv.y*2.5;float f=fract(yy);c*=mix(.72,1.0,smoothstep(0.0,.09,min(f,1.0-f)));float k=hs(vec2(floor(yy)));c*=.9+.1*sin(uv.x*5.0+k*6.0);c*=.93+.07*sin(uv.x*1.3+f*9.0+sin(uv.x*.7+k*9.0)*4.0+k*30.0);}
+    else if(vM>.5&&vM<1.5){vec2 g=floor(uv*9.0);c*=.95+.07*hs(g);N=normalize(N+vec3(hs(g+1.7)-.5,0.0,hs(g+5.3)-.5)*.08);}
     else if(vM>3.5&&vM<4.5){c*=.93+.07*sin(uv.x*30.0)*sin(uv.y*30.0);}
     float d=max(dot(N,L),0.0);float sh=1.0;
     if(smOn>.5&&vI>.5){vec3 q=vL.xyz/vL.w*.5+.5;if(q.x>0.0&&q.x<1.0&&q.y>0.0&&q.y<1.0){float bias=.0012+.003*(1.0-d);float s=0.0;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){s+=q.z-bias>unp(texture2D(sm,q.xy+vec2(float(i),float(j))*tx))?0.0:1.0;}sh=s/9.0;}}
