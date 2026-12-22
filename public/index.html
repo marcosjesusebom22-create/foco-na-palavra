@@ -90,6 +90,24 @@ label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 .seg.sm button{min-height:40px}
 .ctl:has(>select.ch)>select:not(.ch){flex:1 1 110px;min-width:0}.ctl:has(>select.ch)>select.ch{flex:0 0 82px;min-width:0}
 @media(max-width:400px){html[data-estilo=cata] body .tabbar a,html[data-estilo=cata] body .tabbar button{font-size:10.5px;letter-spacing:0}.tabbar a,.tabbar button{font-size:11px}}
+
+.lv-oculto{display:none!important}
+
+.lvbtn{flex:1 1 180px;min-width:0;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:650 16px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.lvbtn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lvbtn svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--gold,#b8892a)}.lvbtn .lvchev{color:var(--muted)}
+.ctl:has(>.lvbtn)>button[aria-label="Capítulo anterior"],.ctl:has(>.lvbtn)>button[aria-label="Próximo capítulo"]{flex:0 0 48px!important;width:48px!important;min-width:48px!important;padding:0!important}.ctl:has(>.lvbtn)>.lvbtn{flex:1 1 150px!important}
+.lvs{position:fixed;inset:0;z-index:2000;background:rgba(20,8,10,.55);display:flex;align-items:flex-end;justify-content:center}.lvs[hidden]{display:none}
+.lvs-box{width:min(720px,100%);max-height:min(86dvh,760px);display:flex;flex-direction:column;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(min-width:760px){.lvs{align-items:center}.lvs-box{border-radius:20px}}
+.lvs-hd{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line)}.lvs-hd b{flex:1;font:700 19px Cinzel,Georgia,serif}.lvs-hd button{width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);color:var(--ink);font-size:18px}
+.lvs-body{overflow:auto;padding:14px 16px 20px;-webkit-overflow-scrolling:touch}
+.lvs-top{position:sticky;top:-14px;z-index:1;background:var(--bg);padding:0 0 10px;margin-top:-2px}.lvs-seg{display:flex;margin:0 0 10px}.lvs-seg button{flex:1;min-height:42px}
+.lvs-busca{width:100%;min-height:44px;font-size:16px}
+.lvs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.lvs-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-align:left}
+.lvs-grid b{font:650 15px/1.2 Inter,sans-serif}.lvs-grid small{font-size:12px;color:var(--muted)}
+.lvs-grid button.on,.lvs-caps button.on{background:var(--wine,#6b1f2a);border-color:var(--gold,#c9a14a);color:#f7ecd3}.lvs-grid button.on small{color:#e9cf98}
+.lvs-caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}.lvs-caps button{min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:700 17px Inter,sans-serif}
 .h-off{display:none!important}
 .m3{margin:16px 0 18px;padding:16px}.m3-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
 .m3-wrap{position:relative;height:min(62vh,560px);min-height:320px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 78% 18%,rgba(255,240,200,.95) 0,rgba(255,214,140,.5) 6%,transparent 30%),linear-gradient(#8fb0cc 0%,#c7d3da 45%,#efdcb7 70%,#e6cf9f 100%);touch-action:none}
@@ -1378,7 +1396,7 @@ button>svg,summary>svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-lin
 .mtile small{font-size:13.5px;line-height:1.35}
 .status{font-size:14px}
 .lead{font-size:16px;margin-bottom:14px}
-.bib-nav{display:grid!important;grid-template-columns:44px minmax(0,1fr) 84px 44px;gap:8px;margin-bottom:10px}
+.bib-nav{display:grid!important;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;margin-bottom:10px}
 .bib-nav select{width:100%;min-width:0}
 .bib-seta{min-height:44px;padding:0;font-size:20px}
 .bib-ouvir{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
@@ -1626,6 +1644,7 @@ html[data-estilo=cata] .v sup{font-family:var(--cinzel);font-weight:700}
   <a href="#hoje" data-t="hoje">Hoje</a><a href="#biblia" data-t="biblia">Bíblia</a><a href="#estudo" data-t="estudo">Estudo</a><a href="#personagens" data-t="personagens">Personagens</a><a href="#mapas" data-t="mapas">Mapas</a><a href="#viagens" data-t="viagens">Viagens</a><a href="#medidas" data-t="medidas">Medidas</a><a href="#arqueologia" data-t="arqueologia">Arqueologia</a><a href="#missoes" data-t="missoes">Missões</a><a href="#tempo" data-t="tempo">Linha do tempo</a><a href="#acervo" data-t="acervo">Acervo</a><a href="#familia" data-t="familia">Família</a><a href="#ebd" data-t="ebd">Escola Bíblica</a><a href="#mensagem" data-t="mensagem">Mensagem</a><a href="#ajustes" data-t="ajustes">Ajustes</a>
 </div></nav>
 <nav class="tabbar" id="tabbar" aria-label="Seções principais"></nav>
+<div class="lvs" id="lvSheet" hidden><div class="lvs-box" role="dialog" aria-label="Escolher livro e capítulo"><div class="lvs-hd"><button type="button" id="lvVolta" aria-label="Voltar para os livros" hidden>←</button><b id="lvTit">Escolha o livro</b><button type="button" id="lvX" aria-label="Fechar">✕</button></div><div class="lvs-body" id="lvBody"></div></div></div>
 <div class="mais" id="maisSheet" hidden><div class="mais-box" role="dialog" aria-label="Todas as seções"><div class="mais-hd"><div id="maisHd"><b>Todas as seções</b></div><button id="maisEd" class="sm">Personalizar barra</button><button id="maisX" aria-label="Fechar">✕</button></div><div class="mais-grid" id="maisGrid"></div></div></div>
 
 <main>
@@ -6393,6 +6412,32 @@ const RETRY_RX=/^Não foi possível carregar/;
 function addRetry(el){if(!el||el.dataset.rt||!RETRY_RX.test((el.textContent||'').trim()))return;el.dataset.rt=1;const b=document.createElement('button');b.type='button';b.className='btn';b.style.marginTop='.6rem';b.style.display='block';b.textContent='↻ Tentar de novo';b.addEventListener('click',ev=>{ev.stopPropagation();const n=+(sessionStorage.getItem('fnp-rt')||0);if(n>=1){try{sessionStorage.removeItem('fnp-rt')}catch(e){}location.reload();return}try{sessionStorage.setItem('fnp-rt',n+1)}catch(e){}for(const k in FL)delete FL[k];el.textContent='Carregando…';el.className='note';const t=location.hash.slice(1)||'hoje';try{show(t)}catch(e){}});el.appendChild(b)}
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('p'))addRetry(n);n.querySelectorAll&&n.querySelectorAll('p').forEach(addRetry)}}).observe(document.body,{childList:true,subtree:true});
 function renderAll(){setPlano();try{renderAval()}catch(e){}try{renderDiarioCard()}catch(e){}try{renderMem()}catch(e){}try{renderBkp()}catch(e){}if(!$('arqueologia').hidden)renderArq();try{renderArqHint()}catch(e){}renderShelf();renderHoje();renderRemind();renderOra();renderBiblia();renderEstudo();renderPers();if(!$('mapas').hidden)renderGeo();renderMensagem()}
+
+/* ---------- Escolher livro e capítulo (no lugar da lista do sistema, que no iPhone pulava de livro) ---------- */
+const LV={t:null,b:null,q:''};
+function lvAbrir(){LV.b=null;LV.q='';LV.t=S.cur.b<39?'at':'nt';lvRender();$('lvSheet').hidden=false;document.body.classList.add('ws-on');setTimeout(()=>{const o=$('lvBody').querySelector('.on');if(o)o.scrollIntoView({block:'center'})},30)}
+function lvFechar(){$('lvSheet').hidden=true;document.body.classList.remove('ws-on')}
+function lvRender(){const B=$('lvBody');
+  if(LV.b==null){$('lvTit').textContent='Escolha o livro';$('lvVolta').hidden=true;const q=LV.q.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const lista=BOOKS.map((b,i)=>[b,i]).filter(([b,i])=>q?b.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)||b.a.toLowerCase().startsWith(q):(LV.t==='at'?i<39:i>=39));
+    B.innerHTML=`<div class="lvs-top"><div class="seg lvs-seg"><button type="button" data-lvt="at" class="${!q&&LV.t==='at'?'on':''}">Antigo Testamento</button><button type="button" data-lvt="nt" class="${!q&&LV.t==='nt'?'on':''}">Novo Testamento</button></div>
+      <input type="search" id="lvBusca" class="lvs-busca" placeholder="Buscar livro…" value="${esc(LV.q)}" aria-label="Buscar livro" autocomplete="off"></div>
+      <div class="lvs-grid">${lista.map(([b,i])=>`<button type="button" class="${i===S.cur.b?'on':''}" data-lvb="${i}"><b>${esc(b.n)}</b><small>${b.c} ${b.c>1?'capítulos':'capítulo'}</small></button>`).join('')||'<p class="note">Nenhum livro encontrado.</p>'}</div>`}
+  else{const b=BOOKS[LV.b];$('lvTit').textContent=b.n;$('lvVolta').hidden=false;
+    B.innerHTML=`<p class="note" style="margin:2px 0 12px">Escolha o capítulo</p><div class="lvs-caps">${Array.from({length:b.c},(_,i)=>`<button type="button" class="${LV.b===S.cur.b&&i+1===S.cur.c?'on':''}" data-lvc="${i+1}">${i+1}</button>`).join('')}</div>`}}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('.lvbtn')){e.preventDefault();lvAbrir();return}
+  if(!t.closest('#lvSheet'))return;
+  if(t.id==='lvSheet'||t.closest('#lvX')){lvFechar();return}
+  if(t.closest('#lvVolta')){LV.b=null;lvRender();return}
+  const a=t.closest('[data-lvt]');if(a){LV.t=a.dataset.lvt;LV.q='';lvRender();return}
+  const b=t.closest('[data-lvb]');if(b){const i=+b.dataset.lvb;if(BOOKS[i].c===1){lvFechar();openChapter(i,1);lvSinc();return}LV.b=i;lvRender();$('lvBody').scrollTop=0;return}
+  const c=t.closest('[data-lvc]');if(c){const bi=LV.b;lvFechar();openChapter(bi,+c.dataset.lvc);lvSinc();return}});
+document.addEventListener('input',e=>{if(e.target.id!=='lvBusca')return;LV.q=e.target.value;const pos=e.target.selectionStart;lvRender();const i=$('lvBusca');i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}});
+function lvSinc(){document.querySelectorAll('.lvbtn').forEach(b=>{const t=BOOKS[S.cur.b].n+' '+S.cur.c;if(b.dataset.t!==t){b.dataset.t=t;b.querySelector('span').textContent=t}})}
+['selLivro','eLivro','pLivro','gLivro'].forEach(id=>{const s=$(id);if(!s)return;const cap=$(id.replace('Livro','Cap'));const bt=document.createElement('button');bt.type='button';bt.className='lvbtn';bt.setAttribute('aria-label','Escolher livro e capítulo');
+  bt.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span></span><svg class="lvchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';s.parentNode.insertBefore(bt,s);s.classList.add('lv-oculto');if(cap)cap.classList.add('lv-oculto')});
+lvSinc();setInterval(()=>{if(!document.hidden)lvSinc()},400);
 /* ---------- Tela Hoje: escolher o que aparece ---------- */
 const HOJE_BL=[['devo','Devocionais',()=>$('devoArea')],['ens','Ensinamento do dia',()=>$('ensBox')],['mem','Memorizar versículos',()=>$('memBox')],['dia','Diário espiritual',()=>$('diaBox')],['prog','Progresso e plano de leitura',()=>$('stats')&&$('stats').closest('.card')],['ora','Diário de oração',()=>$('oraCard')]];
 function hojeAplicar(){const off=cfg().hojeOff||[];HOJE_BL.forEach(([k,,f])=>{const el=f();if(el)el.classList.toggle('h-off',off.includes(k))})}
@@ -6432,7 +6477,7 @@ if(!S.boas&&!readCount())setTimeout(()=>{if(!document.querySelector('#dlg[open]'
 }
 
 /* ---------- Voltar: gesto do iPhone, botão voltar do Android e tecla Esc fecham a tela aberta ---------- */
-(()=>{const SEL='#arte,.lupa,#wsheet,#pulpito,#telao,#maisSheet,#m2Full,.ot,#dlg';
+(()=>{const SEL='#arte,.lupa,#wsheet,#pulpito,#telao,#maisSheet,#m2Full,.ot,#dlg,#lvSheet';
   const FECHA={arte:'#arX',pulpito:'#pulX',telao:'#telX',wsheet:'#wsX',m2Full:'#m2FullOk'};
   const aberto=el=>el.tagName==='DIALOG'?el.open:!el.hidden;
   let pilha=[],voltando=false,seq=(history.state&&history.state.fnpI)||0;
