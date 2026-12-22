@@ -6101,7 +6101,7 @@ function vgCartao(){const D=FJ['d/viagens.json'];if(!D)return;const v=D.v[VG.i],
    <div class="vg-dist">${k?`<span>${mar?'⛵ Por mar':'🚶 Trecho'}: <b>${vgFmt(km)} km</b></span>`:''}<span>Total: <b>${vgFmt(P.ac[k])} km</b></span>${dias?`<span>Cerca de <b>${dias} ${dias>1?'dias':'dia'}</b> a pé</span>`:''}</div>
    ${k===N-1?`<p class="note" style="margin:12px 0 0">Fim da viagem. Escolha outra viagem acima ou toque em ⏮ para ver de novo.</p>`:''}`}
 function vgLista(){const D=FJ['d/viagens.json'];if(!D)return;const v=D.v[VG.i];$('vgLs').innerHTML=v.s.map((st,j)=>`<li><button class="${j===VG.k?'on':j<VG.k?'ok':''}" data-vgk="${j}" style="--c:${v.cor}"><span>${j+1}</span><b>${esc(st.n)}</b>${st.m?'<small>por mar</small>':''}</button></li>`).join('');
-  const on=$('vgLs').querySelector('.on');if(on&&VG.play)on.scrollIntoView({block:'nearest'})}
+  /* só rola a própria lista (se tiver rolagem), nunca a página */const ls=$('vgLs'),on=ls.querySelector('.on');if(on&&VG.play&&ls.scrollHeight>ls.clientHeight+4){const r=on.getBoundingClientRect(),q=ls.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)ls.scrollTop+=r.top-q.top-(q.height-r.height)/2}}
 function vgPausa(){if(!VG.play)return;VG.play=false;VG.tok++;try{cancelAnimationFrame(G3.anim);vgHud()}catch(e){}}
 async function vgAnima(k){const tok=++VG.tok,v=FJ['d/viagens.json'].v[VG.i],P=vgDados(v),pts=P.legs[k];
   if(VG.d3&&G3.reg&&G3.modo==='jorn'){vgDesenhaAte(k-1);VG.k=k-1;vgHud();await g3AnimaTrecho(k,tok);if(tok!==VG.tok)return;vgMostra(k);
