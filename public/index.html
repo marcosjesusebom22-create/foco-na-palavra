@@ -1751,6 +1751,63 @@ header.ebd-lh .ebd-ok{background:none;color:var(--muted);padding:0;font-style:it
 /* versão leve */
 html.leve *,html.leve *::before,html.leve *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}
 html.leve .card,html.leve .tile,html.leve .ebd-rc{box-shadow:none!important}
+
+/* Guias visuais */
+.gu-ent{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.gu-ent svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gu-ent span{flex:1;display:flex;flex-direction:column}.gu-ent b{font-size:16px}.gu-ent small{color:var(--muted);font-size:13.5px}.gu-ent i{font-style:normal;font-size:24px;color:var(--gold)}
+.gu-prog{display:flex;flex-direction:column;gap:6px;margin:4px 0 14px}.gu-prog div:first-child{font-size:15px;color:var(--muted)}.gu-prog b{color:var(--ink)}
+.gu-bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.gu-bar i{display:block;height:100%;background:var(--gold);border-radius:8px}
+.gu-chips{margin-bottom:16px}
+.gu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.gu-card{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line);color:var(--ink);cursor:pointer;font:inherit}
+.gu-img{display:block;aspect-ratio:16/8;background-size:cover;background-position:center}
+.gu-ct{display:flex;flex-direction:column;gap:3px;padding:10px 14px 14px}.gu-ct small{font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.02em}.gu-ct b{font-family:Literata,serif;font-size:18px;line-height:1.25}.gu-ct em{font-style:normal;font-size:14px;color:var(--muted);line-height:1.35}
+.gu-ok,.gu-fv{position:absolute;top:8px;font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:rgba(0,0,0,.55);color:#fff}.gu-ok{right:8px;background:var(--ok)}.gu-fv{right:42px;color:#f5cf6b}
+.gu-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.gu-pos{color:var(--muted);font-size:14px}
+.gu-pg{max-width:860px;margin:0 auto}
+.gu-hero{position:relative;min-height:220px;border-radius:18px;overflow:hidden;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px 18px;color:#fff}
+.gu-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,6,8,.88),rgba(10,6,8,.25) 70%,rgba(10,6,8,.05))}
+.gu-hero>*{position:relative;margin:0}.gu-cat{font-size:13px;font-weight:700;color:#e9c46f;margin-bottom:4px}.gu-hero h3{font-family:Literata,serif;font-size:clamp(26px,6.5vw,38px);line-height:1.12;color:#fff}.gu-hero p{margin-top:6px;font-size:15.5px;color:#eee3d6}
+.gu-chave{margin:16px 0;padding:14px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-family:Literata,serif;font-size:17px;line-height:1.55}.gu-chave cite{display:block;margin-top:6px;font-style:normal;font-family:Inter,sans-serif;font-size:14px}
+.gu-acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.gu-acts .on{border-color:var(--gold);color:var(--gold)}
+.gu-s{margin:22px 0}.gu-s h4{margin:0 0 10px;font-family:Literata,serif;font-size:20px;color:var(--leather)}
+html[data-tema=dark] .gu-s h4{color:var(--gold)}
+.gu-s p{margin:.4rem 0;font-size:16px;line-height:1.6}
+.gu-txt{list-style:none;margin:0;padding:0;display:grid;gap:8px}.gu-txt li{display:grid;grid-template-columns:minmax(110px,max-content) 1fr;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}
+.gu-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.gu-cmp>div{padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}.gu-cmp b{font-size:15.5px;color:var(--gold)}.gu-cmp p{font-size:15px!important;margin:.3rem 0}.gu-cmp small{font-size:13.5px}
+.gu-tbw{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}.gu-tb{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.4;min-width:460px}.gu-tb th{background:var(--leather);color:#f6ecd9;text-align:left;padding:9px 10px;font-weight:700}.gu-tb td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}.gu-tb tr:nth-child(even) td{background:var(--panel)}.gu-c0{font-weight:700}
+.gu-passos{list-style:none;margin:0;padding:0;counter-reset:gp;display:grid;gap:8px}.gu-passos li{counter-increment:gp;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:start;padding:10px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.gu-passos li::before{content:counter(gp);grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--leather);color:#f6ecd9;font-weight:700}.gu-passos b{font-size:15.5px}.gu-passos span{font-size:15px;color:var(--muted);line-height:1.4}
+.gu-linha{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--gold);display:grid;gap:14px}.gu-linha li{position:relative;display:flex;flex-direction:column}.gu-linha li::before{content:"";position:absolute;left:-30px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}.gu-linha b{font-size:15.5px}.gu-linha span{font-size:15px;color:var(--muted);line-height:1.4}
+.gu-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.gu-cards>div{padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}.gu-cards b{font-family:Literata,serif;font-size:16.5px}.gu-cards span{font-size:14.5px;color:var(--muted);line-height:1.4}
+.gu-nota{font-size:14.5px!important;color:var(--muted)}
+.gu-guardar{margin:22px 0;padding:16px 18px;border-radius:16px;background:var(--leather);color:#f6ecd9}.gu-guardar b{display:block;font-size:13px;color:#e9c46f;margin-bottom:4px}.gu-guardar p{margin:0;font-family:Literata,serif;font-size:18px;line-height:1.45}
+.gu-q{padding:12px 0;border-bottom:1px solid var(--line)}.gu-q p{margin:0 0 8px}.gu-op{display:grid;gap:6px}.gu-op button{text-align:left;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.gu-op button.certo{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));font-weight:700}.gu-op button.errado{border-color:var(--ribbon);background:color-mix(in srgb,var(--ribbon) 12%,var(--bg))}.gu-op button:disabled{cursor:default;color:var(--ink)}
+.gu-pn{display:flex;justify-content:space-between;gap:10px;margin:22px 0 8px}.gu-pn button{max-width:48%;font-size:14px}
+/* apresentação do guia */
+.gu-apr{position:fixed;inset:0;z-index:5000;background:#0c0809;color:#f3ece6;display:flex;flex-direction:column}
+.ga-hd{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px}.ga-hd button{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:10px;min-height:40px;padding:0 12px;font:inherit;font-size:14px}.ga-tt{flex:1;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ga-pg{font-size:14px;color:#c9bca9}
+.ga-st{position:relative;flex:1;overflow:hidden}.ga-sl{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:#f7f0e2;color:#22181a;border-radius:6px;overflow:hidden;font-family:Inter,sans-serif}
+.ga-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:12px;background:rgba(0,0,0,.35);color:#fff;font-size:30px}.ga-ant{left:6px}.ga-prx{right:6px}
+.ga-capa{position:absolute;inset:0;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:70px 90px;color:#fff}.ga-capa::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,5,6,.9),rgba(8,5,6,.1) 75%)}.ga-capa>*{position:relative;margin:0}.ga-capa span{font-size:28px;color:#e9c46f;font-weight:700}.ga-capa h2{font-family:Literata,serif;font-size:92px;line-height:1.05;margin:8px 0}.ga-capa p{font-size:34px;color:#eadfce}
+.ga-chave{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:80px 120px;background:#5c1a24;color:#f8efde}.ga-chave p{font-family:Literata,serif;font-size:48px;line-height:1.35;margin:0}.ga-chave cite{margin-top:24px;font-style:normal;font-size:30px;color:#e9c46f;font-weight:700}
+.ga-pad{position:absolute;inset:0;padding:56px 80px}.ga-pad h3{margin:0 0 26px;font-family:Literata,serif;font-size:50px;color:#5c1a24}
+.ga-txt{list-style:none;margin:0;padding:0;display:grid;gap:20px}.ga-txt li{display:grid;grid-template-columns:300px 1fr;gap:24px;font-size:30px;line-height:1.35;border-bottom:2px solid #e2d6c3;padding-bottom:16px}.ga-txt b{color:#9a6f14}
+.ga-p{font-size:31px;line-height:1.5;margin:0 0 22px}
+.ga-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}.ga-cmp>div{background:#fff;border:2px solid #e2d6c3;border-radius:20px;padding:24px}.ga-cmp b{font-size:30px;color:#9a6f14}.ga-cmp p{font-size:26px;line-height:1.4;margin:10px 0}.ga-cmp small{font-size:22px;color:#6b5d57}
+.ga-vis{font-size:24px}.ga-vis .gu-tbw{border:0;overflow:visible}.ga-vis .gu-tb{font-size:22px;min-width:0}.ga-vis .gu-tb th{background:#5c1a24;color:#f6ecd9;padding:10px 14px}.ga-vis .gu-tb td{padding:9px 14px;border-top:1px solid #e2d6c3}.ga-vis .gu-tb tr:nth-child(even) td{background:#efe5d4}
+.ga-vis .gu-passos,.ga-vis .gu-cards{grid-template-columns:1fr 1fr;gap:14px}.ga-vis .gu-passos li,.ga-vis .gu-cards>div{background:#fff;border:2px solid #e2d6c3}.ga-vis .gu-passos li::before{background:#5c1a24;width:44px;height:44px}.ga-vis .gu-passos li{grid-template-columns:44px 1fr}.ga-vis b{font-size:26px}.ga-vis span{font-size:22px;color:#5b4c47}.ga-vis .gu-linha{border-color:#9a6f14;gap:14px}.ga-vis .gu-linha li::before{background:#f7f0e2;border-color:#9a6f14;left:-31px}.ga-vis .gu-cards{grid-template-columns:repeat(3,1fr)}
+.ga-nota{font-size:22px;color:#6b5d57;margin-top:14px}
+.ga-guardar{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:90px 130px;background:#22181a;color:#f6ecd9}.ga-guardar span{font-size:30px;color:#e9c46f;font-weight:700}.ga-guardar p{font-family:Literata,serif;font-size:58px;line-height:1.3;margin:20px 0 0}
+.ga-qp{font-size:40px;line-height:1.3;margin:0 0 26px;font-family:Literata,serif}.ga-q ol{margin:0;padding-left:46px;display:grid;gap:16px;font-size:32px}.ga-q li{padding:12px 18px;border-radius:14px;border:2px solid #e2d6c3;background:#fff}.ga-q.ok li[data-c="1"]{border-color:#2f6b45;background:#dcefe2;font-weight:700}
+.ga-mostra{margin-top:28px;font:inherit;font-size:26px;padding:14px 26px;border-radius:14px;border:0;background:#5c1a24;color:#fff}.ga-q.ok .ga-mostra{visibility:hidden}
+.gu-apr:fullscreen .ga-hd{opacity:.15;transition:opacity .2s}.gu-apr:fullscreen .ga-hd:hover{opacity:1}
+@media print{.gu-acts,.gu-pn,.gu-top,#guQuiz{display:none}}
+.gu-apr .ga-capa h2{font-family:Literata,serif!important;font-variant:normal!important;text-transform:none!important;letter-spacing:0!important;font-size:92px!important;line-height:1.05!important;color:#fff!important;margin:8px 0!important}.gu-apr .ga-capa h2::after,.gu-apr .ga-pad h3::after{display:none!important}
+.gu-apr .ga-pad h3{font-variant:normal;text-transform:none;letter-spacing:0}
+.ga-vis .gu-tb{font-size:26px}.ga-vis .gu-tb th{font-size:23px;padding:11px 16px}.ga-vis .gu-tb td{padding:10px 16px}.ga-pad{overflow:hidden}
 </style>
 
 <header class="band"><div class="wrap">
@@ -1767,9 +1824,10 @@ html.leve .card,html.leve .tile,html.leve .ebd-rc{box-shadow:none!important}
 </div></header>
 
 <nav><div class="wrap">
-  <a href="#hoje" data-t="hoje">Hoje</a><a href="#biblia" data-t="biblia">Bíblia</a><a href="#estudo" data-t="estudo">Estudo</a><a href="#personagens" data-t="personagens">Personagens</a><a href="#mapas" data-t="mapas">Mapas</a><a href="#viagens" data-t="viagens">Viagens</a><a href="#medidas" data-t="medidas">Medidas</a><a href="#arqueologia" data-t="arqueologia">Arqueologia</a><a href="#missoes" data-t="missoes">Missões</a><a href="#tempo" data-t="tempo">Linha do tempo</a><a href="#acervo" data-t="acervo">Acervo</a><a href="#familia" data-t="familia">Família</a><a href="#ebd" data-t="ebd">Escola Bíblica</a><a href="#mensagem" data-t="mensagem">Mensagem</a><a href="#ajustes" data-t="ajustes">Ajustes</a>
+  <a href="#hoje" data-t="hoje">Hoje</a><a href="#biblia" data-t="biblia">Bíblia</a><a href="#estudo" data-t="estudo">Estudo</a><a href="#guias" data-t="guias">Guias visuais</a><a href="#personagens" data-t="personagens">Personagens</a><a href="#mapas" data-t="mapas">Mapas</a><a href="#viagens" data-t="viagens">Viagens</a><a href="#medidas" data-t="medidas">Medidas</a><a href="#arqueologia" data-t="arqueologia">Arqueologia</a><a href="#missoes" data-t="missoes">Missões</a><a href="#tempo" data-t="tempo">Linha do tempo</a><a href="#acervo" data-t="acervo">Acervo</a><a href="#familia" data-t="familia">Família</a><a href="#ebd" data-t="ebd">Escola Bíblica</a><a href="#mensagem" data-t="mensagem">Mensagem</a><a href="#ajustes" data-t="ajustes">Ajustes</a>
 </div></nav>
 <nav class="tabbar" id="tabbar" aria-label="Seções principais"></nav>
+<div class="gu-apr" id="guApr" role="dialog" aria-modal="true" aria-label="Apresentação do guia" hidden></div>
 <div class="lvs" id="lvSheet" hidden><div class="lvs-box" role="dialog" aria-label="Escolher livro e capítulo"><div class="lvs-hd"><button type="button" id="lvVolta" aria-label="Voltar para os livros" hidden>←</button><b id="lvTit">Escolha o livro</b><button type="button" id="lvX" aria-label="Fechar">✕</button></div><div class="lvs-body" id="lvBody"></div></div></div>
 <div class="mais" id="maisSheet" hidden><div class="mais-box" role="dialog" aria-label="Todas as seções"><div class="mais-hd"><div id="maisHd"><b>Todas as seções</b></div><button id="maisEd" class="sm">Personalizar barra</button><button id="maisX" aria-label="Fechar">✕</button></div><div class="mais-grid" id="maisGrid"></div></div></div>
 
@@ -1851,6 +1909,7 @@ html.leve .card,html.leve .tile,html.leve .ebd-rc{box-shadow:none!important}
     <h2 id="estTit">Estudo</h2>
     <p class="lead">Comentários clássicos, estudo do livro, perguntas para EBD e suas anotações.</p>
     <div class="ctl"><select id="eLivro" aria-label="Livro"></select><select id="eCap" class="ch" aria-label="Capítulo"></select><button id="eAnt" aria-label="Capítulo anterior">‹</button><button id="eProx" aria-label="Próximo capítulo">›</button></div>
+    <a class="gu-ent" href="#guias"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15.5l5-5 4 4 2.5-2.5L21 18"/><circle cx="15.5" cy="8.5" r="1.6"/></svg><span><b>Guias visuais</b><small>24 grandes temas da Bíblia, com quadros e quiz</small></span><i aria-hidden="true">›</i></a>
     <div class="est-idx" id="estIdx" role="navigation" aria-label="Ir para"></div>
     <div class="card le" id="leBox" style="margin-bottom:22px"></div>
     <div class="card le" id="ebdBox" style="margin-bottom:22px"></div>
@@ -1872,6 +1931,15 @@ html.leve .card,html.leve .tile,html.leve .ebd-rc{box-shadow:none!important}
     <h3 style="margin-top:22px">Todas as anotações</h3>
     <div class="list" id="notasLista"></div>
   </div>
+</div></section>
+
+<section id="guias" class="band" hidden><div class="wrap">
+  <div id="guIdx">
+    <h2>Guias visuais</h2>
+    <p class="lead">Os grandes temas da Bíblia, da Criação à Nova Jerusalém, cada um numa página: textos, contexto, um quadro para visualizar e um quiz.</p>
+    <div id="guLista"><p class="note">Carregando…</p></div>
+  </div>
+  <div id="guDet" hidden></div>
 </div></section>
 
 <section id="personagens" class="band" hidden><div class="wrap">
@@ -4781,6 +4849,7 @@ function mapaPNG(){
 }
 /* conteúdo de cada aba */
 function pdfConteudo(t){
+  if(String(t).startsWith('guia:'))return guPDF(t.slice(5));
   if(t==='arq')return arqPDF();
   if(t==='missoes')return msPDF();
   if(t==='cruz')return cruzPDF();
@@ -7102,15 +7171,96 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-medalt]');
   p.orig=base;p.alt=ai;p.ll=[a[1],a[2]];p.n=base+' ('+a[0].replace(' · ponto do mapa','')+')';medDesenhar()});
 
 /* ---------- Navegação ---------- */
-const TABS=['hoje','biblia','estudo','personagens','genealogia','mapas','viagens','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'];
+const TABS=['hoje','biblia','estudo','guias','personagens','genealogia','mapas','viagens','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'];
+
+
+/* ---------- Guias visuais ---------- */
+let GUIAS=null;const GU={cat:'Todos',i:-1,apr:null};
+const guSt=()=>{S.gu=S.gu||{};S.gu.l=S.gu.l||{};S.gu.f=S.gu.f||{};S.gu.q=S.gu.q||{};return S.gu};
+async function guLoad(){if(!GUIAS){const j=await fj('d/guias.json');GUIAS=j.g}return GUIAS}
+const guImg=g=>`d/guias/${g.id}.jpg`;
+function guMix(n,seed){const a=[...Array(n).keys()];let x=seed*9301+49297;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function guVis(v){
+  if(v.tipo==='tabela')return`<div class="gu-tbw"><table class="gu-tb"><thead><tr>${v.cab.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${v.lin.map(r=>`<tr>${r.map((c,i)=>`<td${i===0?' class="gu-c0"':''}>${ebdLink(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if(v.tipo==='passos')return`<ol class="gu-passos">${v.it.map(([a,b])=>`<li><b>${esc(a)}</b><span>${ebdLink(b)}</span></li>`).join('')}</ol>`;
+  if(v.tipo==='linha')return`<ol class="gu-linha">${v.it.map(([a,b])=>`<li><b>${esc(a)}</b><span>${ebdLink(b)}</span></li>`).join('')}</ol>`;
+  return`<div class="gu-cards">${v.it.map(([a,b])=>`<div><b>${esc(a)}</b><span>${ebdLink(b)}</span></div>`).join('')}</div>`}
+async function renderGuias(){const L=$('guLista');
+  if(!GUIAS){try{await guLoad()}catch(e){L.innerHTML='<p class="note">Não foi possível carregar os guias. Confira a internet na primeira vez; depois eles ficam salvos no aparelho.</p>';return}}
+  const st=guSt(),cats=['Todos',...new Set(GUIAS.map(g=>g.cat))],nl=GUIAS.filter(g=>st.l[g.id]).length,nf=GUIAS.filter(g=>st.f[g.id]).length;
+  const lista=GUIAS.map((g,i)=>[g,i]).filter(([g])=>GU.cat==='Todos'||(GU.cat==='★'?st.f[g.id]:g.cat===GU.cat));
+  L.innerHTML=`<div class="gu-prog"><div><b>${nl} de ${GUIAS.length}</b> guias estudados</div><div class="gu-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${GUIAS.length}" aria-valuenow="${nl}"><i style="width:${nl/GUIAS.length*100}%"></i></div></div>
+   <div class="chips gu-chips">${cats.map(c=>`<button type="button" data-guc="${esc(c)}" class="${GU.cat===c?'on':''}">${esc(c)}</button>`).join('')}<button type="button" data-guc="★" class="${GU.cat==='★'?'on':''}">★ Favoritos${nf?' ('+nf+')':''}</button></div>
+   ${lista.length?`<div class="gu-grid">${lista.map(([g,i])=>`<button type="button" class="gu-card" data-gui="${i}"><span class="gu-img" style="background-image:url('${guImg(g)}')"></span><span class="gu-ct"><small>${i+1} · ${esc(g.cat)}</small><b>${esc(g.t)}</b><em>${esc(g.sub)}</em></span>${st.l[g.id]?'<i class="gu-ok" aria-label="Estudado">✓</i>':''}${st.f[g.id]?'<i class="gu-fv" aria-label="Favorito">★</i>':''}</button>`).join('')}</div>`:'<p class="note">Nenhum favorito ainda. Abra um guia e toque em ☆ Favorito.</p>'}`;
+  if(GU.i>=0)guAbre(GU.i,true)}
+function guAbre(i,keep){const g=GUIAS[i];if(!g)return;GU.i=i;const st=guSt(),D=$('guDet'),Q=g.quiz,ord=Q.map((q,k)=>guMix(q[1].length,k+i*7));
+  D.innerHTML=`<div class="gu-top"><button type="button" class="sm" id="guVolta" aria-label="Voltar">‹ Todos os guias</button><span class="gu-pos">${i+1} de ${GUIAS.length}</span></div>
+  <article class="gu-pg">
+   <header class="gu-hero" style="background-image:url('${guImg(g)}')"><span class="gu-cat">${esc(g.cat)}</span><h3>${esc(g.t)}</h3><p>${esc(g.sub)}</p></header>
+   <blockquote class="gu-chave">“${esc(g.chaveTx)}”<cite>${ebdLink(g.chave)}</cite></blockquote>
+   <div class="gu-acts"><button type="button" class="sm${st.f[g.id]?' on':''}" data-gua="fav" aria-pressed="${!!st.f[g.id]}">${st.f[g.id]?'★ Favorito':'☆ Favorito'}</button><button type="button" class="sm${st.l[g.id]?' on':''}" data-gua="lido" aria-pressed="${!!st.l[g.id]}">${st.l[g.id]?'✓ Estudado':'Marcar como estudado'}</button><button type="button" class="sm" data-pdf="guia:${g.id}">PDF</button><button type="button" class="sm pri" data-gua="apr">▶ Apresentar</button></div>
+   <section class="gu-s"><h4>Texto bíblico</h4><ul class="gu-txt">${g.txt.map(([r,t])=>`<li><span class="gu-ref">${ebdLink(r)}</span><span>${esc(t)}</span></li>`).join('')}</ul></section>
+   <section class="gu-s"><h4>Contexto</h4>${g.ctx.map(p=>`<p>${ebdLink(p)}</p>`).join('')}</section>
+   <section class="gu-s"><h4>${esc(g.cmp.t)}</h4><div class="gu-cmp">${g.cmp.it.map(([a,b,r])=>`<div><b>${esc(a)}</b><p>${ebdLink(b)}</p>${r?`<small>${ebdLink(r)}</small>`:''}</div>`).join('')}</div></section>
+   <section class="gu-s"><h4>${esc(g.vis.t)}</h4>${guVis(g.vis)}${g.vis.nota?`<p class="gu-nota">${ebdLink(g.vis.nota)}</p>`:''}</section>
+   <aside class="gu-guardar"><b>Para guardar</b><p>${esc(g.guardar)}</p></aside>
+   <section class="gu-s gu-quiz" id="guQuiz"><h4>Quiz de revisão</h4>${Q.map((q,k)=>`<div class="gu-q" data-q="${k}"><p><b>${k+1}.</b> ${esc(q[0])}</p><div class="gu-op">${ord[k].map(o=>`<button type="button" data-guo="${k}|${o}">${esc(q[1][o])}</button>`).join('')}</div></div>`).join('')}<p class="status" id="guRes">${st.q[g.id]!=null?'Seu melhor resultado: '+st.q[g.id]+' de '+Q.length+'.':''}</p></section>
+  </article>
+  <nav class="gu-pn">${i>0?`<button type="button" data-gui="${i-1}">‹ ${esc(GUIAS[i-1].t)}</button>`:'<span></span>'}${i<GUIAS.length-1?`<button type="button" data-gui="${i+1}">${esc(GUIAS[i+1].t)} ›</button>`:'<span></span>'}</nav>`;
+  GU.ok={};$('guIdx').hidden=true;D.hidden=false;if(!keep)scrollTo(0,0)}
+function guFecha(){GU.i=-1;$('guDet').hidden=true;$('guIdx').hidden=false;renderGuias()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-guc],[data-gui],[data-gua],[data-guo],#guVolta');if(!t||!GUIAS)return;
+  if(t.id==='guVolta'){guFecha();return}
+  if(t.dataset.guc){GU.cat=t.dataset.guc;renderGuias();return}
+  if(t.dataset.gui!=null){guAbre(+t.dataset.gui);return}
+  const g=GUIAS[GU.i],st=guSt();if(!g)return;
+  if(t.dataset.gua==='fav'){if(st.f[g.id])delete st.f[g.id];else st.f[g.id]=1;save();guAbre(GU.i,true);return}
+  if(t.dataset.gua==='lido'){if(st.l[g.id])delete st.l[g.id];else st.l[g.id]=1;save();guAbre(GU.i,true);return}
+  if(t.dataset.gua==='apr'){guApr(GU.i);return}
+  if(t.dataset.guo){const[k,o]=t.dataset.guo.split('|').map(Number),q=g.quiz[k],box=t.closest('.gu-q');if(box.dataset.feito)return;box.dataset.feito=1;
+    box.querySelectorAll('button').forEach(b=>{const oo=+b.dataset.guo.split('|')[1];b.disabled=true;if(oo===q[2])b.classList.add('certo');else if(b===t)b.classList.add('errado')});
+    GU.ok[k]=o===q[2];const n=Object.keys(GU.ok).length;
+    if(n===g.quiz.length){const c=Object.values(GU.ok).filter(Boolean).length;st.q[g.id]=Math.max(st.q[g.id]||0,c);st.l[g.id]=1;save();
+      $('guRes').className='status';$('guRes').textContent=`Você acertou ${c} de ${n}.`+(c===n?' Excelente!':' Releia o guia e tente de novo quando quiser.')+' Guia marcado como estudado.';
+      const lb=document.querySelector('[data-gua="lido"]');if(lb){lb.classList.add('on');lb.textContent='✓ Estudado'}}}});
+function guPDF(id){const g=(GUIAS||[]).find(x=>x.id===id);if(!g)return null;const v=g.vis,L=['A','B','C','D'];
+  const vb=v.tipo==='tabela'?v.lin.map(r=>({li:[r.map((c,i)=>(v.cab[i]?v.cab[i]+': ':'')+c).filter(x=>!/: $/.test(x)).join(' · ')]})).reduce((a,b)=>(a.li.push(...b.li),a),{li:[]}):v.tipo==='cartoes'?{li:v.it.map(([a,b])=>a+': '+b)}:{li:v.it.map(([a,b],i)=>(v.tipo==='passos'?(i+1)+'. ':'')+a+': '+b)};
+  return[g.t,g.cat+' · '+g.sub,[{q:g.chaveTx+' ('+g.chave+')'},{h:'Texto bíblico'},{li:g.txt.map(([r,t])=>r+': '+t)},{h:'Contexto'},...g.ctx.map(p=>({p})),{h:g.cmp.t},...g.cmp.it.map(([a,b,r])=>({kv:[a+':',b+(r?' ('+r+')':'')]})),{h:v.t},vb,...(v.nota?[{small:v.nota}]:[]),{h:'Para guardar'},{q:g.guardar},{h:'Quiz de revisão'},...g.quiz.flatMap((q,k)=>[{h2:(k+1)+'. '+q[0]},{li:q[1].map((o,j)=>L[j]+') '+o)}]),{small:'Respostas: '+g.quiz.map((q,k)=>(k+1)+'-'+L[q[2]]).join('  ')}]]}
+/* modo apresentação */
+function guSlides(g){const v=g.vis,s=[];
+  s.push(`<div class="ga-capa" style="background-image:url('${guImg(g)}')"><span>${esc(g.cat)}</span><h2>${esc(g.t)}</h2><p>${esc(g.sub)}</p></div>`);
+  s.push(`<div class="ga-chave"><p>“${esc(g.chaveTx)}”</p><cite>${esc(g.chave)}</cite></div>`);
+  s.push(`<div class="ga-pad"><h3>Texto bíblico</h3><ul class="ga-txt">${g.txt.map(([r,t])=>`<li><b>${esc(r)}</b><span>${esc(t)}</span></li>`).join('')}</ul></div>`);
+  s.push(`<div class="ga-pad"><h3>Contexto</h3>${g.ctx.map(p=>`<p class="ga-p">${esc(p)}</p>`).join('')}</div>`);
+  s.push(`<div class="ga-pad"><h3>${esc(g.cmp.t)}</h3><div class="ga-cmp">${g.cmp.it.map(([a,b,r])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p>${r?`<small>${esc(r)}</small>`:''}</div>`).join('')}</div></div>`);
+  s.push(`<div class="ga-pad ga-vis"><h3>${esc(v.t)}</h3>${guVis(v).replace(/<button[^>]*>|<\/button>/g,'')}${v.nota?`<p class="ga-nota">${esc(v.nota)}</p>`:''}</div>`);
+  s.push(`<div class="ga-guardar"><span>Para guardar</span><p>${esc(g.guardar)}</p></div>`);
+  g.quiz.forEach((q,k)=>s.push(`<div class="ga-pad ga-q"><h3>Pergunta ${k+1} de ${g.quiz.length}</h3><p class="ga-qp">${esc(q[0])}</p><ol>${q[1].map((o,j)=>`<li data-c="${j===q[2]?1:0}">${esc(o)}</li>`).join('')}</ol><button type="button" class="ga-mostra">Mostrar a resposta</button></div>`));
+  return s}
+function guApr(i){const g=GUIAS[i],A=$('guApr');GU.apr={i,s:guSlides(g),n:0};
+  A.innerHTML=`<div class="ga-hd"><button type="button" class="ga-x" aria-label="Fechar">✕</button><span class="ga-tt">${esc(g.t)}</span><span class="ga-pg" id="gaPg"></span><button type="button" class="ga-b" id="gaFs">Tela cheia</button></div><div class="ga-st" id="gaSt"><div class="ga-sl" id="gaSl"></div><button type="button" class="ga-nav ga-ant" aria-label="Anterior">‹</button><button type="button" class="ga-nav ga-prx" aria-label="Próximo">›</button></div>`;
+  A.hidden=false;document.body.classList.add('sl-on');guVai(0)}
+function guFit(){const st=$('gaSt'),sl=$('gaSl');if(!st||!sl)return;const k=Math.min(st.clientWidth/1280,st.clientHeight/720);sl.style.transform=`translate(-50%,-50%) scale(${k})`}
+function guVai(d){const P=GU.apr;if(!P)return;P.n=Math.max(0,Math.min(P.s.length-1,P.n+d));const sl=$('gaSl');sl.innerHTML=P.s[P.n];$('gaPg').textContent=(P.n+1)+' / '+P.s.length;guFit();const c=sl.firstElementChild;if(c){c.style.zoom='';const h=c.scrollHeight;if(h>722)c.style.zoom=(718/h).toFixed(3)}}
+function guAprFecha(){$('guApr').hidden=true;GU.apr=null;document.body.classList.remove('sl-on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+$('guApr').addEventListener('click',e=>{const t=e.target;
+  if(t.closest('.ga-x')){guAprFecha();return}
+  if(t.closest('#gaFs')){const A=$('guApr');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(A.requestFullscreen)A.requestFullscreen().catch(()=>{});return}
+  if(t.closest('.ga-mostra')){const q=t.closest('.ga-q');q.classList.add('ok');return}
+  if(t.closest('.ga-ant')){guVai(-1);return}if(t.closest('.ga-prx')){guVai(1);return}
+  if(t.closest('.ga-st')&&!t.closest('a,button')){const r=$('gaSt').getBoundingClientRect();guVai(e.clientX<r.left+r.width/3?-1:1)}});
+document.addEventListener('keydown',e=>{if(!GU.apr||$('guApr').hidden)return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();guVai(1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();guVai(-1)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();guAprFecha()}},true);
+{let x0=null;$('guApr').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('guApr').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)guVai(dx<0?1:-1)},{passive:true})}
+addEventListener('resize',guFit);document.addEventListener('fullscreenchange',()=>setTimeout(guFit,60));
 
 /* barra inferior (celular) e menu "Mais" */
 const TAB_PAD=['hoje','biblia','estudo','mensagem'];let TAB_MAIN=TAB_PAD.slice(),TAB_EDIT=false,TAB_CUR='hoje';
-try{const t=JSON.parse(localStorage.getItem('fnp-tabbar')||'null');if(Array.isArray(t)&&t.length&&t.length<=4)TAB_MAIN=t.filter(x=>['hoje','biblia','estudo','personagens','genealogia','mapas','viagens','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'].includes(x))}catch(e){}
+try{const t=JSON.parse(localStorage.getItem('fnp-tabbar')||'null');if(Array.isArray(t)&&t.length&&t.length<=4)TAB_MAIN=t.filter(x=>['hoje','biblia','estudo','guias','personagens','genealogia','mapas','viagens','medidas','arqueologia','missoes','tempo','acervo','familia','ebd','mensagem','ajustes'].includes(x))}catch(e){}
 if(!TAB_MAIN.length)TAB_MAIN=TAB_PAD.slice();
 function salvarTabbar(){try{localStorage.setItem('fnp-tabbar',JSON.stringify(TAB_MAIN))}catch(e){}}
-const TAB_CURTO={personagens:'Pessoas',genealogia:'Pessoas',arqueologia:'Achados',medidas:'Medidas',missoes:'Missões',tempo:'Linha',ebd:'EBD',mensagem:'Mensagem',familia:'Família',acervo:'Acervo'};
+const TAB_CURTO={guias:'Guias',personagens:'Pessoas',genealogia:'Pessoas',arqueologia:'Achados',medidas:'Medidas',missoes:'Missões',tempo:'Linha',ebd:'EBD',mensagem:'Mensagem',familia:'Família',acervo:'Acervo'};
 const TAB_NOME=t=>{const a=document.querySelector(`nav:not(.tabbar) a[data-t="${t}"]`);return a?a.textContent.trim():t};
+NIC.guias='<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15.5l5-5 4 4 2.5-2.5L21 18"/><circle cx="15.5" cy="8.5" r="1.6"/>';
 const NIC_CATA={hoje:'<path d="M2.5 15c0-3 4.5-5 10.5-5h3.5c2.5 0 4.5 1 6.5 0-1 3-3.5 5-8 5H7c-3 0-4.5 0-4.5 0z"/><path d="M12 10V8.5h3V10"/><path d="M20.5 9.5c1-2.5.4-4.6-.9-6.2 0 2.2-1.7 2.6-1.1 5"/><path d="M8.5 16.5l-1.5 3.5h11l-1.5-3.5"/>',mensagem:'<path d="M2 12c4-1 6-4 8-7 1 3 3 5 6 5l5-2.5-2.5 4.5c0 5-5 8.5-10 8.5-3 0-5-1-6-3l4-1c-2-1-4.5-2.5-4.5-4.5z"/><circle cx="17.5" cy="9" r=".6"/>',ebd:'<circle cx="12" cy="4" r="2.2"/><path d="M12 6.2V21M7 9.5h10"/><path d="M3.5 14.5c1 4.2 4.3 6.5 8.5 6.5s7.5-2.3 8.5-6.5"/><path d="M3.5 14.5l-1 2M20.5 14.5l1 2"/>'};
 const icoT=t=>`<svg viewBox="0 0 24 24" aria-hidden="true">${(document.documentElement.dataset.estilo==='cata'&&NIC_CATA[t])||NIC[t]||''}</svg>`;
 function renderTabbar(t){t=t||TAB_CUR;TAB_CUR=t;const bar=$('tabbar');if(!bar)return;const fora=!TAB_MAIN.includes(t);bar.style.gridTemplateColumns=`repeat(${TAB_MAIN.length+1},1fr)`;
@@ -7132,7 +7282,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('maisSheet').hid
 try{const t0=location.hash.slice(1);renderTabbar(TABS.includes(t0)?t0:'hoje')}catch(e){}
 
 function go(t){if(location.hash!=='#'+t)history.replaceState(history.state,'','#'+t);show(t)}
-function show(t){if(!TABS.includes(t))t='hoje';if(document.body.dataset.aba&&document.body.dataset.aba!==t)scrollTo(0,0);document.body.dataset.aba=t;try{renderTabbar(t==='genealogia'?'personagens':t)}catch(e){}TABS.forEach(x=>{const el=$(x);el.hidden=x!==t;el.classList.remove('enter');if(x===t){void el.offsetWidth;el.classList.add('enter')}});renderVbar();if(t==='ajustes')renderAjustes();if(t==='familia')renderFamilia();if(t==='ebd')renderEbd();if(t==='genealogia')renderGen();if(t==='medidas')renderTpl();if(t==='arqueologia')renderArq();if(t==='missoes'){renderMissoes();const rf=$('msRefs');if(rf&&!rf.innerHTML)rf.innerHTML=refBtns('Mt 24:14; Mt 28:19-20; Rm 10:14-15; Ap 7:9; Hb 13:3')}if(t==='tempo')renderTempoVis();if(t==='acervo')renderAcervo();if(t==='ajustes')renderOff();renderAud();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='mapas')renderGeo();if(t==='viagens')renderViagens();else{vgPausa();try{g3Para()}catch(e){}}}
+function show(t){if(!TABS.includes(t))t='hoje';if(document.body.dataset.aba&&document.body.dataset.aba!==t)scrollTo(0,0);document.body.dataset.aba=t;try{renderTabbar(t==='genealogia'?'personagens':t)}catch(e){}TABS.forEach(x=>{const el=$(x);el.hidden=x!==t;el.classList.remove('enter');if(x===t){void el.offsetWidth;el.classList.add('enter')}});renderVbar();if(t==='ajustes')renderAjustes();if(t==='familia')renderFamilia();if(t==='ebd')renderEbd();if(t==='genealogia')renderGen();if(t==='medidas')renderTpl();if(t==='guias')renderGuias();else if($('guDet')&&!$('guDet').hidden){GU.i=-1;$('guDet').hidden=true;$('guIdx').hidden=false}if(t==='arqueologia')renderArq();if(t==='missoes'){renderMissoes();const rf=$('msRefs');if(rf&&!rf.innerHTML)rf.innerHTML=refBtns('Mt 24:14; Mt 28:19-20; Rm 10:14-15; Ap 7:9; Hb 13:3')}if(t==='tempo')renderTempoVis();if(t==='acervo')renderAcervo();if(t==='ajustes')renderOff();renderAud();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='mapas')renderGeo();if(t==='viagens')renderViagens();else{vgPausa();try{g3Para()}catch(e){}}}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 /* se um arquivo não carregar, oferece tentar de novo (sem perder o que já foi feito) */
 const RETRY_RX=/^Não foi possível carregar/;
@@ -7204,7 +7354,7 @@ if(!S.boas&&!readCount())setTimeout(()=>{if(!document.querySelector('#dlg[open]'
 }
 
 /* ---------- Voltar: gesto do iPhone, botão voltar do Android e tecla Esc fecham a tela aberta ---------- */
-(()=>{const SEL='#arte,.lupa,#wsheet,#pulpito,#telao,#maisSheet,#m2Full,.ot,#dlg,#lvSheet,#slView';
+(()=>{const SEL='#arte,.lupa,#wsheet,#pulpito,#telao,#maisSheet,#m2Full,.ot,#dlg,#lvSheet,#slView,#guDet,#guApr';
   const FECHA={arte:'#arX',pulpito:'#pulX',telao:'#telX',wsheet:'#wsX',m2Full:'#m2FullOk'};
   const aberto=el=>el.tagName==='DIALOG'?el.open:!el.hidden;
   let pilha=[],voltando=false,seq=(history.state&&history.state.fnpI)||0;
