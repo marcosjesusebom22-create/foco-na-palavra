@@ -1809,6 +1809,36 @@ html[data-tema=dark] .gu-s h4{color:var(--gold)}
 .gu-apr .ga-pad h3{font-variant:normal;text-transform:none;letter-spacing:0}
 .ga-vis .gu-tb{font-size:26px}.ga-vis .gu-tb th{font-size:23px;padding:11px 16px}.ga-vis .gu-tb td{padding:10px 16px}.ga-pad{overflow:hidden}
 html.i18w body{visibility:hidden}
+
+/* Natal */
+.natal-card{position:relative;overflow:hidden;margin:6px 0 26px;padding:34px 24px 26px;border-radius:22px;color:#fdf3e1;background:radial-gradient(120% 90% at 50% 0%,#7a1e2b 0%,#4e0f1a 55%,#2b0710 100%);box-shadow:0 14px 34px rgba(60,8,18,.28);text-align:left}
+.natal-card h2{font-family:Cinzel,serif;color:#f6d27a;font-size:2.1rem;margin:2px 0 4px;letter-spacing:.02em}
+.natal-card h3{color:#f6d27a;font-size:1rem;margin:22px 0 10px}
+.natal-card p{line-height:1.65;margin:0 0 12px;font-size:1.02rem}
+.natal-sob{text-transform:none;color:#f6d27a;font-weight:600;font-size:.95rem!important;margin:0!important}
+.natal-sub{opacity:.85;font-style:italic;margin-bottom:18px!important}
+.natal-estrela{position:absolute;right:18px;top:30px;width:64px;height:64px;fill:#f6d27a;filter:drop-shadow(0 0 10px rgba(246,210,122,.7))}
+.natal-estrela .raio{stroke:#f6d27a;stroke-width:2;opacity:.6}
+.natal-vers{margin:16px 0 8px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(246,210,122,.35);font-family:Literata,serif;font-size:1.05rem;line-height:1.6}
+.natal-vers cite{display:block;margin-top:6px;color:#f6d27a;font-style:normal;font-size:.9rem;font-family:Inter,sans-serif}
+.natal-ass{color:#f6d27a;font-style:italic}
+.natal-leit{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.natal-leit button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid rgba(246,210,122,.35);background:rgba(255,255,255,.06);color:#fdf3e1;text-align:left;min-height:48px;cursor:pointer}
+.natal-leit button b{color:#f6d27a;font-size:.92rem;white-space:nowrap}
+.natal-leit button span{font-size:.9rem;opacity:.9}
+.natal-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.natal-acoes .primary{background:#f6d27a;color:#4e0f1a;border:0}
+.natal-acoes .sm{background:transparent;color:#fdf3e1;border:1px solid rgba(253,243,225,.4)}
+.natal-luzes{position:absolute;left:0;right:0;top:0;height:22px;display:flex;justify-content:space-around;align-items:flex-start;border-top:2px solid rgba(246,210,122,.25)}
+.natal-luzes i{width:9px;height:13px;margin-top:4px;border-radius:50% 50% 45% 45%;background:#f6d27a;box-shadow:0 0 8px currentColor;color:#f6d27a;animation:natalPisca 2.4s infinite ease-in-out}
+.natal-luzes i:nth-child(3n+1){background:#e2574c;color:#e2574c;animation-delay:.4s}
+.natal-luzes i:nth-child(3n+2){background:#7fc47a;color:#7fc47a;animation-delay:.9s}
+.natal-luzes i:nth-child(odd){margin-top:9px}
+@keyframes natalPisca{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.natal-luzes i{animation:none}}
+html.leve .natal-luzes i{animation:none;box-shadow:none}
+html.leve .natal-estrela{filter:none}
+@media (max-width:520px){.natal-card{padding:32px 18px 22px}.natal-card h2{font-size:1.75rem}.natal-estrela{width:48px;height:48px;right:12px}}
 </style>
 
 <header class="band"><div class="wrap">
@@ -1833,7 +1863,7 @@ html.i18w body{visibility:hidden}
 <div class="mais" id="maisSheet" hidden><div class="mais-box" role="dialog" aria-label="Todas as seções"><div class="mais-hd"><div id="maisHd"><b>Todas as seções</b></div><button id="maisEd" class="sm">Personalizar barra</button><button id="maisX" aria-label="Fechar">✕</button></div><div class="mais-grid" id="maisGrid"></div></div></div>
 
 <main>
-<section id="hoje" class="band"><div class="wrap" id="devoArea"></div><div class="wrap grid2">
+<section id="hoje" class="band"><div class="wrap" id="natalArea" hidden></div><div class="wrap" id="devoArea"></div><div class="wrap grid2">
   <div>
     <div id="remindBox" class="remind" hidden></div>
     <div id="bkpBox" class="remind bkp" hidden></div>
@@ -2333,7 +2363,41 @@ $('legend').innerHTML=Object.values(GR).map(([n,c])=>`<span style="--c:${c}">${n
     const b=+s.dataset.b,a=S.read[BOOKS[b].a]||[];let c=1;while(c<BOOKS[b].c&&a.includes(c))c++;
     if(location.hash==='#biblia'&&!$('biblia').hidden){openChapter(b,c)}else{Promise.resolve(openChapter(b,c)).finally(()=>go('biblia'))}});})();
 
+/* ---------- Natal: de 1º de dezembro a 6 de janeiro ---------- */
+function natalTempo(d=new Date()){const m=d.getMonth(),dd=d.getDate();return m===11||(m===0&&dd<=6)}
+function natalAno(d=new Date()){return d.getMonth()===0?d.getFullYear()-1:d.getFullYear()}
+const NATAL_P=['Há mais de dois mil anos, numa noite simples em Belém, Deus cumpriu a sua promessa. O Filho eterno se fez menino, foi deitado numa manjedoura e recebeu o nome de Jesus, porque ele salvaria o seu povo dos seus pecados.',
+'O Natal não começa nas luzes nem nos presentes. Começa no amor de Deus, que veio até nós quando nós não podíamos ir até ele. Por isso o anjo disse aos pastores: “Não temam”.',
+'Que nesta data a sua casa tenha paz, a sua mesa tenha gratidão e o seu coração tenha lugar para Cristo. Ele é o melhor presente que alguém pode receber.'];
+const NATAL_L=[[22,9,6,7,'A promessa do menino'],[32,5,2,0,'Belém, a cidade escolhida'],[41,1,26,38,'O anúncio a Maria'],[39,1,18,25,'Emanuel, Deus conosco'],[41,2,1,20,'A noite em Belém'],[39,2,1,12,'Os magos e a estrela'],[42,1,1,14,'O Verbo se fez carne']];
+const natalRef=(b,c,v,w)=>BOOKS[b].a+' '+c+':'+v+(w?'-'+w:'');
+async function renderNatal(){
+  const A=$('natalArea');if(!A)return;
+  const on=natalTempo()&&S.natalOff!==natalAno();
+  document.body.classList.toggle('natal',natalTempo());
+  A.hidden=!on;if(!on){A.innerHTML='';return}
+  const dia=new Date(),noite=dia.getMonth()===11&&(dia.getDate()===24||dia.getDate()===25);
+  A.innerHTML=`<article class="natal-card">
+   <div class="natal-luzes" aria-hidden="true">${'<i></i>'.repeat(14)}</div>
+   <svg class="natal-estrela" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l6.2 19.1H58L42 34.9l6.1 19.1L32 42.3 15.9 54l6.1-19.1L6 23.1h19.8z"/><path d="M32 42v18" class="raio"/></svg>
+   <p class="natal-sob">${noite?'Hoje é Natal':'Tempo de Natal'}</p>
+   <h2>Feliz Natal!</h2>
+   <p class="natal-sub">Uma mensagem do Foco na Palavra para você e sua família</p>
+   ${NATAL_P.map(p=>`<p>${esc(p)}</p>`).join('')}
+   <blockquote class="natal-vers"><span id="natalV">…</span><cite>Lucas 2:10-11</cite></blockquote>
+   <p class="natal-ass">Com carinho, Equipe Foco na Palavra</p>
+   <h3>Leituras de Natal</h3>
+   <div class="natal-leit">${NATAL_L.map(([b,c,v,w,t])=>`<button type="button" data-nl="${b},${c},${v}"><b>${esc(natalRef(b,c,v,w))}</b><span>${esc(t)}</span></button>`).join('')}</div>
+   <div class="natal-acoes"><button type="button" class="primary" id="natalEnv">Enviar mensagem de Natal</button><button type="button" class="sm" id="natalOc">Ocultar até o próximo Natal</button></div>
+  </article>`;
+  let vt='';try{vt=await textoRef(41,2,10,11)}catch(e){}
+  vt=vt.replace(/^\d+\s/,'').replace(/\s\d+\s/g,' ');const sp=$('natalV');if(sp&&vt)sp.textContent='“'+vt+'”';
+  A.querySelectorAll('[data-nl]').forEach(b=>b.addEventListener('click',()=>{const[x,y,z]=b.dataset.nl.split(',').map(Number);location.hash='biblia';openChapter(x,y,z)}));
+  $('natalEnv').addEventListener('click',e=>{const t=s=>I18.on?trS(s):s;compartilhar('🎄 '+t('Feliz Natal!')+'\n\n'+t(NATAL_P[0])+'\n\n'+t(NATAL_P[2])+(vt?'\n\n“'+vt+'” ('+t('Lucas 2:10-11')+')':''),e.currentTarget)});
+  $('natalOc').addEventListener('click',()=>{S.natalOff=natalAno();save();renderNatal()});
+}
 function renderHoje(){
+  try{renderNatal()}catch(e){}
   const d=dayNum();$('inicio').value=S.start;$('plano').value=S.plano;$('planoX').textContent=PLANOS[S.plano].x;
   if(d<1){$('hojeTit').textContent='O plano começa em breve';$('hojeSub').textContent='Seu plano começa em '+parse(S.start).toLocaleDateString(LOC())+'.';$('hojeLista').innerHTML='';$('atrasos').innerHTML='';}
   else if(d>DAYS){$('hojeTit').textContent='Plano concluído';$('hojeSub').textContent='Você chegou ao fim dos '+DAYS+' dias do plano “'+PLANOS[S.plano].n+'”. Escolha outro plano ou uma nova data de início.';$('hojeLista').innerHTML='';$('atrasos').innerHTML='';}
