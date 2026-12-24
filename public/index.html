@@ -1808,6 +1808,7 @@ html[data-tema=dark] .gu-s h4{color:var(--gold)}
 .gu-apr .ga-capa h2{font-family:Literata,serif!important;font-variant:normal!important;text-transform:none!important;letter-spacing:0!important;font-size:92px!important;line-height:1.05!important;color:#fff!important;margin:8px 0!important}.gu-apr .ga-capa h2::after,.gu-apr .ga-pad h3::after{display:none!important}
 .gu-apr .ga-pad h3{font-variant:normal;text-transform:none;letter-spacing:0}
 .ga-vis .gu-tb{font-size:26px}.ga-vis .gu-tb th{font-size:23px;padding:11px 16px}.ga-vis .gu-tb td{padding:10px 16px}.ga-pad{overflow:hidden}
+html.i18w body{visibility:hidden}
 </style>
 
 <header class="band"><div class="wrap">
@@ -2116,6 +2117,11 @@ html[data-tema=dark] .gu-s h4{color:var(--gold)}
       <label class="tg"><input type="checkbox" id="ajAnim"><span>Animações</span><small>Transições suaves entre as telas.</small></label>
     </div>
     <div class="card aj">
+      <h3>Idioma</h3>
+      <div class="seg notr" id="ajLang"><button data-lang="auto">Automático</button><button data-lang="pt">Português</button><button data-lang="es">Español</button></div>
+      <p class="note" id="ajLangN"></p>
+    </div>
+    <div class="card aj">
       <h3>Desempenho</h3>
       <label>Versão do app</label>
       <div class="seg" id="ajLeve"><button data-leve="auto">Automático</button><button data-leve="sim">Leve</button><button data-leve="nao">Completa</button></div>
@@ -2236,6 +2242,66 @@ const EX={id:'ex1',titulo:'O Pastor que não deixa faltar',tipo:'Expositivo',tex
 const DEF=()=>({v:1,plano:'ano',dias:{},start:ymd(new Date()),read:{},notes:{},sermons:[EX],cur:{b:18,c:23},trad:'bl',wish:{},extra:[],esb:'ex1',cfg:{},hl:{},devl:{}});
 let S=DEF();
 try{const l=JSON.parse(localStorage.getItem('foco-palavra')||'null');if(l&&l.v)S=Object.assign(DEF(),l)}catch(e){}
+/* ---------- Idioma: português ou español (Ajustes › Idioma) ---------- */
+const LANG=(()=>{let v='auto';try{v=(S.cfg&&S.cfg.lang)||'auto'}catch(e){}if(v==='auto'){const n=((navigator.languages&&navigator.languages[0])||navigator.language||'');v=/^es/i.test(n)?'es':'pt'}return v==='es'?'es':'pt'})();
+const ES=LANG==='es';
+const LOC=()=>ES?'es':'pt-BR';
+const LIV_ES='Génesis|Gn,Éxodo|Éx,Levítico|Lv,Números|Nm,Deuteronomio|Dt,Josué|Jos,Jueces|Jue,Rut|Rt,1 Samuel|1S,2 Samuel|2S,1 Reyes|1R,2 Reyes|2R,1 Crónicas|1Cr,2 Crónicas|2Cr,Esdras|Esd,Nehemías|Neh,Ester|Est,Job|Job,Salmos|Sal,Proverbios|Pr,Eclesiastés|Ec,Cantares|Cnt,Isaías|Is,Jeremías|Jer,Lamentaciones|Lm,Ezequiel|Ez,Daniel|Dn,Oseas|Os,Joel|Jl,Amós|Am,Abdías|Abd,Jonás|Jon,Miqueas|Mi,Nahúm|Nah,Habacuc|Hab,Sofonías|Sof,Hageo|Hag,Zacarías|Zac,Malaquías|Mal,Mateo|Mt,Marcos|Mr,Lucas|Lc,Juan|Jn,Hechos|Hch,Romanos|Ro,1 Corintios|1Co,2 Corintios|2Co,Gálatas|Gá,Efesios|Ef,Filipenses|Fil,Colosenses|Col,1 Tesalonicenses|1Ts,2 Tesalonicenses|2Ts,1 Timoteo|1Ti,2 Timoteo|2Ti,Tito|Tit,Filemón|Flm,Hebreos|He,Santiago|Stg,1 Pedro|1P,2 Pedro|2P,1 Juan|1Jn,2 Juan|2Jn,3 Juan|3Jn,Judas|Jud,Apocalipsis|Ap'.split(',').map(s=>s.split('|'));
+const I18={on:false,t:{},p:[],c:new Map(),rx:null,ab:{}};
+const rxEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* referências: abreviações e nomes dos livros em português viram espanhol (só antes de um número) */
+function refES(s){if(!I18.rx||!/\d/.test(s))return s;I18.rx.lastIndex=0;return s.replace(I18.rx,(m,a,b)=>a+(I18.ab[b]||b))}
+function trEx(k){let o=I18.t[k];if(o!=null)return o;
+  const a=/^([‹←✓✕↻▶■★☆♡✎＋⤴⇄ⓘ🎯💡📌📖🔊🧒🏠⭐🎉]\s*)?([\s\S]*?)(\s*[:›→…]+)?$/.exec(k);
+  if(a&&(a[1]||a[3])&&a[2]){o=I18.t[a[2]];if(o!=null)return (a[1]||'')+o+(a[3]||'')}return null}
+function trCap(x){if(x==null)return'';const k=x.trim();if(!k)return x;const o=trEx(k);return o!=null?x.replace(k,o):x}
+function trK(k){
+  let o=trEx(k);if(o!=null)return o;
+  const k2=refES(k);
+  if(k2.length<700){for(const P of I18.p){if(P[2]&&!k2.startsWith(P[2]))continue;const g=P[0].exec(k2);if(g)return P[1].replace(/\$(\d+)/g,(_,n)=>trCap(g[+n]))}}
+  if(k.includes(' · ')){const ps=k.split(' · ');const r=ps.map(x=>{const y=trEx(x.trim());return y!=null?y:null});if(r.some(x=>x!=null))return ps.map((x,i)=>r[i]!=null?r[i]:refES(x)).join(' · ')}
+  const fr=k.match(/[^.!?]+[.!?]+(\s+|$)|[^.!?]+$/g);
+  if(fr&&fr.length>1){const r=fr.map(x=>{const t=x.trim(),y=trEx(t);return y!=null?x.replace(t,y):null});if(r.some(x=>x!=null))return fr.map((x,i)=>r[i]!=null?r[i]:refES(x)).join('')}
+  return k2}
+function trS(s){
+  if(!I18.on||s==null)return s;s=String(s);if(!/\p{L}/u.test(s))return s;
+  const ca=I18.c.get(s);if(ca!=null)return ca;
+  const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s);const r=m[1]+trK(m[2])+m[3];
+  if(I18.c.size>20000)I18.c.clear();I18.c.set(s,r);return r;
+}
+const TRN=new WeakMap();
+const I18SKIP=/^(SCRIPT|STYLE|TEXTAREA|CODE|PRE|NOSCRIPT)$/;
+function trNode(n){
+  if(n.nodeType===3){const p=n.parentNode;if(!p||I18SKIP.test(p.nodeName)||p.isContentEditable||(p.closest&&p.closest('.notr,[translate="no"]')))return;
+    const d=n.data;if(TRN.get(n)===d)return;const o=trS(d);if(o!==d)n.data=o;TRN.set(n,n.data);return}
+  if(n.nodeType!==1||I18SKIP.test(n.nodeName)||n.isContentEditable)return;
+  if(n.classList&&n.classList.contains('notr'))return;
+  for(const a of ['placeholder','title','alt']){const v=n.getAttribute&&n.getAttribute(a);if(v){const o=trS(v);if(o!==v)n.setAttribute(a,o)}}
+  if(n.tagName==='INPUT'&&/^(button|submit)$/i.test(n.type)&&n.value){const o=trS(n.value);if(o!==n.value)n.value=o}
+  for(let c=n.firstChild;c;c=c.nextSibling)trNode(c);
+}
+function i18nLiga(){
+  document.documentElement.lang='es';
+  trNode(document.body);try{document.title=trS(document.title)}catch(e){}
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trNode1(m.target,m.attributeName);else m.addedNodes.forEach(trNode)}})
+    .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','alt']});
+}
+function trNode1(el,a){const v=el.getAttribute(a);if(v){const o=trS(v);if(o!==v)el.setAttribute(a,o)}}
+if(ES){
+  document.documentElement.classList.add('i18w');
+  /* nomes dos livros na tela */
+  BOOKS.forEach((B,i)=>{B.pt=B.n;B.n=LIV_ES[i][0];B.ea=LIV_ES[i][1]});
+  const pares=[];BOOKS.forEach((B,i)=>{pares.push([B.a,B.ea],[B.pt,B.n]);if(B.pt==='Salmos')pares.push(['Salmo','Salmo'])});
+  pares.forEach(([a,b])=>{if(a!==b)I18.ab[a]=b});
+  I18.rx=new RegExp('(^|[^\\p{L}\\d])('+Object.keys(I18.ab).sort((a,b)=>b.length-a.length).map(rxEsc).join('|')+')(?=\\s?\\d)','gu');
+  /* textos fora da página: avisos, desenhos no canvas e mensagens para compartilhar */
+  for(const f of ['alert','confirm','prompt']){const o=window[f];if(o)window[f]=function(m,...r){return o.call(window,trS(m),...r)}}
+  try{const C=CanvasRenderingContext2D.prototype;for(const f of ['fillText','strokeText','measureText']){const o=C[f];C[f]=function(t,...r){return o.call(this,trS(t),...r)}}}catch(e){}
+  try{if(navigator.share){const o=navigator.share.bind(navigator);navigator.share=d=>o(Object.assign({},d,d&&d.text?{text:trS(d.text)}:{},d&&d.title?{title:trS(d.title)}:{}))}}catch(e){}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){const o=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=t=>o(trS(t))}}catch(e){}
+  const fim=()=>document.documentElement.classList.remove('i18w');setTimeout(fim,4000);
+  fetch('d/es/ui.json').then(r=>r.json()).then(D=>{I18.t=D.t||{};I18.p=(D.p||[]).map(([rx,rep])=>{const lit=/^\^((?:[^\\()[\]{}.*+?|$^]|\\[^a-zA-Z0-9])+)/.exec(rx);return[new RegExp(rx),rep,lit?lit[1].replace(/\\(.)/g,'$1'):'']});I18.on=true;i18nLiga();fim()}).catch(fim);
+}
 let ref=null,remote=false,saving=false,again=false,tmr=null;
 setPlano();
 const saveNote=()=>{$('saveState').textContent=remote?'Seu progresso fica salvo na sua conta.':'Seu progresso fica salvo neste navegador.'};
@@ -2269,11 +2335,11 @@ $('legend').innerHTML=Object.values(GR).map(([n,c])=>`<span style="--c:${c}">${n
 
 function renderHoje(){
   const d=dayNum();$('inicio').value=S.start;$('plano').value=S.plano;$('planoX').textContent=PLANOS[S.plano].x;
-  if(d<1){$('hojeTit').textContent='O plano começa em breve';$('hojeSub').textContent='Seu plano começa em '+parse(S.start).toLocaleDateString('pt-BR')+'.';$('hojeLista').innerHTML='';$('atrasos').innerHTML='';}
+  if(d<1){$('hojeTit').textContent='O plano começa em breve';$('hojeSub').textContent='Seu plano começa em '+parse(S.start).toLocaleDateString(LOC())+'.';$('hojeLista').innerHTML='';$('atrasos').innerHTML='';}
   else if(d>DAYS){$('hojeTit').textContent='Plano concluído';$('hojeSub').textContent='Você chegou ao fim dos '+DAYS+' dias do plano “'+PLANOS[S.plano].n+'”. Escolha outro plano ou uma nova data de início.';$('hojeLista').innerHTML='';$('atrasos').innerHTML='';}
   else{
     const it=plan(d);$('hojeTit').textContent='Leitura de hoje';
-    $('hojeSub').textContent=PLANOS[S.plano].n+' · dia '+d+' de '+DAYS+', '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+'.';
+    $('hojeSub').textContent=PLANOS[S.plano].n+' · dia '+d+' de '+DAYS+', '+new Date().toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})+'.';
     $('hojeLista').innerHTML=it.map(([b,c])=>`<div class="row${isRead(b,c)?' done':''}"><input type="checkbox" data-b="${b}" data-c="${c}" ${isRead(b,c)?'checked':''} aria-label="Marcar ${esc(nm(b,c))} como lido"><span class="nm">${esc(nm(b,c))}</span><button class="sm" data-open="${b}:${c}">Ler</button></div>`).join('');
     const late=[];for(let k=1;k<d;k++)plan(k).forEach(([b,c])=>{if(!isRead(b,c))late.push([b,c])});
     $('atrasos').innerHTML=late.length?`<h3 style="margin-top:24px">Leituras pendentes (${late.length})</h3><div class="chips">${late.slice(0,12).map(([b,c])=>`<button class="chip" data-open="${b}:${c}">${esc(nm(b,c))}</button>`).join('')}${late.length>12?`<span class="note">e mais ${late.length-12}</span>`:''}</div>`:'';
@@ -2867,7 +2933,7 @@ function lexSom(){
   const vs=speechSynthesis.getVoices(),v=vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith(heb?'he':'el'));
   let u;
   if(v){u=new SpeechSynthesisUtterance(L[0]||'');u.voice=v;u.lang=v.lang;st.textContent=''}
-  else{const t=(ctx.translit||E[0]||'').replace(/'/g,'').replace(/-/g,' ');u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';st.textContent=`Pronúncia aproximada: o aparelho não tem voz em ${heb?'hebraico':'grego'}.`}
+  else{const t=(ctx.translit||E[0]||'').replace(/'/g,'').replace(/-/g,' ');u=new SpeechSynthesisUtterance(t);u.lang=LOC();st.textContent=`Pronúncia aproximada: o aparelho não tem voz em ${heb?'hebraico':'grego'}.`}
   u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u);
 }
 document.addEventListener('click',e=>{
@@ -3075,7 +3141,7 @@ async function expoPDF(){
       else{const t=n.textContent.replace(/\s+/g,' ').trim();if(t)blocks.push({p:t})}})});
   renderExpo();const b2=$('exPdf');if(b2){b2.disabled=true;b2.textContent='Gerando PDF…'}
   try{await buildPDF('Estudo expositivo de '+nm(b,c),'Foco na Palavra',blocks)}catch(err){const st=$('exPdf');if(st)st.textContent='Não foi possível gerar o PDF agora'}
-  const b3=$('exPdf');if(b3&&b3.textContent==='Gerando PDF…'){b3.disabled=false;b3.textContent='PDF do estudo'}
+  const b3=$('exPdf');if(b3&&/^Ge[nr][ae]?r?ando PDF/.test(b3.textContent)){b3.disabled=false;b3.textContent='PDF do estudo'}
 }
 
 /* ---------- Versículo em imagem (arte + legenda, gerada no aparelho) ---------- */
@@ -3328,7 +3394,7 @@ document.addEventListener('click',e=>{
 
 
 /* ---------- Caderno de pregações ---------- */
-const dataBR=d=>d?parse(d).toLocaleDateString('pt-BR'):'';
+const dataBR=d=>d?parse(d).toLocaleDateString(LOC()):'';
 function pregHTML(s){const L=(s.preg||[]).slice().sort((a,b)=>b.d.localeCompare(a.d));
   return `${L.length?`<div class="preg-ls">${L.map(x=>`<div class="preg-it"><b>${esc(dataBR(x.d))}</b><span>${esc(x.l)}${x.o?` <small>· ${esc(x.o)}</small>`:''}</span><button class="sm" data-pregdel="${esc(x.id)}" aria-label="Apagar este registro">✕</button></div>`).join('')}</div>`:'<p class="note" style="margin-top:0">Registre cada vez que pregar esta mensagem, para não repeti-la na mesma igreja.</p>'}
   <div class="preg-f"><input type="date" id="pregD" value="${ymd(new Date())}" aria-label="Data"><input type="text" id="pregL" list="pregLocais" placeholder="Igreja ou local" aria-label="Igreja ou local"><input type="text" id="pregO" placeholder="Observação (opcional)" aria-label="Observação"><button class="pri sm" id="pregAdd">Registrar</button></div>
@@ -3407,7 +3473,7 @@ document.addEventListener('click',e=>{
   const fq=t.closest('[data-fq]');if(fq){const i=+fq.dataset.fq;FAM.ans[i]=+fq.dataset.fo;const h=FJ['d/familia.json'].h[FAM.h];
     if(Object.keys(FAM.ans).length===h.q.length){const fs=famS(),cert=h.q.filter((q,j)=>FAM.ans[j]===q[2]).length;fs.h[FAM.h]=Math.max(fs.h[FAM.h]||0,cert);save()}renderFamilia();return}
   if(t.closest('#famDeNovo')){FAM.ans={};renderFamilia();return}
-  if(t.closest('#famOuvir')){const h=FJ['d/familia.json'].h[FAM.h];if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.t+'. '+h.x+' '+h.l);const v=vozPT();if(v)u.voice=v;u.lang='pt-BR';u.rate=.95;speechSynthesis.speak(u);return}
+  if(t.closest('#famOuvir')){const h=FJ['d/familia.json'].h[FAM.h];if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.t+'. '+h.x+' '+h.l);const v=vozPT();if(v)u.voice=v;u.lang=LOC();u.rate=.95;speechSynthesis.speak(u);return}
   const sm=t.closest('[data-fsem]');if(sm){FAM.sem=+sm.dataset.fsem;renderFamilia();return}
   if(t.closest('#famFeito')){const fs=famS(),w=FAM.sem??((semanaAno(new Date())-1)%52),k=new Date().getFullYear()+'-'+(w+1);if(fs.c[k])delete fs.c[k];else fs.c[k]=ymd(new Date());save();renderFamilia();return}
 });
@@ -3998,7 +4064,7 @@ function gHome(box){const D=GD(),q=GN.q.trim();
   box.innerHTML=`<label class="gn-busca"><span class="vh">Pesquisar personagem</span><input id="gnQ" type="search" placeholder="Pesquisar personagem: Abraão, Rute, Davi…" value="${esc(GN.q)}" autocomplete="off"></label>
   ${q?res:`<h3 class="gn-h">Comece por um destes</h3><div class="gn-grid">${(D.d||[]).map(i=>gPill(i)).join('')}</div>
   <h3 class="gn-h">Genealogias da Bíblia</h3><div class="gn-lst">${D.g.map(([t,r,i])=>`<button type="button" class="gn-g" data-gp="${i}"><b>${esc(t)}</b><span>${esc(r)}</span></button>`).join('')}</div>`}
-  <p class="note gn-cred">${D.p.filter(x=>x[1]!=='g'&&!x[0].startsWith('(')).length.toLocaleString('pt-BR')} pessoas da Bíblia. Árvores montadas a partir do STEPBible.org (TIPNR, CC BY 4.0), que registra pai, mãe, cônjuges e filhos de cada pessoa. As notas de estudo foram escritas pelo Claude. Tudo funciona sem internet depois de baixado.</p>`}
+  <p class="note gn-cred">${D.p.filter(x=>x[1]!=='g'&&!x[0].startsWith('(')).length.toLocaleString(LOC())} pessoas da Bíblia. Árvores montadas a partir do STEPBible.org (TIPNR, CC BY 4.0), que registra pai, mãe, cônjuges e filhos de cada pessoa. As notas de estudo foram escritas pelo Claude. Tudo funciona sem internet depois de baixado.</p>`}
 function gPessoa(box,i){const D=GD(),x=D.p[i],K=gIdx(),X=XT&&XT();
   const pais=x[5],avos=[];pais.forEach(([p])=>D.p[p][5].forEach(([a,v])=>{if(!avos.some(z=>z[0]===a))avos.push([a,v,p])}));
   const conj=x[6],irm=gSibs(i),fil=K.kids[i]||[],J=D.j;
@@ -4100,7 +4166,7 @@ async function mAudGravar(){const st=()=>$('mAudSt')||$('esbStatus');
   const r=new MediaRecorder(ms,tipo?{mimeType:tipo,audioBitsPerSecond:32000}:undefined);MAUD.chunks=[];MAUD.acc=0;MAUD.t0=Date.now();
   r.ondataavailable=e=>{if(e.data&&e.data.size)MAUD.chunks.push(e.data)};
   r.onstop=async()=>{ms.getTracks().forEach(t=>t.stop());const blob=new Blob(MAUD.chunks,{type:r.mimeType||'audio/webm'});MAUD.rec=null;clearInterval(MAUD.tick);
-    S.maNome='Gravação de '+new Date().toLocaleDateString('pt-BR')+' às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});save();
+    S.maNome='Gravação de '+new Date().toLocaleDateString(LOC())+' às '+new Date().toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'});save();
     mAudUsar(blob);await mAudGuardar(blob);renderMAud();const s=$('mAudSt');if(s)s.textContent=MAUD.blobOk?'Gravação salva neste aparelho. Agora você pode ouvir e completar as marcações.':'Gravação pronta. Ela pode se perder se o aplicativo for fechado: salve uma cópia pelo gravador do celular se for importante.'};
   if(S.maM.length&&!confirm('Começar uma gravação nova apaga as marcações atuais. Os esboços já montados continuam salvos. Continuar?'))return ms.getTracks().forEach(t=>t.stop());
   S.maM=[];save();mAudUsar(null);await mAudApagar();MAUD.rec=r;r.start();renderMAud()}
@@ -4484,7 +4550,7 @@ function renderAjustes(){
   document.querySelectorAll('#ajFonte [data-fonte]').forEach(b=>b.classList.toggle('on',b.dataset.fonte===c.fonte));
   document.querySelectorAll('#ajLh [data-lh]').forEach(b=>b.classList.toggle('on',+b.dataset.lh===+c.lh));
   $('ajFz').value=c.fz;$('ajFzV').textContent=Math.round(c.fz*100)+'%';
-  document.querySelectorAll('#ajLeve [data-leve]').forEach(b=>b.classList.toggle('on',b.dataset.leve===(c.leve||'auto')));$('ajLeveN').textContent=(LEVE()?'Versão leve ligada: 3D mais simples, sem sombras nem paisagem em volta, e telas sem efeitos de transparência e animação. Bom para celulares mais fracos ou com pouca bateria.':'Versão completa: 3D com sombras, texturas, paisagem, árvores e pessoas.')+((c.leve||'auto')==='auto'?(FRACO?' Escolhida automaticamente porque este aparelho tem pouca memória.':' Escolhida automaticamente para este aparelho.'):'');
+  document.querySelectorAll('#ajLang [data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===(c.lang||'auto')));$('ajLangN').textContent=ES?'La app está en español. Al cambiar, se reinicia en el idioma elegido. La narración en audio de la Biblia solo existe en portugués.':'O app está em português. Ao trocar, ele reinicia no idioma escolhido. Em espanhol, a narração em áudio da Bíblia continua só em português.';document.querySelectorAll('#ajLeve [data-leve]').forEach(b=>b.classList.toggle('on',b.dataset.leve===(c.leve||'auto')));$('ajLeveN').textContent=(LEVE()?'Versão leve ligada: 3D mais simples, sem sombras nem paisagem em volta, e telas sem efeitos de transparência e animação. Bom para celulares mais fracos ou com pouca bateria.':'Versão completa: 3D com sombras, texturas, paisagem, árvores e pessoas.')+((c.leve||'auto')==='auto'?(FRACO?' Escolhida automaticamente porque este aparelho tem pouca memória.':' Escolhida automaticamente para este aparelho.'):'');
   $('ajAnim').checked=c.anim;$('ajEp').checked=c.ep!==false;$('ajWake').checked=c.wake;$('ajHora').value=c.hora;$('ajNotif').checked=c.notif;
   $('ajTrad').innerHTML=Object.entries(TR).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('ajTrad').value=S.trad;
   renderHL();
@@ -4498,6 +4564,7 @@ $('ajLh').addEventListener('click',e=>{const b=e.target.closest('[data-lh]');if(
 $('ajFz').addEventListener('input',()=>{cfg().fz=+$('ajFz').value;$('ajFzV').textContent=Math.round(cfg().fz*100)+'%';applyCfg()});
 $('ajFz').addEventListener('change',()=>save());
 $('ajAnim').addEventListener('change',()=>setCfg('anim',$('ajAnim').checked));
+$('ajLang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;const c=cfg();if((c.lang||'auto')===b.dataset.lang)return;setCfg('lang',b.dataset.lang);try{localStorage.setItem('foco-palavra',JSON.stringify(S))}catch(x){}setTimeout(()=>location.reload(),250)});
 $('ajLeve').addEventListener('click',e=>{const b=e.target.closest('[data-leve]');if(!b)return;setCfg('leve',b.dataset.leve);try{if(M3.gl&&M3.k)m3Carrega(M3.k,true)}catch(x){}try{if(typeof g3Pede==='function')g3Pede()}catch(x){}});
 $('ajEp').addEventListener('change',()=>{setCfg('ep',$('ajEp').checked);renderBiblia()});
 $('ajTrad').addEventListener('change',()=>{S.trad=$('ajTrad').value;save();renderBiblia()});
@@ -4576,7 +4643,7 @@ $('ajZerar').onclick=()=>{const b=$('ajZerar');if(!b.classList.contains('arm')){
 /* ---------- Versículo do dia ---------- */
 function renderVD(){
   const v=vdOf(new Date()),box=$('vdia');if(!v){box.innerHTML='<div class="vd-k">Versículo do dia</div><div class="vd-t" style="opacity:.6">Carregando…</div>';return}
-  box.innerHTML=`<div class="vd-k">Versículo do dia · ${esc(new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'}))}</div><div class="vd-t">${esc(v[4])}</div>
+  box.innerHTML=`<div class="vd-k">Versículo do dia · ${esc(new Date().toLocaleDateString(LOC(),{day:'numeric',month:'long'}))}</div><div class="vd-t">${esc(v[4])}</div>
   <div class="vd-f"><span class="vd-r">${esc(vref(v))}</span><button data-go="${v[0]}:${v[1]}:${v[2]}">Ler no capítulo</button><button id="vdShare">Compartilhar</button><button id="vdImg">${ic('imagem')} Imagem</button></div>`;
   $('vdImg').onclick=()=>abrirArte(v[0],v[1],v[2]);
   $('vdShare').onclick=()=>compartilhar('“'+v[4]+'”\n— '+vref(v),$('vdShare'));
@@ -4745,7 +4812,7 @@ $('leBox').addEventListener('click',e=>{const t=e.target.closest('[data-let]');i
 /* ---------- PDF ---------- */
 let JP=null;
 function loadJsPDF(){if(JP)return JP;JP=new Promise((res,rej)=>{if(window.jspdf)return res(window.jspdf);const sc=document.createElement('script');sc.src='vendor/jspdf.umd.min.js';sc.onload=()=>window.jspdf?res(window.jspdf):rej(new Error('x'));sc.onerror=()=>{JP=null;rej(new Error('x'))};document.head.appendChild(sc)});return JP}
-const pdfTxt=t=>String(t==null?'':t).replace(/[“”«»„]/g,'"').replace(/[‘’‚]/g,"'").replace(/[—–]/g,'-').replace(/…/g,'...').replace(/ /g,' ').replace(/[→]/g,'->').replace(/[^\x09\x0a\x20-\x7e\xa0-\xff]/g,'').replace(/[ \t]+/g,' ').trim();
+const pdfTxt=t=>String(t==null?'':(I18.on?trS(String(t)):t)).replace(/[“”«»„]/g,'"').replace(/[‘’‚]/g,"'").replace(/[—–]/g,'-').replace(/…/g,'...').replace(/ /g,' ').replace(/[→]/g,'->').replace(/[^\x09\x0a\x20-\x7e\xa0-\xff]/g,'').replace(/[ \t]+/g,' ').trim();
 const nomeArq=t=>pdfTxt(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 _.-]/g,'').replace(/\s+/g,' ').trim()+'.pdf';
 async function buildPDF(title,sub,blocks){
   const{jsPDF}=await loadJsPDF();const doc=new jsPDF({unit:'mm',format:'a4'});
@@ -5823,7 +5890,7 @@ fj('d/gv.json').then(()=>{if(!$('mapas').hidden)renderGeo()}).catch(()=>{});
 /* =========================================================
    Referências bíblicas no texto livre (para púlpito)
    ========================================================= */
-const REFRX=(()=>{const names=[];BOOKS.forEach((B,i)=>{names.push([B.n,i],[B.a,i]);if(B.n==='Salmos')names.push(['Salmo',i])});names.sort((a,b)=>b[0].length-a[0].length);
+const REFRX=(()=>{const names=[];BOOKS.forEach((B,i)=>{names.push([B.n,i],[B.a,i]);if(B.pt)names.push([B.pt,i]);if(B.ea&&B.ea!=='Jn'&&!BOOKS.some(X=>X.a===B.ea))names.push([B.ea,i]);if(B.n==='Salmos')names.push(['Salmo',i])});names.sort((a,b)=>b[0].length-a[0].length);
   const map=new Map(names.map(([n,i])=>[n.toLowerCase(),i]));const alt=names.map(([n])=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
   return{rx:new RegExp('(^|[^\\wÀ-ú])('+alt+')\\.?\\s+(\\d{1,3})(?::(\\d{1,3})(?:\\s*-\\s*(\\d{1,3}))?)?','g'),map}})();
 function achaRefs(t){const out=[];REFRX.rx.lastIndex=0;let m;while((m=REFRX.rx.exec(t))){const b=REFRX.map.get(m[2].toLowerCase());if(b==null)continue;const c=+m[3];if(c<1||c>BOOKS[b].c)continue;out.push({i:m.index+m[1].length,len:m[0].length-m[1].length,b,c,v:m[4]?+m[4]:0,w:m[5]?+m[5]:0,txt:m[0].slice(m[1].length)})}return out}
@@ -5927,7 +5994,7 @@ function falar(){
   if(AUD.v>vs.length||(AUD.so&&AUD.v>AUD.so)){if(AUD.so)return pararAud();return proxCap()}
   if(!vs[AUD.v-1]){AUD.v++;return falar()}
   const em=epMap(S.cur.b,S.cur.c)[AUD.v],pre=(AUD.v===1&&!AUD.so?BOOKS[S.cur.b].n+', capítulo '+S.cur.c+'. ':'')+(em&&!AUD.so?em.map(x=>x[0]).join('. ')+'. ':'');
-  const u=new SpeechSynthesisUtterance(pre+String(vs[AUD.v-1]).replace(/[¶*]/g,''));const vz=vozPT();if(vz)u.voice=vz;u.lang='pt-BR';u.rate=AUD.rate;
+  const u=new SpeechSynthesisUtterance(pre+String(vs[AUD.v-1]).replace(/[¶*]/g,''));const vz=vozPT();if(vz)u.voice=vz;u.lang=LOC();u.rate=AUD.rate;
   let ini=false;u.onstart=()=>{ini=true;AUD.ok=true};
   const falhou=()=>{pararAud();$('capStatus').className='status err';$('capStatus').textContent='Não foi possível ler em voz alta. Verifique se o volume está ligado e se o aparelho tem voz em português (Configurações → Acessibilidade → Leitura/Conversão de texto em voz).'};
   u.onend=()=>{if(seq!==AUD.seq||!AUD.on||AUD.pause)return;if(!ini&&!AUD.ok)return falhou();AUD.v++;falar()};
@@ -5973,7 +6040,7 @@ const OT_CAT={lei:['A Lei','#8a5a2b','<path d="M5 20V8a4 4 0 0 1 7 0v12M12 20V8a
  ger:['Outras cartas','#6a5a9e','<rect x="4" y="7" width="16" height="11" rx="2"/><path d="M4 9l8 5 8-5"/>'],
  apo:['Apocalipse','#7a2a52','<path d="M4 14c4 0 8-3 10-8l2 2c0 5-4 10-12 10z"/><path d="M14 6l5-2-1 5"/>']};
 const OT={b:null};const NEL=new Audio();
-function falaNome(b){try{NEL.pause()}catch(e){}NEL.src=auNome(b);NEL.play().catch(()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(BOOKS[b].n);const vz=vozPT();if(vz)u.voice=vz;u.lang='pt-BR';speechSynthesis.speak(u)}catch(e){}})}
+function falaNome(b){try{NEL.pause()}catch(e){}NEL.src=auNome(b);NEL.play().catch(()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(BOOKS[b].n);const vz=vozPT();if(vz)u.voice=vz;u.lang=LOC();speechSynthesis.speak(u)}catch(e){}})}
 function abrirOuvirTela(){$('ouvirTela').hidden=false;document.body.classList.add('ot-on');OT.b=null;renderOT();$('ouvirTela').querySelector('.ot-x').focus()}
 function fecharOT(){$('ouvirTela').hidden=true;document.body.classList.remove('ot-on');try{NEL.pause()}catch(e){}}
 function renderOT(){const box=$('otBox'),{b:cb,c:cc}=S.cur;
@@ -6217,8 +6284,8 @@ function renderOra(){
   $('oraResumo').textContent=L.length?`${pend} ${pend===1?'pedido':'pedidos'} em oração · ${resp} ${resp===1?'resposta':'respostas'} recebidas`:'';
   document.querySelectorAll('#oraFiltro [data-of]').forEach(b=>b.classList.toggle('on',b.dataset.of===oraF));
   const it=L.filter(x=>oraF==='t'||(oraF==='p'?!x.r:!!x.r));
-  box.innerHTML=it.length?it.map(x=>`<div class="ora-it${x.r?' resp':''}"><div class="ora-h"><span class="ora-c">${esc(x.c)}</span><span class="ora-d">${new Date(x.d).toLocaleDateString('pt-BR')}</span></div><p>${esc(x.t)}</p>
-    ${x.r?`<div class="ora-r">✓ Respondida em ${new Date(x.r).toLocaleDateString('pt-BR')}${x.n?': '+esc(x.n):''}</div>`:`<div class="ora-resp" data-oid="${x.id}"><input type="text" placeholder="Como Deus respondeu? (opcional)" aria-label="Como Deus respondeu"><button class="sm pri" data-ok="${x.id}">Marcar como respondida</button></div>`}
+  box.innerHTML=it.length?it.map(x=>`<div class="ora-it${x.r?' resp':''}"><div class="ora-h"><span class="ora-c">${esc(x.c)}</span><span class="ora-d">${new Date(x.d).toLocaleDateString(LOC())}</span></div><p>${esc(x.t)}</p>
+    ${x.r?`<div class="ora-r">✓ Respondida em ${new Date(x.r).toLocaleDateString(LOC())}${x.n?': '+esc(x.n):''}</div>`:`<div class="ora-resp" data-oid="${x.id}"><input type="text" placeholder="Como Deus respondeu? (opcional)" aria-label="Como Deus respondeu"><button class="sm pri" data-ok="${x.id}">Marcar como respondida</button></div>`}
     <div class="ora-act">${x.r?`<button class="sm" data-reab="${x.id}">Voltar a orar</button>`:''}<button class="sm" data-del="${x.id}">${oraDel===x.id?'Toque de novo para apagar':'Apagar'}</button></div></div>`).join(''):`<p class="note">${L.length?'Nada nesta lista.':'Escreva aqui os seus pedidos e veja, com o tempo, como Deus respondeu.'}</p>`;
 }
 $('oraAdd').onclick=()=>{const t=$('oraTxt').value.trim();if(!t)return;S.ora=S.ora||[];S.ora.unshift({id:'o'+Date.now().toString(36),t,c:$('oraCat').value,d:Date.now(),r:0,n:''});$('oraTxt').value='';oraF='p';save();renderOra()};
@@ -6338,7 +6405,7 @@ function renderProf(){
   </div>
   <div class="ctl" style="margin:12px 0 0"><button class="pri" id="pfGo">Montar plano de aula</button></div>
   <div id="pfOut">${AULA?aulaHTML():''}</div>
-  ${(S.aulas||[]).length?`<h3 class="mh3">Minhas aulas salvas</h3><div class="aulas">${S.aulas.map(a=>`<div class="aula-it"><button data-aula="${a.id}"><b>${esc(a.titulo)}</b><small>${esc(a.ref)} · ${esc(PUBS[a.cfg.pub])} · ${new Date(a.d).toLocaleDateString('pt-BR')}</small></button><button class="sm" data-aulad="${a.id}">Apagar</button></div>`).join('')}</div>`:''}`;
+  ${(S.aulas||[]).length?`<h3 class="mh3">Minhas aulas salvas</h3><div class="aulas">${S.aulas.map(a=>`<div class="aula-it"><button data-aula="${a.id}"><b>${esc(a.titulo)}</b><small>${esc(a.ref)} · ${esc(PUBS[a.cfg.pub])} · ${new Date(a.d).toLocaleDateString(LOC())}</small></button><button class="sm" data-aulad="${a.id}">Apagar</button></div>`).join('')}</div>`:''}`;
   $('pfB').onchange=()=>{const b=+$('pfB').value;$('pfC').innerHTML=Array.from({length:BOOKS[b].c},(_,i)=>`<option>${i+1}</option>`).join('')};
   $('pfGo').onclick=montarAula;
 }
@@ -6627,7 +6694,7 @@ const vgRed=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function vgKm(a,b){const r=Math.PI/180,dLa=(b[0]-a[0])*r,dLo=(b[1]-a[1])*r,x=Math.sin(dLa/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLo/2)**2;return 2*6371*Math.asin(Math.sqrt(x))}
 function vgCurva(a,b,sg){const n=48,dx=b[0]-a[0],dy=b[1]-a[1],c=[(a[0]+b[0])/2-dy*.13*sg,(a[1]+b[1])/2+dx*.13*sg],P=[];for(let t=0;t<=n;t++){const u=t/n,v=1-u;P.push([v*v*a[0]+2*v*u*c[0]+u*u*b[0],v*v*a[1]+2*v*u*c[1]+u*u*b[1]])}return P}
 function vgDados(v){if(v._p)return v._p;const S=v.s,legs=[null],km=[0],ac=[0];for(let j=1;j<S.length;j++){const a=S[j-1].ll,b=S[j].ll;legs.push(vgCurva(a,b,j%2?1:-1));km.push(vgKm(a,b));ac.push(ac[j-1]+km[j])}return v._p={legs,km,ac}}
-const vgFmt=n=>Math.round(n).toLocaleString('pt-BR');
+const vgFmt=n=>Math.round(n).toLocaleString(LOC());
 async function renderViagens(){
   const box=$('vgCard');
   try{await Promise.all([fj('d/viagens.json'),fj('d/geo.json')]);}catch(e){box.innerHTML='<p class="note">Não foi possível carregar as viagens agora.</p>';return}
@@ -7138,7 +7205,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-arqpx]');i
 /* ---------- Mapas: medir distância entre lugares ---------- */
 const MED={on:false,pts:[],ly:null};
 function medKm(a,b){const R=6371,r=Math.PI/180,dLa=(b[0]-a[0])*r,dLo=(b[1]-a[1])*r,s=Math.sin(dLa/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(s))}
-const medFmt=k=>k<10?k.toFixed(1).replace('.',','):Math.round(k).toLocaleString('pt-BR');
+const medFmt=k=>k<10?k.toFixed(1).replace('.',','):Math.round(k).toLocaleString(LOC());
 const medDias=k=>{const d=k/30;if(d<.75){const hh=k/5;return hh<1?'menos de 1 hora a pé':'≈ '+(Math.round(hh*2)/2).toString().replace('.',',')+(hh<1.25?' hora':' horas')+' a pé'}return '≈ '+(d<10?(Math.round(d*2)/2).toString().replace('.',','):Math.round(d))+(d<1.25?' dia':' dias')+' a pé'};
 function medBox(){let b=$('medBox');if(!b){b=document.createElement('div');b.id='medBox';b.className='med-box';$('gMap').after(b)}return b}
 function medToggle(on){MED.on=on===undefined?!MED.on:on;$('gMed').classList.toggle('on',MED.on);$('gMed').innerHTML=MED.on?'✓ Medindo…':ic('regua')+' Medir distância';
