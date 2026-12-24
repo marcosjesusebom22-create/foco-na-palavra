@@ -2365,7 +2365,7 @@ const DAY={gcTime:864e5};
 
 /* ---------- Dados ---------- */
 const TR={bl:['Bíblia Livre','Bíblia Livre, de Diego Santos e colaboradores (CC BY 3.0 BR).'],bltr:['Bíblia Livre TR','Bíblia Livre, Novo Testamento pelo Textus Receptus, de Diego Santos e colaboradores (CC BY 3.0 BR).'],nva:['Nova Versão de Acesso Livre','Bíblia Nova Versão de Acesso Livre (CC BY-SA 4.0).']};
-if(!TR[S.trad])S.trad='bl';
+TR.rv=['Reina-Valera 1909','Reina-Valera 1909 (dominio público).'];if(ES&&!S.trEs){S.trEs=1;S.trad='rv'}if(!TR[S.trad])S.trad='bl';
 const FJ={},FL={};
 const fmtKB=n=>n>1e6?(n/1e6).toFixed(1).replace('.',',')+' MB':Math.round(n/1e3)+' KB';
 function fj(path,onp){
