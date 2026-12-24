@@ -2367,11 +2367,13 @@ const DAY={gcTime:864e5};
 const TR={bl:['Bíblia Livre','Bíblia Livre, de Diego Santos e colaboradores (CC BY 3.0 BR).'],bltr:['Bíblia Livre TR','Bíblia Livre, Novo Testamento pelo Textus Receptus, de Diego Santos e colaboradores (CC BY 3.0 BR).'],nva:['Nova Versão de Acesso Livre','Bíblia Nova Versão de Acesso Livre (CC BY-SA 4.0).']};
 TR.rv=['Reina-Valera 1909','Reina-Valera 1909 (dominio público).'];if(ES&&!S.trEs){S.trEs=1;S.trad='rv'}if(!TR[S.trad])S.trad='bl';
 const FJ={},FL={};
+const ESD=new Set(['d/ep.json']);/* arquivos já traduzidos: em espanhol vêm de d/es/ */
+const dURL=p=>(ES&&ESD.has(p))?p.replace(/^d\//,'d/es/'):p;
 const fmtKB=n=>n>1e6?(n/1e6).toFixed(1).replace('.',',')+' MB':Math.round(n/1e3)+' KB';
 function fj(path,onp){
   if(FJ[path])return Promise.resolve(FJ[path]);
   if(!FL[path])FL[path]=(async()=>{
-    let r=null;for(let i=0;i<3;i++){try{r=await fetch(path,i?{cache:'reload'}:undefined);if(r.ok)break}catch(e){r=null}await new Promise(z=>setTimeout(z,500*(i+1)))}
+    let r=null;for(let i=0;i<3;i++){try{r=await fetch(dURL(path),i?{cache:'reload'}:undefined);if(r.ok)break}catch(e){r=null}await new Promise(z=>setTimeout(z,500*(i+1)))}
     if(!r||!r.ok)throw new Error('http');
     let txt='';const rd=r.body&&r.body.getReader?r.body.getReader():null;
     if(rd){const dec=new TextDecoder();let n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;txt+=dec.decode(value,{stream:true});onp&&onp(n)}txt+=dec.decode()}else txt=await r.text();
