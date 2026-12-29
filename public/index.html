@@ -1844,6 +1844,24 @@ html.leve .natal-estrela{filter:none}
 .ebd-perg,.ebd-qi{padding:12px 14px;border-radius:12px;background:var(--soft,rgba(120,90,40,.08));border-left:0;font-style:italic}
 .ebd-fx{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--accent-soft,rgba(160,110,30,.12));font-weight:600;text-align:center}
 .ebd-rv{padding-left:22px;margin:6px 0}.ebd-rv li{margin:0 0 10px}.ebd-rv summary{cursor:pointer;font-weight:600;min-height:32px;line-height:1.5}.ebd-rv details p{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:var(--soft,rgba(120,90,40,.08))}
+.esbp input[type=search]{width:100%;margin:4px 0 10px}
+.esbp-cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.esbp-cats button{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#d8ccb4);background:transparent;font-size:.9rem;min-height:36px}.esbp-cats button.on{background:var(--ink,#3a2a1a);color:#fff;border-color:transparent}
+.esbp-list{display:grid;gap:8px}.esbp-it{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-radius:14px;border:1px solid var(--line,#e3d8c3);background:var(--card,#fff);min-height:56px}
+.esbp-n{font-family:Cinzel,serif;font-weight:700;color:#a07a2c;font-size:1.05rem;min-width:40px}.esbp-tx{flex:1;display:flex;flex-direction:column;gap:2px}.esbp-tx small{opacity:.75}
+.esbp-doc h4{margin:20px 0 8px;font-size:1.02rem}.esbp-doc ul,.esbp-doc ol{padding-left:20px;margin:0 0 8px}.esbp-doc li{margin-bottom:6px;line-height:1.55}
+.esbp-ey{font-size:.82rem;letter-spacing:.04em;color:#8a6a2a;font-weight:600;margin:0}
+.esbp-t{font-family:Cinzel,serif;font-size:1.6rem;margin:4px 0 12px;line-height:1.25}
+.esbp-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px}.esbp-kv dt{font-weight:700}.esbp-kv dd{margin:0}
+.esbp-vc{padding:12px 14px;border-radius:12px;background:rgba(214,170,70,.16);margin:6px 0}.esbp-vc b{display:block;font-size:.88rem;margin-bottom:4px;color:#7a5a1a}
+.esbp-vt{display:block;font-family:Literata,serif;line-height:1.6}
+.esbp-sec{padding:8px 12px;border-radius:10px;background:#4a2a1e;color:#fbeed6}
+.esbp-p{border:1px solid var(--line,#e3d8c3);border-radius:14px;padding:12px 14px;margin:10px 0}.esbp-p h5{font-size:1.05rem;margin:0 0 8px}.esbp-p h5 span{color:#a07a2c}.esbp-p h5 small{font-weight:500;font-size:.85rem}
+.esbp-lb{font-size:.8rem;font-weight:700;letter-spacing:.05em;color:#8a6a2a;margin:12px 0 4px}
+.esbp-pi{list-style:none;padding-left:0!important}
+.esbp-ap,.esbp-ex{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--soft,rgba(120,90,40,.07))}.esbp-ex .esbp-vt{margin-top:4px;font-size:.95rem}
+.esbp-apl{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(214,170,70,.14)}
+.esbp-ape{padding:12px 14px;border-radius:12px;background:#4a2a1e;color:#fbeed6}
+.esbp-ac{display:grid;gap:8px;margin:16px 0 8px}
 </style>
 
 <header class="band"><div class="wrap">
@@ -4464,6 +4482,64 @@ async function suggest(){
 /* ---------- Mensagem: como criar (assistente e importação, sem IA) ---------- */
 const MIC={pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4M13 20h7"/>',bro:'<path d="M12 21v-8"/><path d="M12 13c-4 0-6-2.5-6-6.5 4 0 6 2.5 6 6.5zM12 11c0-3.6 2-6 5.5-6 0 3.6-2 6-5.5 6z"/><path d="M8 21h8"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',arq:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 14.5 12 12l2.5 2.5"/>',liv:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>',mod:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',ia:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'};
 const mic=k=>`<span class="cq-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${MIC[k]}</svg></span>`;
+/* ---------- Esboços prontos (d/esbocos.json): escritos para o Foco na Palavra ---------- */
+let ESBP=null;
+async function esbpLoad(){if(!ESBP)ESBP=await fj('d/esbocos.json');return ESBP}
+const esbpRef=t=>{try{return achaRefs(String(t||''))[0]||null}catch(e){return null}};
+const esbpVt=t=>{const r=esbpRef(t);return r?`<span class="esbp-vt" data-vt="${r.b}:${r.c}:${r.v||0}:${r.w||0}"></span>`:''};
+async function esbpFillVt(root){for(const el of root.querySelectorAll('[data-vt]')){const[b,c,v,w]=el.dataset.vt.split(':').map(Number);try{let t=await textoRef(b,c,v,w);const um=!w||w===v;el.innerHTML=um?esc(t.replace(/^\d+\s/,'')):esc(t).replace(/(^|\s)(\d+)\s/g,(m,a,n)=>a+'<sup>'+n+'</sup>')}catch(e){}}}
+function esbpLista(ed){const L=ESBP||[];const q=(MSG.pq||'').toLowerCase(),cat=MSG.pc||'';
+  const cats=[...new Set(L.map(e=>e.cat))];
+  const F=L.filter(e=>(!cat||e.cat===cat)&&(!q||(e.t+' '+e.tx+' '+e.cat+' '+e.oc+' '+e.pr).toLowerCase().includes(q)));
+  ed.innerHTML=`<div class="cq esbp"><div class="cq-hd"><h3>Esboços prontos</h3><button class="sm" data-novo="menu">‹ Voltar</button></div>
+   <p class="note" style="margin-top:0">${L.length} esboços completos: contexto, divisão do texto, pontos com pistas, textos de apoio, exemplos bíblicos, aplicação e apelo. Escritos para o Foco na Palavra.</p>
+   <input type="search" id="esbpQ" placeholder="Buscar por tema, texto ou ocasião" value="${esc(MSG.pq||'')}">
+   <div class="esbp-cats"><button data-esbc="" class="${cat?'':'on'}">Todos</button>${cats.map(c=>`<button data-esbc="${esc(c)}" class="${c===cat?'on':''}">${esc(c)}</button>`).join('')}</div>
+   <div class="esbp-list">${F.map(e=>`<button class="esbp-it" data-novo="pr:${e.n}"><span class="esbp-n">${String(e.n).padStart(3,'0')}</span><span class="esbp-tx"><b>${esc(e.t)}</b><small>${esc(e.tx)} · ${esc(e.oc)}</small></span><span class="cq-ar">›</span></button>`).join('')||'<p class="note">Nenhum esboço encontrado.</p>'}</div></div>`;
+  const qi=$('esbpQ');qi.addEventListener('input',()=>{MSG.pq=qi.value;const p=qi.selectionStart;esbpLista(ed);const n=$('esbpQ');n.focus();try{n.setSelectionRange(p,p)}catch(e){}});
+  ed.querySelectorAll('[data-esbc]').forEach(b=>b.addEventListener('click',()=>{MSG.pc=b.dataset.esbc;esbpLista(ed)}))}
+function esbpTela(ed,n){const e=(ESBP||[]).find(x=>x.n===n);if(!e){MSG.vista='prontos';return esbpLista(ed)}
+  const L='abcdefgh';
+  ed.innerHTML=`<article class="cq esbp esbp-doc"><div class="cq-hd"><span></span><button class="sm" data-novo="prontos">‹ Todos os esboços</button></div>
+   <p class="esbp-ey">Esboço ${String(e.n).padStart(3,'0')} · ${esc(e.tipo)} · ${esc(e.oc)}</p>
+   <h3 class="esbp-t">${esc(e.t)}</h3>
+   <dl class="esbp-kv"><dt>Texto</dt><dd>${ebdLink(e.tx)}</dd><dt>Proposição</dt><dd>${esc(e.pr)}</dd></dl>
+   <div class="esbp-vc"><b>Versículo-chave · ${ebdLink(e.vc)}</b>${esbpVt(e.vc)}</div>
+   <h4>Contexto do texto</h4><ul>${e.ctx.map(x=>`<li>${ebdLink(x)}</li>`).join('')}</ul>
+   <h4>Divisão do texto</h4><ul class="esbp-div">${e.div.map(([r,t])=>`<li><b>${ebdLink(r)}</b> ${esc(t)}</li>`).join('')}</ul>
+   <h4 class="esbp-sec">Introdução</h4><ul>${e.intro.map(x=>`<li>${ebdLink(x)}</li>`).join('')}</ul>
+   <h4 class="esbp-sec">Desenvolvimento</h4>
+   ${e.p.map((p,i)=>`<section class="esbp-p"><h5><span>${['I','II','III','IV','V'][i]}.</span> ${esc(p.t)} <small>${ebdLink(p.r)}</small></h5>
+     <p><b>Ideia central:</b> ${esc(p.ic)}</p>
+     <p class="esbp-lb">Pistas para desenvolver</p><ol class="esbp-pi">${p.pi.map((x,k)=>`<li><b>${L[k]})</b> ${ebdLink(x)}</li>`).join('')}</ol>
+     <p class="esbp-lb">Textos de apoio</p>${p.ap.map(r=>`<div class="esbp-ap"><b>${ebdLink(r)}</b>${esbpVt(r)}</div>`).join('')}
+     <p class="esbp-lb">Exemplo bíblico</p>${p.ex.map(([nm,d,r])=>`<div class="esbp-ex"><b>${esc(nm)}.</b> ${esc(d)} <span class="esbp-r">${ebdLink(r)}</span>${esbpVt(r)}</div>`).join('')}
+     <p class="esbp-apl"><b>Aplicação:</b> ${esc(p.apl)}</p></section>`).join('')}
+   <h4 class="esbp-sec">Conclusão</h4><ul>${e.co.map(x=>`<li>${ebdLink(x)}</li>`).join('')}</ul>
+   <p class="esbp-ape"><b>Apelo:</b> ${esc(e.ape)}</p>
+   <div class="esbp-ac"><button class="primary" data-novo="pu:${e.n}">Usar como meu esboço</button><button class="pdfb" data-pdf="esbpronto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>PDF com espaço para anotações</button></div>
+   <p class="note">Ao usar como seu, o esboço vai para “Meus esboços”, onde você pode editar, pregar no modo púlpito e registrar onde pregou. Os versículos aparecem na versão da Bíblia escolhida no app.</p></article>`;
+  esbpFillVt(ed)}
+function esbpUsar(n){const e=(ESBP||[]).find(x=>x.n===n);if(!e)return;
+  esbNovo({tipo:e.tipo,titulo:e.t,texto:e.tx,ocasiao:e.oc,prop:e.pr,
+    intro:['Versículo-chave: '+e.vc,'Contexto:',...e.ctx.map(x=>'• '+x),'Divisão: '+e.div.map(([r,t])=>r+' '+t).join('; '),'',...e.intro.map(x=>'• '+x)].join('\n'),
+    pontos:e.p.map(p=>({t:p.t+' ('+p.r+')',v:p.ap.join('; '),x:'Ideia central: '+p.ic+'\n'+p.pi.map((x,k)=>'abcdefgh'[k]+') '+x).join('\n'),il:p.ex.map(([nm,d,r])=>nm+': '+d+' ('+r+')').join('\n')})),
+    aplic:e.p.map(p=>'• '+p.apl).join('\n'),concl:e.co.join('\n')+'\nApelo: '+e.ape});
+  const st=$('esbStatus');if(st)st.textContent='Esboço copiado para “Meus esboços”. Ajuste com as suas palavras.'}
+async function esbpPDF(){const n=+(String(MSG.vista||'').split(':')[1]||0),e=(ESBP||[]).find(x=>x.n===n);if(!e)return null;
+  const vt=async r=>{const x=esbpRef(r);if(!x)return'';try{return(await textoRef(x.b,x.c,x.v,x.w)).replace(/(^|\s)(\d+)\s/g,'$1$2 ')}catch(_){return''}};
+  const B=[{kv:['Texto: ',e.tx]},{kv:['Proposição: ',e.pr]},{q:await vt(e.vc),cite:'Versículo-chave · '+e.vc},{h:'Contexto do texto'},{li:e.ctx},{h:'Divisão do texto'},{li:e.div.map(([r,t])=>r+': '+t)},{h:'Introdução'},{li:e.intro},{h:'Desenvolvimento'}];
+  for(const [i,p] of e.p.entries()){B.push({h2:['I','II','III','IV','V'][i]+'. '+p.t+' ('+p.r+')'},{p:'Ideia central: '+p.ic},{small:'Pistas para desenvolver'},{li:p.pi.map((x,k)=>'abcdefgh'[k]+') '+x)},{small:'Textos de apoio'});
+    for(const r of p.ap)B.push({q:await vt(r),cite:r});
+    B.push({small:'Exemplo bíblico'});for(const[nm,d,r]of p.ex)B.push({p:nm+'. '+d+' ('+r+')'});
+    B.push({p:'Aplicação: '+p.apl},{p:'Anotações: ______________________________________________'})}
+  B.push({h:'Conclusão'},{li:e.co},{p:'Apelo: '+e.ape},{h:'Anotações do pregador'});
+  for(let i=0;i<8;i++)B.push({p:'__________________________________________________________________'});
+  B.push({hr:1},{small:'Esboço escrito para o Foco na Palavra. Textos bíblicos: '+((TR[S.trad]||[''])[0])+'.'});
+  return['Esboço '+String(e.n).padStart(3,'0')+': '+e.t,e.tipo+' · '+e.oc,B]}
+document.addEventListener('click',async ev=>{const n=ev.target.closest('[data-novo]');if(!n)return;const k=n.dataset.novo;
+  if(k==='prontos'||/^pr:\d+$/.test(k)){MSG.novo=true;MSG.vista=k;try{await esbpLoad()}catch(e){}renderMensagem();const ed=$('esbEditor');if(ed)ed.scrollIntoView({block:'start'});return}
+  if(/^pu:\d+$/.test(k)){esbpUsar(+k.slice(3))}});
 const opcao=(k,ic,t,s)=>`<button class="cq-op" data-novo="${k}">${mic(ic)}<span class="cq-tx"><b>${t}</b><small>${s}</small></span><span class="cq-ar">›</span></button>`;
 function renderNovo(){
   const ed=$('esbEditor'),v=MSG.vista||'menu';
@@ -4473,10 +4549,13 @@ function renderNovo(){
     ${opcao('foto','cam','Importar esboço por foto','Fotografe um esboço impresso ou bem legível')}
     ${opcao('arquivo','arq','Importar esboço por arquivo','PDF, DOCX, TXT e outros documentos de texto')}
     ${opcao('cap','liv','A partir de '+esc(nm(S.cur.b,S.cur.c)),'Usa as divisões do capítulo que você está lendo')}
+    ${opcao('prontos','liv','Esboços prontos','Esboços completos e contextualizados, com textos de apoio e exemplos')}
     ${opcao('modelos','mod','Modelos prontos','Evangelístico, Santa Ceia, Casamento, Funeral e mais')}
     ${sample?opcao('ia','ia','Criar esboço com IA (Claude)','Disponível porque você está usando o app dentro do Claude'):''}
     <input type="file" id="cqFoto" accept="image/*" capture="environment" hidden><input type="file" id="cqArq" accept=".pdf,.docx,.txt,.md,.rtf,.odt,application/pdf,text/plain" hidden></div>`;return}
   if(v==='modelos'){ed.innerHTML=`<div class="cq"><div class="cq-hd"><h3>Modelos prontos</h3><button class="sm" data-novo="menu">‹ Voltar</button></div><div class="esb-opts">${MODELOS.map((m,i)=>`<button data-novo="m${i}"><b>${esc(m[0])}</b><small>${esc(m[1])} · ${esc(m[2])}</small></button>`).join('')}</div></div>`;return}
+  if(v==='prontos'){if(ESBP)esbpLista(ed);else{ed.innerHTML='<p class="status">Carregando os esboços…</p>';esbpLoad().then(()=>{if(MSG.vista==='prontos')renderMensagem()}).catch(()=>{ed.innerHTML='<p class="status err">Não foi possível carregar os esboços. Verifique a internet na primeira vez.</p>'})}return}
+  if(/^pr:\d+$/.test(v)){if(ESBP)esbpTela(ed,+v.slice(3));else esbpLoad().then(()=>renderMensagem());return}
   if(v==='assist'){renderAssist();return}
   if(v==='rev'){ed.innerHTML=`<div class="cq"><div class="cq-hd"><h3>Confira o texto</h3><button class="sm" data-novo="menu">‹ Voltar</button></div>
     <p class="note" style="margin-top:0">${esc(MSG.revNota||'')} Corrija o que precisar. Para o app separar as partes, deixe os títulos em linhas próprias, como <b>Introdução</b>, <b>1.</b>, <b>2.</b>, <b>Aplicação</b> e <b>Conclusão</b>.</p>
@@ -5008,6 +5087,7 @@ function pdfConteudo(t){
     return['Estudo de '+ref,epoca,bl]}
   if(t==='genealogia')return gPdfBlocos();
   if(t==='ebdlic'||t==='ebdrev')return ebdPDF(t==='ebdlic'?'ebd':'rev');
+  if(t==='esbpronto')return esbpPDF();
   if(t==='personagens'){const n=$('pLista').children.length;return['Personagens de '+ref,(n?n+(n>1?' personagens':' personagem'):'Nenhum personagem citado pelo nome')+(epoca?' · '+epoca:''),[...cardsToBlocks($('pLista')),{small:'Fontes: STEPBible.org (CC BY 4.0). Significados e resumos escritos pelo Claude.'}]]}
   if(t==='mapas'){const m=mapaPNG(),n=geoList().length;return['Mapa de '+ref,(n?n+(n>1?' lugares':' lugar'):'Nenhum lugar citado')+(epoca?' · '+epoca:''),[...(m?[{img:m.img,r:m.r},{small:'Pontos vermelhos: lugares deste capítulo. Pontos cinza: cidades e regiões de referência.'}]:[]),...cardsToBlocks($('gLista')),...(()=>{const k=tplDoCap();if(!k)return[];const t=TPL[k];return[{h:t.n+': medidas'},{small:t.s},{p:t.txt},{li:t.m.map(([p,v,r])=>p+': '+v+(/\d/.test(v)&&!/côvado/.test(v)?' côvados':'')+(/\d/.test(v)?' (≈ '+toM(v,t.cv)+')':'')+' - '+r)},{small:'1 côvado ≈ '+String(t.cv).replace('.',',')+' m. Conversões aproximadas.'}]})(),{small:'Localização: OpenBible.info (CC BY). Contornos: Natural Earth (domínio público).'}]]}
   if(t==='mensagem'){const s=cur();if(!s)return null;if(Array.isArray(s.topicos))return msgPDF(s);return[s.titulo||'Esboço de mensagem',[s.texto&&'Texto base: '+s.texto,s.tipo,s.ocasiao,s.data&&s.data.split('-').reverse().join('/')].filter(Boolean).join(' · '),[
