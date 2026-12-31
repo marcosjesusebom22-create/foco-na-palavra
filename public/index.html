@@ -1887,6 +1887,79 @@ html.leve .natal-estrela{filter:none}
 #estIdx.est-idx{border-bottom:1px solid var(--line)}
 .esbp input[type=search]{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .esbp-vc,.esbp-apl{color:var(--ink)}
+
+/* aprofundamento da leitura */
+.aprof-card,.apf,#aprofLer{--apac:light-dark(var(--leather),var(--gold))}
+.apf h2:has(.apf-n)::after{display:none}
+.aprof-card{margin-top:18px;padding:20px 20px 18px;border:1px solid var(--line);background:var(--panel);border-radius:16px;box-shadow:var(--shadow)}
+.aprof-tag{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 Inter,sans-serif;color:var(--apac);background:color-mix(in srgb,var(--gold) 16%,transparent);padding:6px 10px;border-radius:999px}
+.aprof-tag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.aprof-card h3{font-family:Literata,Georgia,serif;font-size:21px;line-height:1.25;margin:12px 0 4px;color:var(--ink)}
+.aprof-card .aprof-sub{margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.5}
+.aprof-ix{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px}
+.aprof-ix li{display:flex;gap:10px;align-items:baseline;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.aprof-ix li b{flex:0 0 22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--field);color:var(--apac);font:700 12px/1 Inter,sans-serif}
+.aprof-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.aprof-acts .note{margin:0}
+.aprof-ok{color:var(--ok);font-weight:600;font-size:14px}
+#aprofLer .lp-body{padding:0 0 60px}
+.apf{max-width:680px;margin:0 auto;padding:0 20px;font-family:Literata,Georgia,serif;color:var(--ink);font-size:17.5px;line-height:1.75}
+.apf p{margin:0 0 1em}
+.apf-hero{padding:26px 0 8px;text-align:left}
+.apf-hero h1{font-family:Literata,Georgia,serif;font-size:30px;line-height:1.15;margin:12px 0 8px;color:var(--ink)}
+.apf-hero .apf-sub{font-size:18px;line-height:1.45;color:var(--muted);margin:0 0 18px}
+.apf-leit{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;font:14px/1.3 Inter,sans-serif}
+.apf-leit span{color:var(--muted);align-self:center}
+.apf-leit button{font:600 14px/1 Inter,sans-serif;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--apac);cursor:pointer}
+.apf-tema{border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));padding:14px 16px;font-size:16.5px;line-height:1.6}
+.apf-tema b{display:block;font:700 12.5px/1.2 Inter,sans-serif;color:var(--apac);margin-bottom:6px}
+.apf-nav{margin:22px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.apf-nav b{font:700 13px/1 Inter,sans-serif;color:var(--muted)}
+.apf-nav ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+.apf-nav a{display:flex;gap:10px;padding:8px 4px;color:var(--ink);text-decoration:none;font:15px/1.35 Inter,sans-serif;border-radius:8px}
+.apf-nav a:active{background:var(--field)}
+.apf-nav a i{font-style:normal;color:var(--gold);font-weight:700;min-width:22px}
+.apf h2{font-family:Literata,Georgia,serif;font-size:24px;line-height:1.25;margin:44px 0 16px;color:var(--ink);display:flex;gap:12px;align-items:flex-start;scroll-margin-top:80px}
+.apf h2 .apf-n{flex:0 0 36px;height:36px;border-radius:10px;background:var(--leather);color:#fff8ea;display:grid;place-items:center;font:700 17px/1 Inter,sans-serif;margin-top:-2px}
+.apf h3{font-family:Literata,Georgia,serif;font-size:19.5px;line-height:1.35;margin:34px 0 10px;color:var(--ink)}
+.apf h3 small{display:block;font:700 13px/1.2 Inter,sans-serif;color:var(--gold);margin-bottom:4px}
+.apf-key{margin:4px 0 16px}
+.apf-key .ebd-ref{font:700 14px/1.2 Inter,sans-serif}
+.apf-cit{margin:0 0 18px;padding:14px 16px 14px 18px;border-radius:12px;background:var(--field);font-style:italic;font-size:18px;line-height:1.6;color:var(--ink);position:relative}
+.apf-cit cite{display:block;margin-top:8px;font:normal 600 13.5px/1.2 Inter,sans-serif}
+.apf-refs{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.apf-refs li{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:16px;line-height:1.5}
+.apf-refs li .ebd-ref{display:inline-block;margin-bottom:3px;font:700 14px/1.3 Inter,sans-serif}
+.apf-ul{margin:0 0 1em;padding-left:1.2em}.apf-ul li{margin:0 0 .5em}
+.apf-dias{list-style:none;margin:4px 0 18px;padding:0;position:relative}
+.apf-dias li{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.45}
+.apf-dias li b{font:700 13.5px/1.6 Inter,sans-serif;color:var(--apac)}
+.apf-ap{margin:18px 0 8px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--ok) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--ok) 30%,var(--line));font-size:16.5px;line-height:1.6}
+.apf-ap b{display:flex;align-items:center;gap:6px;font:700 13px/1.2 Inter,sans-serif;color:var(--ok);margin-bottom:6px}
+.apf-ap b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.apf-cmp{display:grid;gap:10px;margin:8px 0 20px}
+.apf-cmp-h,.apf-cmp-r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.apf-cmp-h div{font:700 13.5px/1.25 Inter,sans-serif;padding:0 4px;color:var(--muted)}
+.apf-cmp-h div:last-child{color:var(--apac)}
+.apf-cmp-r div{padding:12px;border-radius:12px;font-size:15px;line-height:1.5;background:var(--field)}
+.apf-cmp-r div:last-child{background:color-mix(in srgb,var(--gold) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line))}
+.apf-lic{list-style:none;margin:0;padding:0;counter-reset:l}
+.apf-lic li{counter-increment:l;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.apf-lic li::before{content:counter(l);width:30px;height:30px;border-radius:50%;background:var(--field);color:var(--apac);display:grid;place-items:center;font:700 13px/1 Inter,sans-serif}
+.apf-lic b{display:block;color:var(--ink)}
+.apf-perg{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:q}
+.apf-perg li{counter-increment:q;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:16.5px;line-height:1.5;display:grid;grid-template-columns:26px 1fr;gap:8px}
+.apf-perg li::before{content:counter(q)".";font:700 15px/1.6 Inter,sans-serif;color:var(--gold)}
+.apf-notas{width:100%;min-height:110px;margin:14px 0 4px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:16px/1.5 Inter,sans-serif;box-sizing:border-box}
+.apf-contra{margin:18px 0;display:grid;gap:8px}
+.apf-contra p{margin:0;padding:12px 16px;border-radius:12px;background:var(--field);font-size:17px;line-height:1.45}
+.apf-contra p span{color:var(--muted)}.apf-contra p b{color:var(--apac)}
+.apf-frase{margin:28px 0;padding:22px 20px;border-radius:16px;background:var(--leather);color:#fff8ea;font-size:19px;line-height:1.55;font-style:italic}
+.apf-frase b{display:block;font:normal 700 12.5px/1 Inter,sans-serif;color:#f1d49a;margin-bottom:10px}
+.apf-ora{padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:17px;line-height:1.7}
+.apf-fim{margin:30px 0 0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font:14px/1.4 Inter,sans-serif;color:var(--muted)}
+.apf-fim .pri{min-width:240px}
+@media (max-width:420px){.apf{font-size:17px}.apf-hero h1{font-size:27px}.apf-cmp-r div{font-size:14.5px;padding:10px}}
 </style>
 
 <header class="band"><div class="wrap">
@@ -1920,6 +1993,7 @@ html.leve .natal-estrela{filter:none}
     <h2 id="hojeTit">Leitura de hoje</h2>
     <p class="lead" id="hojeSub"></p>
     <div class="card" id="hojeLista"></div>
+    <div id="aprofHoje"></div>
     <div class="card ens" id="ensBox" style="margin-top:22px"></div>
     <div class="card mem" id="memBox" style="margin-top:22px"></div>
     <div class="card dia" id="diaBox" style="margin-top:22px"></div>
@@ -1978,6 +2052,7 @@ html.leve .natal-estrela{filter:none}
       <div class="bibcr" id="bibCristo" hidden></div><div id="arqHint" hidden></div>
       <p class="note" id="tradNote"></p>
       <div class="ctl bib-acts"><button id="btnLido"></button><button id="btnEstCap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/></svg> Estudo do capítulo</button><button id="btnStrong"></button></div>
+      <div id="aprofCap"></div>
     </div>
     <div class="card orig" id="origBox"></div>
   </div>
@@ -2467,8 +2542,77 @@ function renderHoje(){
   const wd=['dom','seg','ter','qua','qui','sex','sáb'];let w='';
   for(let k=6;k>=0;k--){const dd=d-k,dt=new Date();dt.setDate(dt.getDate()-k);let cls='';if(dd>=1&&dd<=DAYS){const p=plan(dd),r=p.filter(([b,c])=>isRead(b,c)).length;cls=r===p.length&&p.length?'full':r?'part':''}w+=`<div><i class="${cls}${k===0?' now':''}"></i>${wd[dt.getDay()]}</div>`}
   $('week').innerHTML=w;
-  renderEns();loadEns();
+  renderEns();loadEns();try{renderAprofHoje()}catch(e){}
 }
+
+/* ---------- aprofundamento da leitura diária ---------- */
+const AP_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/><path d="M9 7h6M9 11h4"/></svg>';
+const apAll=()=>(FJ['d/aprof.json']||{}).e||[];
+function apLoad(){return fj('d/aprof.json').catch(()=>null)}
+function apRefs(t){let o='',p=0;for(const r of achaRefs(t)){o+=esc(t.slice(p,r.i))+`<button type="button" class="ebd-ref" data-pv="${r.b}:${r.c}:${r.v}:${r.w}">${esc(r.txt)}</button>`;p=r.i+r.len}return o+esc(t.slice(p))}
+const apMin=E=>Math.max(5,Math.round(JSON.stringify(E).split(/\s+/).length/200));
+function apCard(E,curto){const L=(S.aprofL||{})[E.id];
+  const ix=E.partes.map(P=>`<li><b>${esc(P.n)}</b><span>${esc(P.t.replace(/^Gênesis \d – /,''))}</span></li>`).join('');
+  return `<article class="aprof-card"><span class="aprof-tag">${AP_IC}Aprofundamento da leitura</span><h3>${esc(E.t)}</h3><p class="aprof-sub">${esc(E.sub)}</p>${curto?'':`<ol class="aprof-ix">${ix}</ol>`}<div class="aprof-acts"><button type="button" class="pri" data-aprof="${esc(E.id)}">${L?'Ler de novo':'Ler o estudo'}</button>${L?'<span class="aprof-ok">✓ Estudo concluído</span>':`<span class="note">cerca de ${apMin(E)} min</span>`}</div></article>`}
+function renderAprofHoje(){const box=$('aprofHoje');if(!box)return;const d=dayNum();
+  if(d<1||d>DAYS){box.innerHTML='';return}
+  const it=plan(d);if(!FJ['d/aprof.json']){apLoad().then(x=>{if(x)renderAprofHoje()});return}
+  const L=apAll().filter(E=>it.some(([b,c])=>b===E.b&&E.caps.includes(c)));
+  box.innerHTML=L.map(E=>apCard(E)).join('')}
+function renderAprofCap(){const box=$('aprofCap');if(!box)return;const{b,c}=S.cur;
+  if(!FJ['d/aprof.json']){box.innerHTML='';apLoad().then(x=>{if(x)renderAprofCap()});return}
+  const L=apAll().filter(E=>E.b===b&&E.caps.includes(c));box.innerHTML=L.map(E=>apCard(E,1)).join('')}
+function apItem(I,h){let o=`<h3 id="ap-${esc(I.n.replace('.','-'))}"><small>${esc(I.n)}</small>${esc(I.t)}</h3>`;
+  if(I.ref)o+=`<div class="apf-key">${apRefs(I.ref)}</div>`;
+  if(I.cit)o+=`<blockquote class="apf-cit">“${esc(I.cit)}”</blockquote>`;
+  o+=(I.p||[]).map(x=>`<p>${apRefs(x)}</p>`).join('');
+  if(I.lista)o+=`<ul class="apf-ul">${I.lista.map(x=>`<li>${apRefs(x)}</li>`).join('')}</ul>`;
+  if(I.dias)o+=`<ol class="apf-dias">${I.dias.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>`;
+  o+=(I.p2||[]).map(x=>`<p>${apRefs(x)}</p>`).join('');
+  if(I.ap)o+=`<div class="apf-ap"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M5 6l2 2M19 6l-2 2M8 14a4 4 0 1 1 8 0c0 2-2 3-2 5h-4c0-2-2-3-2-5z"/><path d="M10 22h4"/></svg>Aplicação espiritual</b>${apRefs(I.ap)}</div>`;
+  return o}
+function apHTML(E){const lv=E.caps.map(c=>`<button type="button" data-go="${E.b}:${c}:1">${esc(BOOKS[E.b].n)} ${c}</button>`).join('');
+  const sec=[['ap-intro','','Introdução'],...E.partes.map(P=>['ap-p'+P.n,P.n,P.t]),['ap-lic','5','Principais lições espirituais'],['ap-perg','6','Perguntas para reflexão pessoal'],['ap-conc','7','Conclusão: '+E.concT],['ap-ora','','Oração final']];
+  let o=`<div class="apf"><header class="apf-hero"><span class="aprof-tag">${AP_IC}Estudo bíblico · aprofundamento</span><h1>${esc(E.t)}</h1><p class="apf-sub">${esc(E.sub)}</p>
+  <div class="apf-leit"><span>Leitura bíblica:</span>${lv}</div><div class="apf-tema"><b>Tema central</b>${esc(E.tema)}</div></header>
+  <nav class="apf-nav" aria-label="Partes do estudo"><b>Neste estudo</b><ol>${sec.map(([id,n,t])=>`<li><a href="#${id}" data-apgo="${id}"><i>${n||'·'}</i><span>${esc(t)}</span></a></li>`).join('')}</ol></nav>
+  <h2 id="ap-intro">Introdução</h2>${E.intro.map(x=>`<p>${apRefs(x)}</p>`).join('')}`;
+  for(const P of E.partes){o+=`<h2 id="ap-p${P.n}"><span class="apf-n">${P.n}</span><span>${esc(P.t)}</span></h2>`;
+    if(P.ref)o+=`<div class="apf-key">${apRefs(P.ref)}</div>`;if(P.refsTx)o+=`<div class="apf-key">${apRefs(P.refsTx)}</div>`;
+    if(P.cit)o+=`<blockquote class="apf-cit">“${esc(P.cit)}”</blockquote>`;
+    o+=(P.p||[]).map(x=>`<p>${apRefs(x)}</p>`).join('');
+    if(P.refs)o+=`<ul class="apf-refs">${P.refs.map(([r,t])=>`<li>${apRefs(r)}<br>${esc(t)}</li>`).join('')}</ul>`;
+    if(P.cmp)o+=`<div class="apf-cmp"><div class="apf-cmp-h"><div>O primeiro Adão</div><div>Cristo, o último Adão</div></div>${P.cmp.map(([a,b])=>`<div class="apf-cmp-r"><div>${esc(a)}</div><div>${esc(b)}</div></div>`).join('')}</div>`;
+    o+=(P.p2||[]).map(x=>`<p>${apRefs(x)}</p>`).join('');
+    if(P.ap)o+=apItem({n:'',t:'',ap:P.ap}).replace(/^<h3[^>]*><small><\/small><\/h3>/,'');
+    for(const I of P.itens||[])o+=apItem(I)}
+  o+=`<h2 id="ap-lic"><span class="apf-n">5</span><span>Principais lições espirituais de ${esc(E.t)}</span></h2><ol class="apf-lic">${E.licoes.map(([a,b])=>`<li><div><b>${esc(a)}</b>${esc(b)}</div></li>`).join('')}</ol>`;
+  const nt=((S.aprofN||{})[E.id])||'';
+  o+=`<h2 id="ap-perg"><span class="apf-n">6</span><span>Perguntas para reflexão pessoal</span></h2><p>Ao terminar a leitura de ${esc(E.leit.replace(/ capítulos /,' '))}, reserve alguns minutos para refletir:</p><ol class="apf-perg">${E.perg.map(q=>`<li><span>${esc(q)}</span></li>`).join('')}</ol>
+  <label class="note" for="apNotas" style="display:block;margin-top:16px">Minhas respostas e anotações (ficam salvas no aparelho)</label><textarea id="apNotas" class="apf-notas" data-apid="${esc(E.id)}" placeholder="Escreva aqui o que Deus falou com você…">${esc(nt)}</textarea>`;
+  o+=`<h2 id="ap-conc"><span class="apf-n">7</span><span>Conclusão: ${esc(E.concT)}</span></h2>${E.conc.map(x=>`<p>${apRefs(x)}</p>`).join('')}
+  <div class="apf-contra">${E.contra.map(([a,b])=>`<p><span>${esc(a)}</span> <b>${esc(b)}</b></p>`).join('')}</div>${E.conc2.map(x=>`<p>${apRefs(x)}</p>`).join('')}
+  <blockquote class="apf-frase"><b>Frase para guardar</b>“${esc(E.frase)}”</blockquote>
+  <h2 id="ap-ora">Oração final</h2><div class="apf-ora">${esc(E.oracao)}</div>
+  <div class="apf-fim">${(S.aprofL||{})[E.id]?'<span class="aprof-ok">✓ Você concluiu este estudo</span>':''}<button type="button" class="pri" id="apFim" data-apid="${esc(E.id)}">${(S.aprofL||{})[E.id]?'Desmarcar conclusão':'Leitura concluída: '+esc(E.t)}</button><button type="button" id="apShare">Compartilhar o estudo</button></div></div>`;
+  return o}
+async function abrirAprof(id){await apLoad();const E=apAll().find(x=>x.id===id);if(!E)return;
+  let el=$('aprofLer');if(!el){el=document.createElement('div');el.id='aprofLer';el.className='lupa';document.body.appendChild(el)}
+  el.hidden=false;el.innerHTML=`<div class="lp-box" role="dialog" aria-modal="true" aria-label="Aprofundamento da leitura"><div class="lp-hd"><button type="button" class="lp-x" id="apX" aria-label="Fechar">✕</button><b>Aprofundamento</b><span></span></div><div class="lp-body" id="apBody">${apHTML(E)}</div></div>`;
+  document.documentElement.style.overflow='hidden';$('apBody').scrollTop=0}
+function fecharAprof(){const el=$('aprofLer');if(el)el.hidden=true;document.documentElement.style.overflow=''}
+document.addEventListener('click',e=>{const t=e.target;
+  const a=t.closest('[data-aprof]');if(a){e.preventDefault();abrirAprof(a.dataset.aprof);return}
+  if(!t.closest('#aprofLer'))return;
+  if(t.closest('#apX')){fecharAprof();return}
+  const pv=t.closest('[data-pv]');if(pv){ebdPop(pv.dataset.pv);return}
+  if(t.closest('[data-go]')){fecharAprof();return}
+  const g=t.closest('[data-apgo]');if(g){e.preventDefault();const x=document.getElementById(g.dataset.apgo);x&&x.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.closest('#apFim')){const id=t.closest('#apFim').dataset.apid;S.aprofL=S.aprofL||{};if(S.aprofL[id])delete S.aprofL[id];else S.aprofL[id]=ymd(new Date());save();renderAprofHoje();renderAprofCap();if(S.aprofL[id])fecharAprof();else abrirAprof(id);return}
+  if(t.closest('#apShare')){const E=apAll().find(x=>x.id===$('apFim').dataset.apid);if(E)compartilhar('📖 '+E.t+' – '+E.sub+'\n\nTema: '+E.tema+'\n\n“'+E.frase+'”\n\nEstudo completo no app Foco na Palavra: https://foconapalavra.app.br',t.closest('#apShare'))}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.id!=='apNotas')return;S.aprofN=S.aprofN||{};S.aprofN[t.dataset.apid]=t.value;clearTimeout(t._s);t._s=setTimeout(save,400)});
+document.addEventListener('keydown',e=>{const el=$('aprofLer');if(e.key==='Escape'&&el&&!el.hidden&&!($('vpop')&&!$('vpop').hidden))fecharAprof()});
 $('hojeLista').addEventListener('change',e=>{const t=e.target;if(t.dataset.b)setRead(+t.dataset.b,+t.dataset.c,t.checked)});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;const[b,c]=o.dataset.open.split(':').map(Number);go('biblia');openChapter(b,c)});
 $('inicio').addEventListener('change',e=>{if(e.target.value){S.start=e.target.value;save();renderAll()}});
@@ -2549,6 +2693,7 @@ function renderBiblia(){
   $('btnStrong').innerHTML=ic('letra')+(WS.on?' Toque na palavra: ligado':' Toque na palavra: desligado');$('btnStrong').classList.toggle('on',WS.on);$('wsDica').hidden=!WS.on;try{marcaLigadas()}catch(e){}
   renderOrig();
   try{if(AUD.on)marcaLendo();renderBibCristo()}catch(e){}
+  try{renderAprofCap()}catch(e){}
 }
 async function openChapter(b,c,v){
   S.cur={b,c};selV=v||1;save();renderAll();
