@@ -1991,6 +1991,16 @@ html.leve .natal-estrela{filter:none}
 .apimg-opc button.on{background:var(--leather);color:#fff8ea;border-color:var(--leather)}
 .apimg-acts{display:flex;flex-wrap:wrap;gap:10px}.apimg-acts .pri{flex:1 1 200px}
 #apImg{z-index:10050}
+
+.apf-dest{margin:22px 0 8px}
+.apf-orap{font-style:italic}
+.apf-fim3{margin:8px 0 10px}
+.apf-fim3 ol{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.apf-fim3 li{padding:14px 16px;border-radius:14px;background:var(--field);border:1px solid var(--line);display:grid;gap:4px}
+.apf-fim3 li small{font:700 12.5px/1 Inter,sans-serif;color:var(--apac)}
+.apf-fim3 li b{font:600 19px/1.35 Literata,Georgia,serif;color:var(--ink)}
+.apf-nao{padding:20px;border-radius:16px;background:var(--leather);color:#fff8ea}
+.apf-nao p{margin:0 0 .6em;font:italic 18px/1.5 Literata,Georgia,serif}.apf-nao p:last-child{margin:0}
 </style>
 
 <header class="band"><div class="wrap">
@@ -2580,7 +2590,7 @@ function renderHoje(){
 /* ---------- imagem da frase de impacto ---------- */
 const APIMG={id:null,q:'frase',blob:null};
 const apLink=id=>'https://foconapalavra.app.br/?estudo='+encodeURIComponent(id);
-function apFrases(E){const o=[['frase','Frase de impacto',E.frase]];if(E.coracao)o.push(['coracao','O coração do estudo',E.coracao]);return o}
+function apFrases(E){const o=[['frase','Frase final',E.frase]];if(E.coracao)o.push(['coracao','O coração do estudo',E.coracao]);(E.extras||[]).forEach(x=>o.push(x));if(o.length===1)o[0][1]='Frase de impacto';return o}
 function apLegenda(E,txt){return '“'+txt+'”\n\n📖 Estudo bíblico: '+E.t+' – '+E.sub+'\nLeitura: '+BOOKS[E.b].n+' '+E.caps.slice(0,-1).join(', ')+' e '+E.caps.at(-1)+'\n\nLeia o estudo completo no app Foco na Palavra:\n'+apLink(E.id)}
 async function apDesenha(E){const [k,rot,txt]=apFrases(E).find(x=>x[0]===APIMG.q)||apFrases(E)[0];
   try{await document.fonts.ready;await Promise.all(['italic 400 60px Literata','700 60px Literata','700 30px Inter','400 30px Inter'].map(f=>document.fonts.load(f).catch(()=>0)))}catch(e){}
@@ -2602,7 +2612,7 @@ async function apDesenha(E){const [k,rot,txt]=apFrases(E).find(x=>x[0]===APIMG.q
   APIMG.blob=await new Promise(r=>cv.toBlob(r,'image/png'));
   $('apLeg').value=apLegenda(E,txt);return k}
 function apImgUI(E){const fs=apFrases(E);$('apOpc').innerHTML=fs.length>1?fs.map(([k,r])=>`<button type="button" class="${k===APIMG.q?'on':''}" data-apq="${k}">${esc(r)}</button>`).join(''):''}
-async function abrirApImg(id){await apLoad();const E=apAll().find(x=>x.id===id);if(!E)return;APIMG.id=id;APIMG.q='frase';APIMG.blob=null;
+async function abrirApImg(id,q0){await apLoad();const E=apAll().find(x=>x.id===id);if(!E)return;APIMG.id=id;APIMG.q=q0||'frase';APIMG.blob=null;
   let el=$('apImg');if(!el){el=document.createElement('div');el.id='apImg';el.className='lupa';document.body.appendChild(el)}
   el.hidden=false;el.innerHTML=`<div class="lp-box" role="dialog" aria-modal="true" aria-label="Imagem da frase"><div class="lp-hd"><button type="button" class="lp-x" id="apImgX" aria-label="Fechar">✕</button><b>Compartilhar a frase</b><span></span></div><div class="lp-body"><div class="apimg"><div class="apimg-opc" id="apOpc"></div><canvas id="apCv" width="1080" height="1350" aria-label="Imagem com a frase do estudo"></canvas>
   <div class="apimg-acts"><button type="button" class="pri" id="apImgShare">Compartilhar imagem</button><button type="button" id="apImgSave">Salvar imagem</button></div>
@@ -2611,7 +2621,7 @@ async function abrirApImg(id){await apLoad();const E=apAll().find(x=>x.id===id);
 const apImgNome=()=>('Foco na Palavra - '+((apAll().find(x=>x.id===APIMG.id)||{}).t||'estudo')).replace(/[^\p{L}\d .\-_]/gu,'')+'.png';
 async function apCopiaLeg(){try{await navigator.clipboard.writeText($('apLeg').value);return true}catch(e){return false}}
 document.addEventListener('click',async e=>{const t=e.target;
-  const b=t.closest('[data-apimg]');if(b){e.preventDefault();e.stopPropagation();abrirApImg(b.dataset.apimg);return}
+  const b=t.closest('[data-apimg]');if(b){e.preventDefault();e.stopPropagation();abrirApImg(b.dataset.apimg,b.dataset.apimgq);return}
   if(!t.closest('#apImg'))return;const st=$('apImgSt');
   if(t.closest('#apImgX')||t.id==='apImg'){$('apImg').hidden=true;return}
   const q=t.closest('[data-apq]');if(q){APIMG.q=q.dataset.apq;const E=apAll().find(x=>x.id===APIMG.id);apImgUI(E);await apDesenha(E);return}
@@ -2639,6 +2649,7 @@ function renderAprofHoje(){const box=$('aprofHoje');if(!box)return;const d=dayNu
 function renderAprofCap(){const box=$('aprofCap');if(!box)return;const{b,c}=S.cur;
   if(!FJ['d/aprof.json']){box.innerHTML='';apLoad().then(x=>{if(x)renderAprofCap()});return}
   const L=apAll().filter(E=>E.b===b&&E.caps.includes(c));box.innerHTML=L.map(E=>apCard(E,1)).join('')}
+let E0=null;
 function apItem(I,h){let o=`<h3 id="ap-${esc(I.n.replace('.','-'))}"><small>${esc(I.n)}</small>${esc(I.t)}</h3>`;
   if(I.ref)o+=`<div class="apf-key">${apRefs(I.ref)}</div>`;
   if(I.cit)o+=`<blockquote class="apf-cit">“${esc(I.cit)}”</blockquote>`;
@@ -2646,14 +2657,17 @@ function apItem(I,h){let o=`<h3 id="ap-${esc(I.n.replace('.','-'))}"><small>${es
   if(I.lista)o+=`<ul class="apf-ul">${I.lista.map(x=>`<li>${apRefs(x)}</li>`).join('')}</ul>`;
   if(I.dias)o+=`<ol class="apf-dias">${I.dias.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>`;
   o+=(I.p2||[]).map(x=>`<p>${apRefs(x)}</p>`).join('');
-  if(I.refs)o+=`<p class="apf-rl">Referências complementares</p><ul class="apf-refs">${I.refs.map(([r,t])=>`<li>${apRefs(r)}<br>${esc(t)}</li>`).join('')}</ul>`;
+  if(I.refs)o+=`<p class="apf-rl">${esc(I.refsT||'Referências complementares')}</p><ul class="apf-refs">${I.refs.map(([r,t])=>`<li>${apRefs(r)}<br>${esc(t)}</li>`).join('')}</ul>`;
   if(I.refl)o+=`<div class="apf-refl"><b>Uma reflexão</b>${apRefs(I.refl)}</div>`;
+  if(I.ora)o+=`<div class="apf-refl apf-orap"><b>Aplicação pessoal · oração</b>“${esc(I.ora)}”</div>`;
+  o+=(I.p3||[]).map(x=>`<p>${apRefs(x)}</p>`).join('');
   if(I.ap)o+=`<div class="apf-ap"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M5 6l2 2M19 6l-2 2M8 14a4 4 0 1 1 8 0c0 2-2 3-2 5h-4c0-2-2-3-2-5z"/><path d="M10 22h4"/></svg>${esc(I.apT||'Aplicação espiritual')}</b>${apRefs(I.ap)}</div>`;
   if(I.pergD)o+=`<p class="apf-pd">${esc(I.pergD)}</p>`;
+  if(I.dest&&E0){const x=(E0.extras||[]).find(z=>z[0]===I.dest);if(x)o+=`<blockquote class="apf-frase apf-dest"><b>Frase de impacto</b>“${esc(x[2])}”<button type="button" class="apf-fr-b" data-apimg="${esc(E0.id)}" data-apimgq="${esc(x[0])}">Compartilhar como imagem</button></blockquote>`}
   return o}
-function apHTML(E){const lv=E.caps.map(c=>`<button type="button" data-go="${E.b}:${c}:1">${esc(BOOKS[E.b].n)} ${c}</button>`).join('');
+function apHTML(E){E0=E;const lv=E.caps.map(c=>`<button type="button" data-go="${E.b}:${c}:1">${esc(BOOKS[E.b].n)} ${c}</button>`).join('');
   const k=E.partes.length,nL=String(k+1),nP=String(k+2),nC=String(k+3);
-  const sec=[...(E.intro.length?[['ap-intro','','Introdução']]:[]),...E.partes.map(P=>['ap-p'+P.n,P.n,P.t]),['ap-lic',nL,'Principais lições'],['ap-perg',nP,'Perguntas para reflexão'],['ap-conc',nC,'Conclusão: '+E.concT],['ap-ora','','Oração final']];
+  const sec=[...(E.intro.length?[['ap-intro','','Introdução']]:[]),...E.partes.map(P=>['ap-p'+P.n,P.n,P.t]),['ap-lic',nL,'Principais lições'],['ap-perg',nP,'Perguntas para reflexão'],['ap-conc',nC,'Conclusão: '+E.concT],...(E.fimSeq?[['ap-fim','',E.fimT]]:[]),['ap-ora','','Oração final']];
   let o=`<div class="apf"><header class="apf-hero"><span class="aprof-tag">${AP_IC}Estudo bíblico · aprofundamento</span><h1>${esc(E.t)}</h1><p class="apf-sub">${esc(E.sub)}</p>
   <div class="apf-leit"><span>Leitura bíblica:</span>${lv}</div><div class="apf-tema"><b>Tema central</b>${esc(E.tema)}</div>${E.coracao?`<blockquote class="apf-cor"><b>O coração do estudo</b>“${esc(E.coracao)}”</blockquote>`:''}${E.fio?`<div class="apf-fio"><p>${esc(E.fioT)}</p><ol>${E.fio.map(([n,c,t])=>`<li><b>${esc(n)}</b><small>${esc(c)}</small><span>${esc(t)}</span></li>`).join('')}</ol></div>`:''}</header>
   <div class="apf-nav" role="navigation" aria-label="Partes do estudo"><b>Neste estudo</b><ol>${sec.map(([id,n,t])=>`<li><a href="#${id}" data-apgo="${id}"><i>${n||'·'}</i><span>${esc(t)}</span></a></li>`).join('')}</ol></div>
@@ -2663,6 +2677,7 @@ function apHTML(E){const lv=E.caps.map(c=>`<button type="button" data-go="${E.b}
     if(P.cit)o+=`<blockquote class="apf-cit">“${esc(P.cit)}”</blockquote>`;
     o+=(P.p||[]).map(x=>`<p>${apRefs(x)}</p>`).join('');
     if(P.refs)o+=`<ul class="apf-refs">${P.refs.map(([r,t])=>`<li>${apRefs(r)}<br>${esc(t)}</li>`).join('')}</ul>`;
+    if(P.seq)o+=`<div class="apf-fio"><ol>${P.seq.map(([c,t])=>`<li><b>${esc(c)}</b><span>${apRefs(t)}</span></li>`).join('')}</ol></div>`;
     if(P.cmp)o+=`<div class="apf-cmp"><div class="apf-cmp-h"><div>O primeiro Adão</div><div>Cristo, o último Adão</div></div>${P.cmp.map(([a,b])=>`<div class="apf-cmp-r"><div>${esc(a)}</div><div>${esc(b)}</div></div>`).join('')}</div>`;
     o+=(P.p2||[]).map(x=>`<p>${apRefs(x)}</p>`).join('');
     if(P.ap)o+=apItem({n:'',t:'',ap:P.ap}).replace(/^<h3[^>]*><small><\/small><\/h3>/,'');
@@ -2675,6 +2690,7 @@ function apHTML(E){const lv=E.caps.map(c=>`<button type="button" data-go="${E.b}
   o+=`<h2 id="ap-conc"><span class="apf-n">${nC}</span><span>Conclusão: ${esc(E.concT)}</span></h2>${E.conc.map(x=>`<p>${apRefs(x)}</p>`).join('')}
   <div class="apf-contra">${E.contra.map(([a,b])=>`<p><span>${esc(a)}</span> <b>${esc(b)}</b></p>`).join('')}</div>${E.conc2.map(x=>`<p>${apRefs(x)}</p>`).join('')}
   <blockquote class="apf-frase"><b>Frase de impacto</b>“${esc(E.frase)}”<button type="button" class="apf-fr-b" data-apimg="${esc(E.id)}">Compartilhar como imagem</button></blockquote>
+  ${E.fimSeq?`<h2 id="ap-fim">${esc(E.fimT)}</h2><div class="apf-fim3"><ol>${E.fimSeq.map(([c,t])=>`<li><small>${esc(c)}</small><b>${esc(t)}</b></li>`).join('')}</ol><div class="apf-nao">${E.fimNao.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>`:''}
   <h2 id="ap-ora">Oração final</h2><div class="apf-ora">${esc(E.oracao)}</div>
   <div class="apf-fim">${(S.aprofL||{})[E.id]?'<span class="aprof-ok">✓ Você concluiu este estudo</span>':''}<button type="button" class="pri" id="apFim" data-apid="${esc(E.id)}">${(S.aprofL||{})[E.id]?'Desmarcar conclusão':'Leitura concluída: '+esc(E.t)}</button><button type="button" id="apShare">Compartilhar o estudo</button></div></div>`;
   return o}
