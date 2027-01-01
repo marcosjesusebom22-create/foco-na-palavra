@@ -1976,6 +1976,21 @@ html.leve .natal-estrela{filter:none}
 .apf-pd{margin:12px 0 0!important;font-size:17px;font-style:italic;color:var(--apac);text-align:center}
 .apf-licao{margin:30px 0 0;padding:16px 18px;border-radius:14px;background:color-mix(in srgb,var(--gold) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));font-size:17px;line-height:1.55}
 .apf-licao b{display:block;font:700 13px/1.2 Inter,sans-serif;color:var(--apac);margin-bottom:6px}
+
+.aprof-fr{margin:0 0 16px;padding:16px;border-radius:14px;background:var(--leather);color:#fff8ea}
+.aprof-fr figcaption{font:700 12.5px/1 Inter,sans-serif;color:#f1d49a;margin-bottom:8px}
+.aprof-fr blockquote{margin:0 0 12px;font:italic 16.5px/1.55 Literata,Georgia,serif}
+.aprof-fr-b,.apf-fr-b{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 Inter,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid rgba(241,212,154,.6);background:rgba(255,248,234,.1);color:#fff8ea;cursor:pointer}
+.aprof-fr-b svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+.apf-fr-b{margin-top:14px;font-style:normal}
+.apf-frase{display:flex;flex-direction:column;align-items:flex-start}
+.apimg{max-width:520px;margin:0 auto;padding:16px 18px 40px;display:grid;gap:12px}
+.apimg canvas{width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow)}
+.apimg-opc{display:flex;flex-wrap:wrap;gap:8px}.apimg-opc:empty{display:none}
+.apimg-opc button{font:600 14px/1 Inter,sans-serif;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+.apimg-opc button.on{background:var(--leather);color:#fff8ea;border-color:var(--leather)}
+.apimg-acts{display:flex;flex-wrap:wrap;gap:10px}.apimg-acts .pri{flex:1 1 200px}
+#apImg{z-index:10050}
 </style>
 
 <header class="band"><div class="wrap">
@@ -2561,6 +2576,54 @@ function renderHoje(){
   renderEns();loadEns();try{renderAprofHoje()}catch(e){}
 }
 
+
+/* ---------- imagem da frase de impacto ---------- */
+const APIMG={id:null,q:'frase',blob:null};
+const apLink=id=>'https://foconapalavra.app.br/?estudo='+encodeURIComponent(id);
+function apFrases(E){const o=[['frase','Frase de impacto',E.frase]];if(E.coracao)o.push(['coracao','O coração do estudo',E.coracao]);return o}
+function apLegenda(E,txt){return '“'+txt+'”\n\n📖 Estudo bíblico: '+E.t+' – '+E.sub+'\nLeitura: '+BOOKS[E.b].n+' '+E.caps.slice(0,-1).join(', ')+' e '+E.caps.at(-1)+'\n\nLeia o estudo completo no app Foco na Palavra:\n'+apLink(E.id)}
+async function apDesenha(E){const [k,rot,txt]=apFrases(E).find(x=>x[0]===APIMG.q)||apFrases(E)[0];
+  try{await document.fonts.ready;await Promise.all(['italic 400 60px Literata','700 60px Literata','700 30px Inter','400 30px Inter'].map(f=>document.fonts.load(f).catch(()=>0)))}catch(e){}
+  const W=1080,H=1350,cv=$('apCv'),x=cv.getContext('2d');cv.width=W;cv.height=H;
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#6b2a2f');g.addColorStop(1,'#2a1013');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const rg=x.createRadialGradient(W/2,H*.38,40,W/2,H*.38,W*.8);rg.addColorStop(0,'rgba(241,212,154,.16)');rg.addColorStop(1,'rgba(241,212,154,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(241,212,154,.55)';x.lineWidth=3;const m=44;x.beginPath();x.roundRect?x.roundRect(m,m,W-2*m,H-2*m,34):x.rect(m,m,W-2*m,H-2*m);x.stroke();
+  x.textAlign='center';const ls=v=>{try{x.letterSpacing=v}catch(e){}};
+  x.fillStyle='#f1d49a';x.font='700 30px Inter, system-ui, sans-serif';ls('7px');x.fillText(rot.toUpperCase(),W/2,170);ls('0px');
+  x.fillRect(W/2-50,200,100,3);
+  // aspas grandes
+  x.fillStyle='rgba(241,212,154,.35)';x.font='700 220px Literata, Georgia, serif';x.fillText('“',W/2,380);
+  const maxW=W-220;let fs=66,L;for(;;){x.font=`italic 400 ${fs}px Literata, Georgia, serif`;L=arteQuebra(x,txt,maxW);if(L.length*fs*1.42<=640||fs<=34)break;fs-=2}
+  const lh=fs*1.42,top=300+Math.max(0,(640-L.length*lh)/2)+fs;x.fillStyle='#fff8ea';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=12;
+  L.forEach((l,i)=>x.fillText(l,W/2,top+i*lh));x.shadowBlur=0;
+  let y=1030;x.fillStyle='#f1d49a';x.fillRect(W/2-40,y-30,80,3);
+  x.font='700 36px Inter, system-ui, sans-serif';x.fillText('Estudo bíblico · '+E.t,W/2,y+14);
+  x.fillStyle='rgba(255,248,234,.82)';x.font='400 29px Inter, system-ui, sans-serif';const S2=arteQuebra(x,E.sub,W-260).slice(0,2);S2.forEach((l,i)=>x.fillText(l,W/2,y+64+i*40));
+  x.fillStyle='#f1d49a';x.font='700 38px Literata, Georgia, serif';x.fillText('Foco na Palavra',W/2,H-118);
+  x.fillStyle='rgba(255,248,234,.7)';x.font='400 25px Inter, system-ui, sans-serif';x.fillText('foconapalavra.app.br',W/2,H-78);
+  APIMG.blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  $('apLeg').value=apLegenda(E,txt);return k}
+function apImgUI(E){const fs=apFrases(E);$('apOpc').innerHTML=fs.length>1?fs.map(([k,r])=>`<button type="button" class="${k===APIMG.q?'on':''}" data-apq="${k}">${esc(r)}</button>`).join(''):''}
+async function abrirApImg(id){await apLoad();const E=apAll().find(x=>x.id===id);if(!E)return;APIMG.id=id;APIMG.q='frase';APIMG.blob=null;
+  let el=$('apImg');if(!el){el=document.createElement('div');el.id='apImg';el.className='lupa';document.body.appendChild(el)}
+  el.hidden=false;el.innerHTML=`<div class="lp-box" role="dialog" aria-modal="true" aria-label="Imagem da frase"><div class="lp-hd"><button type="button" class="lp-x" id="apImgX" aria-label="Fechar">✕</button><b>Compartilhar a frase</b><span></span></div><div class="lp-body"><div class="apimg"><div class="apimg-opc" id="apOpc"></div><canvas id="apCv" width="1080" height="1350" aria-label="Imagem com a frase do estudo"></canvas>
+  <div class="apimg-acts"><button type="button" class="pri" id="apImgShare">Compartilhar imagem</button><button type="button" id="apImgSave">Salvar imagem</button></div>
+  <label class="note" for="apLeg">Texto que vai junto (com o link do estudo)</label><textarea id="apLeg" class="apf-notas" rows="6"></textarea><button type="button" id="apLegCp">Copiar texto</button><p class="status" id="apImgSt" aria-live="polite"></p></div></div></div>`;
+  apImgUI(E);await apDesenha(E)}
+const apImgNome=()=>('Foco na Palavra - '+((apAll().find(x=>x.id===APIMG.id)||{}).t||'estudo')).replace(/[^\p{L}\d .\-_]/gu,'')+'.png';
+async function apCopiaLeg(){try{await navigator.clipboard.writeText($('apLeg').value);return true}catch(e){return false}}
+document.addEventListener('click',async e=>{const t=e.target;
+  const b=t.closest('[data-apimg]');if(b){e.preventDefault();e.stopPropagation();abrirApImg(b.dataset.apimg);return}
+  if(!t.closest('#apImg'))return;const st=$('apImgSt');
+  if(t.closest('#apImgX')||t.id==='apImg'){$('apImg').hidden=true;return}
+  const q=t.closest('[data-apq]');if(q){APIMG.q=q.dataset.apq;const E=apAll().find(x=>x.id===APIMG.id);apImgUI(E);await apDesenha(E);return}
+  if(t.closest('#apLegCp')){st.textContent=(await apCopiaLeg())?'Texto copiado.':'Selecione o texto e copie.';return}
+  if(t.closest('#apImgSave')){const ok=await baixar(apImgNome(),APIMG.blob,'image/png');st.textContent=ok?'Imagem salva.':'';return}
+  if(t.closest('#apImgShare')){const blob=APIMG.blob;if(!blob)return;const f=new File([blob],apImgNome(),{type:'image/png'}),leg=$('apLeg').value;await apCopiaLeg();
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:leg});st.textContent='Pronto! O texto com o link também foi copiado: se o app não colocar, é só colar.';return}catch(er){if(er&&er.name==='AbortError')return}}
+    const ok=await baixar(apImgNome(),blob,'image/png');st.textContent=ok?'Este aparelho não envia imagens direto daqui: a imagem foi salva e o texto com o link foi copiado. Abra o WhatsApp e anexe a imagem.':'Não foi possível salvar a imagem.';}
+},true);
+document.addEventListener('keydown',e=>{const el=$('apImg');if(e.key==='Escape'&&el&&!el.hidden){el.hidden=true;e.stopImmediatePropagation()}},true);
 /* ---------- aprofundamento da leitura diária ---------- */
 const AP_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/><path d="M9 7h6M9 11h4"/></svg>';
 const apAll=()=>(FJ['d/aprof.json']||{}).e||[];
@@ -2569,7 +2632,7 @@ function apRefs(t){let o='',p=0;for(const r of achaRefs(t)){o+=esc(t.slice(p,r.i
 const apMin=E=>Math.max(5,Math.round(JSON.stringify(E).split(/\s+/).length/200));
 function apCard(E,curto){const L=(S.aprofL||{})[E.id];
   const ix=E.partes.map(P=>`<li><b>${esc(P.n)}</b><span>${esc(P.t.replace(/^Gênesis \d+ [–—] /,''))}</span></li>`).join('');
-  return `<article class="aprof-card"><span class="aprof-tag">${AP_IC}Aprofundamento da leitura</span><h3>${esc(E.t)}</h3><p class="aprof-sub">${esc(E.sub)}</p>${curto?'':`<ol class="aprof-ix">${ix}</ol>`}<div class="aprof-acts"><button type="button" class="pri" data-aprof="${esc(E.id)}">${L?'Ler de novo':'Ler o estudo'}</button>${L?'<span class="aprof-ok">✓ Estudo concluído</span>':`<span class="note">cerca de ${apMin(E)} min</span>`}</div></article>`}
+  return `<article class="aprof-card"><span class="aprof-tag">${AP_IC}Aprofundamento da leitura</span><h3>${esc(E.t)}</h3><p class="aprof-sub">${esc(E.sub)}</p>${curto?'':`<ol class="aprof-ix">${ix}</ol>`}<figure class="aprof-fr"><figcaption>Frase de impacto</figcaption><blockquote>“${esc(E.frase)}”</blockquote><button type="button" class="aprof-fr-b" data-apimg="${esc(E.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>Compartilhar como imagem</button></figure><div class="aprof-acts"><button type="button" class="pri" data-aprof="${esc(E.id)}">${L?'Ler de novo':'Ler o estudo'}</button>${L?'<span class="aprof-ok">✓ Estudo concluído</span>':`<span class="note">cerca de ${apMin(E)} min</span>`}</div></article>`}
 function renderAprofHoje(){const box=$('aprofHoje');if(!box)return;const d=dayNum();
   if(d<1||d>DAYS){box.innerHTML='';return}
   const it=plan(d);if(!FJ['d/aprof.json']){apLoad().then(x=>{if(x)renderAprofHoje()});return}
@@ -2613,7 +2676,7 @@ function apHTML(E){const lv=E.caps.map(c=>`<button type="button" data-go="${E.b}
   <label class="note" for="apNotas" style="display:block;margin-top:16px">Minhas respostas e anotações (ficam salvas no aparelho)</label><textarea id="apNotas" class="apf-notas" data-apid="${esc(E.id)}" placeholder="Escreva aqui o que Deus falou com você…">${esc(nt)}</textarea>`;
   o+=`<h2 id="ap-conc"><span class="apf-n">${nC}</span><span>Conclusão: ${esc(E.concT)}</span></h2>${E.conc.map(x=>`<p>${apRefs(x)}</p>`).join('')}
   <div class="apf-contra">${E.contra.map(([a,b])=>`<p><span>${esc(a)}</span> <b>${esc(b)}</b></p>`).join('')}</div>${E.conc2.map(x=>`<p>${apRefs(x)}</p>`).join('')}
-  <blockquote class="apf-frase"><b>Frase para guardar</b>“${esc(E.frase)}”</blockquote>
+  <blockquote class="apf-frase"><b>Frase de impacto</b>“${esc(E.frase)}”<button type="button" class="apf-fr-b" data-apimg="${esc(E.id)}">Compartilhar como imagem</button></blockquote>
   <h2 id="ap-ora">Oração final</h2><div class="apf-ora">${esc(E.oracao)}</div>
   <div class="apf-fim">${(S.aprofL||{})[E.id]?'<span class="aprof-ok">✓ Você concluiu este estudo</span>':''}<button type="button" class="pri" id="apFim" data-apid="${esc(E.id)}">${(S.aprofL||{})[E.id]?'Desmarcar conclusão':'Leitura concluída: '+esc(E.t)}</button><button type="button" id="apShare">Compartilhar o estudo</button></div></div>`;
   return o}
@@ -7764,6 +7827,7 @@ function boasVindas(i=0){S.boas=1;save();const [t,x,ic]=BV[i],ult=i===BV.length-
   openDlg();$('bvProx').onclick=()=>{if(ult){closeDlg();go('hoje');scrollTo({top:0,behavior:'smooth'})}else boasVindas(i+1)};
   if($('bvAnt'))$('bvAnt').onclick=()=>boasVindas(i-1);if($('bvPula'))$('bvPula').onclick=()=>closeDlg()}
 applyCfg();if(cfg().wake)wake(true);renderAll();hojeAplicar();show(location.hash.slice(1));
+try{const q=new URLSearchParams(location.search).get('estudo');if(q){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>abrirAprof(q),400)}}catch(e){}
 if(!S.boas&&!readCount())setTimeout(()=>{if(!document.querySelector('#dlg[open]'))boasVindas(0)},900);saveNote();setInterval(renderRemind,60000);openChapter(S.cur.b,S.cur.c);
 
 (async()=>{
