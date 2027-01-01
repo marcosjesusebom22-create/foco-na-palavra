@@ -2589,12 +2589,10 @@ async function apDesenha(E){const [k,rot,txt]=apFrases(E).find(x=>x[0]===APIMG.q
   const rg=x.createRadialGradient(W/2,H*.38,40,W/2,H*.38,W*.8);rg.addColorStop(0,'rgba(241,212,154,.16)');rg.addColorStop(1,'rgba(241,212,154,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
   x.strokeStyle='rgba(241,212,154,.55)';x.lineWidth=3;const m=44;x.beginPath();x.roundRect?x.roundRect(m,m,W-2*m,H-2*m,34):x.rect(m,m,W-2*m,H-2*m);x.stroke();
   x.textAlign='center';const ls=v=>{try{x.letterSpacing=v}catch(e){}};
-  x.fillStyle='#f1d49a';x.font='700 30px Inter, system-ui, sans-serif';ls('7px');x.fillText(rot.toUpperCase(),W/2,170);ls('0px');
-  x.fillRect(W/2-50,200,100,3);
   // aspas grandes
-  x.fillStyle='rgba(241,212,154,.35)';x.font='700 220px Literata, Georgia, serif';x.fillText('“',W/2,380);
-  const maxW=W-220;let fs=66,L;for(;;){x.font=`italic 400 ${fs}px Literata, Georgia, serif`;L=arteQuebra(x,txt,maxW);if(L.length*fs*1.42<=640||fs<=34)break;fs-=2}
-  const lh=fs*1.42,top=300+Math.max(0,(640-L.length*lh)/2)+fs;x.fillStyle='#fff8ea';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=12;
+  x.fillStyle='rgba(241,212,154,.35)';x.font='700 220px Literata, Georgia, serif';x.fillText('“',W/2,290);
+  const maxW=W-220;let fs=68,L;for(;;){x.font=`italic 400 ${fs}px Literata, Georgia, serif`;L=arteQuebra(x,txt,maxW);if(L.length*fs*1.42<=700||fs<=34)break;fs-=2}
+  const lh=fs*1.42,top=240+Math.max(0,(700-L.length*lh)/2)+fs;x.fillStyle='#fff8ea';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=12;
   L.forEach((l,i)=>x.fillText(l,W/2,top+i*lh));x.shadowBlur=0;
   let y=1030;x.fillStyle='#f1d49a';x.fillRect(W/2-40,y-30,80,3);
   x.font='700 36px Inter, system-ui, sans-serif';x.fillText('Estudo bíblico · '+E.t,W/2,y+14);
