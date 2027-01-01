@@ -1913,7 +1913,7 @@ html.leve .natal-estrela{filter:none}
 .apf-leit button{font:600 14px/1 Inter,sans-serif;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--apac);cursor:pointer}
 .apf-tema{border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));padding:14px 16px;font-size:16.5px;line-height:1.6}
 .apf-tema b{display:block;font:700 12.5px/1.2 Inter,sans-serif;color:var(--apac);margin-bottom:6px}
-.apf-nav{margin:22px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.apf-nav{position:static!important;backdrop-filter:none!important;background:none!important;box-shadow:none!important;z-index:auto!important;width:auto!important;height:auto!important;margin:22px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
 .apf-nav b{font:700 13px/1 Inter,sans-serif;color:var(--muted)}
 .apf-nav ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
 .apf-nav a{display:flex;gap:10px;padding:8px 4px;color:var(--ink);text-decoration:none;font:15px/1.35 Inter,sans-serif;border-radius:8px}
@@ -2595,7 +2595,7 @@ function apHTML(E){const lv=E.caps.map(c=>`<button type="button" data-go="${E.b}
   const sec=[...(E.intro.length?[['ap-intro','','Introdução']]:[]),...E.partes.map(P=>['ap-p'+P.n,P.n,P.t]),['ap-lic',nL,'Principais lições'],['ap-perg',nP,'Perguntas para reflexão'],['ap-conc',nC,'Conclusão: '+E.concT],['ap-ora','','Oração final']];
   let o=`<div class="apf"><header class="apf-hero"><span class="aprof-tag">${AP_IC}Estudo bíblico · aprofundamento</span><h1>${esc(E.t)}</h1><p class="apf-sub">${esc(E.sub)}</p>
   <div class="apf-leit"><span>Leitura bíblica:</span>${lv}</div><div class="apf-tema"><b>Tema central</b>${esc(E.tema)}</div>${E.coracao?`<blockquote class="apf-cor"><b>O coração do estudo</b>“${esc(E.coracao)}”</blockquote>`:''}${E.fio?`<div class="apf-fio"><p>${esc(E.fioT)}</p><ol>${E.fio.map(([n,c,t])=>`<li><b>${esc(n)}</b><small>${esc(c)}</small><span>${esc(t)}</span></li>`).join('')}</ol></div>`:''}</header>
-  <nav class="apf-nav" aria-label="Partes do estudo"><b>Neste estudo</b><ol>${sec.map(([id,n,t])=>`<li><a href="#${id}" data-apgo="${id}"><i>${n||'·'}</i><span>${esc(t)}</span></a></li>`).join('')}</ol></nav>
+  <div class="apf-nav" role="navigation" aria-label="Partes do estudo"><b>Neste estudo</b><ol>${sec.map(([id,n,t])=>`<li><a href="#${id}" data-apgo="${id}"><i>${n||'·'}</i><span>${esc(t)}</span></a></li>`).join('')}</ol></div>
   ${E.intro.length?`<h2 id="ap-intro">Introdução</h2>${E.intro.map(x=>`<p>${apRefs(x)}</p>`).join('')}`:''}`;
   for(const P of E.partes){o+=`<h2 id="ap-p${P.n}"><span class="apf-n">${P.n}</span><span>${esc(P.t)}</span></h2>`;
     if(P.ref)o+=`<div class="apf-key">${apRefs(P.ref)}</div>`;if(P.refsTx)o+=`<div class="apf-key">${apRefs(P.refsTx)}</div>`;
