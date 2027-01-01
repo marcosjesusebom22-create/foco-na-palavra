@@ -1960,6 +1960,22 @@ html.leve .natal-estrela{filter:none}
 .apf-fim{margin:30px 0 0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font:14px/1.4 Inter,sans-serif;color:var(--muted)}
 .apf-fim .pri{min-width:240px}
 @media (max-width:420px){.apf{font-size:17px}.apf-hero h1{font-size:27px}.apf-cmp-r div{font-size:14.5px;padding:10px}}
+
+.apf-cor{margin:16px 0 0;padding:18px;border-radius:14px;background:var(--leather);color:#fff8ea;font-size:18.5px;line-height:1.5;font-style:italic}
+.apf-cor b{display:block;font:normal 700 12.5px/1 Inter,sans-serif;color:#f1d49a;margin-bottom:8px}
+.apf-fio{margin:16px 0 0}
+.apf-fio p{margin:0 0 8px;font:700 13px/1.2 Inter,sans-serif;color:var(--muted)}
+.apf-fio ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.apf-fio li{display:grid;grid-template-columns:auto 1fr;column-gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:15.5px;line-height:1.45}
+.apf-fio li b{font:700 16px/1.3 Literata,Georgia,serif;color:var(--apac)}
+.apf-fio li small{font:600 12px/1.6 Inter,sans-serif;color:var(--muted);justify-self:end}
+.apf-fio li span{grid-column:1/-1;margin-top:2px}
+.apf-rl{margin:6px 0 8px!important;font:700 13px/1.2 Inter,sans-serif;color:var(--muted)}
+.apf-refl{margin:16px 0 8px;padding:14px 16px;border-radius:14px;background:var(--field);border:1px dashed var(--line);font-size:16.5px;line-height:1.6;font-style:italic}
+.apf-refl b{display:block;font:normal 700 13px/1.2 Inter,sans-serif;color:var(--apac);margin-bottom:6px}
+.apf-pd{margin:12px 0 0!important;font-size:17px;font-style:italic;color:var(--apac);text-align:center}
+.apf-licao{margin:30px 0 0;padding:16px 18px;border-radius:14px;background:color-mix(in srgb,var(--gold) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));font-size:17px;line-height:1.55}
+.apf-licao b{display:block;font:700 13px/1.2 Inter,sans-serif;color:var(--apac);margin-bottom:6px}
 </style>
 
 <header class="band"><div class="wrap">
@@ -2552,7 +2568,7 @@ function apLoad(){return fj('d/aprof.json').catch(()=>null)}
 function apRefs(t){let o='',p=0;for(const r of achaRefs(t)){o+=esc(t.slice(p,r.i))+`<button type="button" class="ebd-ref" data-pv="${r.b}:${r.c}:${r.v}:${r.w}">${esc(r.txt)}</button>`;p=r.i+r.len}return o+esc(t.slice(p))}
 const apMin=E=>Math.max(5,Math.round(JSON.stringify(E).split(/\s+/).length/200));
 function apCard(E,curto){const L=(S.aprofL||{})[E.id];
-  const ix=E.partes.map(P=>`<li><b>${esc(P.n)}</b><span>${esc(P.t.replace(/^Gênesis \d – /,''))}</span></li>`).join('');
+  const ix=E.partes.map(P=>`<li><b>${esc(P.n)}</b><span>${esc(P.t.replace(/^Gênesis \d+ [–—] /,''))}</span></li>`).join('');
   return `<article class="aprof-card"><span class="aprof-tag">${AP_IC}Aprofundamento da leitura</span><h3>${esc(E.t)}</h3><p class="aprof-sub">${esc(E.sub)}</p>${curto?'':`<ol class="aprof-ix">${ix}</ol>`}<div class="aprof-acts"><button type="button" class="pri" data-aprof="${esc(E.id)}">${L?'Ler de novo':'Ler o estudo'}</button>${L?'<span class="aprof-ok">✓ Estudo concluído</span>':`<span class="note">cerca de ${apMin(E)} min</span>`}</div></article>`}
 function renderAprofHoje(){const box=$('aprofHoje');if(!box)return;const d=dayNum();
   if(d<1||d>DAYS){box.innerHTML='';return}
@@ -2569,14 +2585,18 @@ function apItem(I,h){let o=`<h3 id="ap-${esc(I.n.replace('.','-'))}"><small>${es
   if(I.lista)o+=`<ul class="apf-ul">${I.lista.map(x=>`<li>${apRefs(x)}</li>`).join('')}</ul>`;
   if(I.dias)o+=`<ol class="apf-dias">${I.dias.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>`;
   o+=(I.p2||[]).map(x=>`<p>${apRefs(x)}</p>`).join('');
-  if(I.ap)o+=`<div class="apf-ap"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M5 6l2 2M19 6l-2 2M8 14a4 4 0 1 1 8 0c0 2-2 3-2 5h-4c0-2-2-3-2-5z"/><path d="M10 22h4"/></svg>Aplicação espiritual</b>${apRefs(I.ap)}</div>`;
+  if(I.refs)o+=`<p class="apf-rl">Referências complementares</p><ul class="apf-refs">${I.refs.map(([r,t])=>`<li>${apRefs(r)}<br>${esc(t)}</li>`).join('')}</ul>`;
+  if(I.refl)o+=`<div class="apf-refl"><b>Uma reflexão</b>${apRefs(I.refl)}</div>`;
+  if(I.ap)o+=`<div class="apf-ap"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M5 6l2 2M19 6l-2 2M8 14a4 4 0 1 1 8 0c0 2-2 3-2 5h-4c0-2-2-3-2-5z"/><path d="M10 22h4"/></svg>${esc(I.apT||'Aplicação espiritual')}</b>${apRefs(I.ap)}</div>`;
+  if(I.pergD)o+=`<p class="apf-pd">${esc(I.pergD)}</p>`;
   return o}
 function apHTML(E){const lv=E.caps.map(c=>`<button type="button" data-go="${E.b}:${c}:1">${esc(BOOKS[E.b].n)} ${c}</button>`).join('');
-  const sec=[['ap-intro','','Introdução'],...E.partes.map(P=>['ap-p'+P.n,P.n,P.t]),['ap-lic','5','Principais lições espirituais'],['ap-perg','6','Perguntas para reflexão pessoal'],['ap-conc','7','Conclusão: '+E.concT],['ap-ora','','Oração final']];
+  const k=E.partes.length,nL=String(k+1),nP=String(k+2),nC=String(k+3);
+  const sec=[...(E.intro.length?[['ap-intro','','Introdução']]:[]),...E.partes.map(P=>['ap-p'+P.n,P.n,P.t]),['ap-lic',nL,'Principais lições'],['ap-perg',nP,'Perguntas para reflexão'],['ap-conc',nC,'Conclusão: '+E.concT],['ap-ora','','Oração final']];
   let o=`<div class="apf"><header class="apf-hero"><span class="aprof-tag">${AP_IC}Estudo bíblico · aprofundamento</span><h1>${esc(E.t)}</h1><p class="apf-sub">${esc(E.sub)}</p>
-  <div class="apf-leit"><span>Leitura bíblica:</span>${lv}</div><div class="apf-tema"><b>Tema central</b>${esc(E.tema)}</div></header>
+  <div class="apf-leit"><span>Leitura bíblica:</span>${lv}</div><div class="apf-tema"><b>Tema central</b>${esc(E.tema)}</div>${E.coracao?`<blockquote class="apf-cor"><b>O coração do estudo</b>“${esc(E.coracao)}”</blockquote>`:''}${E.fio?`<div class="apf-fio"><p>${esc(E.fioT)}</p><ol>${E.fio.map(([n,c,t])=>`<li><b>${esc(n)}</b><small>${esc(c)}</small><span>${esc(t)}</span></li>`).join('')}</ol></div>`:''}</header>
   <nav class="apf-nav" aria-label="Partes do estudo"><b>Neste estudo</b><ol>${sec.map(([id,n,t])=>`<li><a href="#${id}" data-apgo="${id}"><i>${n||'·'}</i><span>${esc(t)}</span></a></li>`).join('')}</ol></nav>
-  <h2 id="ap-intro">Introdução</h2>${E.intro.map(x=>`<p>${apRefs(x)}</p>`).join('')}`;
+  ${E.intro.length?`<h2 id="ap-intro">Introdução</h2>${E.intro.map(x=>`<p>${apRefs(x)}</p>`).join('')}`:''}`;
   for(const P of E.partes){o+=`<h2 id="ap-p${P.n}"><span class="apf-n">${P.n}</span><span>${esc(P.t)}</span></h2>`;
     if(P.ref)o+=`<div class="apf-key">${apRefs(P.ref)}</div>`;if(P.refsTx)o+=`<div class="apf-key">${apRefs(P.refsTx)}</div>`;
     if(P.cit)o+=`<blockquote class="apf-cit">“${esc(P.cit)}”</blockquote>`;
@@ -2585,12 +2605,13 @@ function apHTML(E){const lv=E.caps.map(c=>`<button type="button" data-go="${E.b}
     if(P.cmp)o+=`<div class="apf-cmp"><div class="apf-cmp-h"><div>O primeiro Adão</div><div>Cristo, o último Adão</div></div>${P.cmp.map(([a,b])=>`<div class="apf-cmp-r"><div>${esc(a)}</div><div>${esc(b)}</div></div>`).join('')}</div>`;
     o+=(P.p2||[]).map(x=>`<p>${apRefs(x)}</p>`).join('');
     if(P.ap)o+=apItem({n:'',t:'',ap:P.ap}).replace(/^<h3[^>]*><small><\/small><\/h3>/,'');
-    for(const I of P.itens||[])o+=apItem(I)}
-  o+=`<h2 id="ap-lic"><span class="apf-n">5</span><span>Principais lições espirituais de ${esc(E.t)}</span></h2><ol class="apf-lic">${E.licoes.map(([a,b])=>`<li><div><b>${esc(a)}</b>${esc(b)}</div></li>`).join('')}</ol>`;
+    for(const I of P.itens||[])o+=apItem(I);
+    if(P.licao)o+=`<div class="apf-licao"><b>${esc(P.licaoT||'Lição')}</b>${apRefs(P.licao)}</div>`}
+  o+=`<h2 id="ap-lic"><span class="apf-n">${nL}</span><span>Principais lições de ${esc(E.t)}</span></h2><ol class="apf-lic">${E.licoes.map(([a,b])=>`<li><div><b>${esc(a)}</b>${esc(b)}</div></li>`).join('')}</ol>`;
   const nt=((S.aprofN||{})[E.id])||'';
-  o+=`<h2 id="ap-perg"><span class="apf-n">6</span><span>Perguntas para reflexão pessoal</span></h2><p>Ao terminar a leitura de ${esc(E.leit.replace(/ capítulos /,' '))}, reserve alguns minutos para refletir:</p><ol class="apf-perg">${E.perg.map(q=>`<li><span>${esc(q)}</span></li>`).join('')}</ol>
+  o+=`<h2 id="ap-perg"><span class="apf-n">${nP}</span><span>Perguntas para reflexão pessoal</span></h2><p>Ao terminar a leitura de ${esc(E.leit.replace(/ capítulos /,' '))}, reserve alguns minutos para refletir:</p><ol class="apf-perg">${E.perg.map(q=>`<li><span>${esc(q)}</span></li>`).join('')}</ol>
   <label class="note" for="apNotas" style="display:block;margin-top:16px">Minhas respostas e anotações (ficam salvas no aparelho)</label><textarea id="apNotas" class="apf-notas" data-apid="${esc(E.id)}" placeholder="Escreva aqui o que Deus falou com você…">${esc(nt)}</textarea>`;
-  o+=`<h2 id="ap-conc"><span class="apf-n">7</span><span>Conclusão: ${esc(E.concT)}</span></h2>${E.conc.map(x=>`<p>${apRefs(x)}</p>`).join('')}
+  o+=`<h2 id="ap-conc"><span class="apf-n">${nC}</span><span>Conclusão: ${esc(E.concT)}</span></h2>${E.conc.map(x=>`<p>${apRefs(x)}</p>`).join('')}
   <div class="apf-contra">${E.contra.map(([a,b])=>`<p><span>${esc(a)}</span> <b>${esc(b)}</b></p>`).join('')}</div>${E.conc2.map(x=>`<p>${apRefs(x)}</p>`).join('')}
   <blockquote class="apf-frase"><b>Frase para guardar</b>“${esc(E.frase)}”</blockquote>
   <h2 id="ap-ora">Oração final</h2><div class="apf-ora">${esc(E.oracao)}</div>
